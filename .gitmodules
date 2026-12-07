@@ -1,0 +1,3 @@
+[submodule "vendor/NPB-CPP"]
+	path = vendor/NPB-CPP
+	url = https://github.com/GMAP/NPB-CPP.git
