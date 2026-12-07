@@ -1,0 +1,74 @@
+{
+  "name": "split-check-ep2",
+  "purpose": "EP part of split-check, re-run after fixing the 16% slowdown of the first ep.*.mod (lambda captured sums by reference). Same configurations and weights.",
+  "repetitions": 5,
+  "seed": 20261207,
+  "sample_interval_s": 0.5,
+  "post_window_s": 0,
+  "max_runtime_s": 600,
+  "cooldown": {
+    "skin_max": 34.0,
+    "ap_max": 38.0,
+    "min_wait_s": 10,
+    "max_wait_s": 300
+  },
+  "configs": [
+    {
+      "label": "EP 8T default (A)",
+      "program": "ep.A",
+      "placement": "default",
+      "threads": 8
+    },
+    {
+      "label": "EP 8T all equal (orig)",
+      "program": "ep.A",
+      "placement": "all",
+      "threads": 8,
+      "bind": true
+    },
+    {
+      "label": "EP 8T all equal (mod)",
+      "program": "ep.A.mod",
+      "placement": "all",
+      "threads": 8,
+      "bind": true
+    },
+    {
+      "label": "EP 8T all dynamic",
+      "program": "ep.A.mod",
+      "placement": "all",
+      "threads": 8,
+      "bind": true,
+      "env": {
+        "OMP_SCHEDULE": "dynamic,1"
+      }
+    },
+    {
+      "label": "EP 8T all weighted",
+      "program": "ep.A.mod",
+      "placement": "all",
+      "threads": 8,
+      "bind": true,
+      "env": {
+        "NPB_WEIGHTS": "0.342,0.342,0.342,0.889,0.889,0.889,0.889,1.0"
+      }
+    },
+    {
+      "label": "EP 5T mid+prime equal (orig)",
+      "program": "ep.A",
+      "placement": "midprime",
+      "threads": 5,
+      "bind": true
+    },
+    {
+      "label": "EP 5T mid+prime weighted",
+      "program": "ep.A.mod",
+      "placement": "midprime",
+      "threads": 5,
+      "bind": true,
+      "env": {
+        "NPB_WEIGHTS": "0.342,0.342,0.342,0.889,0.889,0.889,0.889,1.0"
+      }
+    }
+  ]
+}
