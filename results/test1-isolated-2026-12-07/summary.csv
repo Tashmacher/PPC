@@ -1,0 +1,7 @@
+program,label,placement,threads,n,all_verified,median_s,q1_s,q3_s,min_s,max_s,cv_pct,speedup_vs_ref,shapiro_p,max_AP_c
+cg.A,CG A default,default,8,30,True,0.93,0.91,0.94,0.68,0.97,5.783618107540287,,6.39569373505185e-07,25.5
+ep.A,EP A default,default,8,30,True,3.135,3.13,3.15,3.11,3.23,1.0918484528288708,,5.196927364168841e-05,25.7
+ep.A.mod,EP B performance,all,8,30,True,2.43,2.4225,2.44,2.41,2.54,0.9322121574683291,,2.162923545640539e-07,26.5
+ep.A.mod,EP C heat-aware,all,8,30,True,2.43,2.4225,2.44,2.41,2.68,1.9360272297811343,,7.019696942427259e-10,26.8
+cg.A,CG C heat-aware,mid,4,30,True,0.41,0.41,0.41,0.36,0.42,3.920857616533991,,4.660116752151019e-09,25.2
+cg.A,CG B performance,mid,4,30,True,0.41,0.41,0.41,0.36,0.42,4.692905945419486,,4.3581824960095775e-08,24.3

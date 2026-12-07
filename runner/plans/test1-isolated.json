@@ -1,0 +1,20 @@
+{
+  "name": "test1-isolated",
+  "purpose": "Test 1 (isolated runs): pure speed of the three strategies from a cool phone. A = default (unmodified NPB, 8 threads, Android decides). B = extreme performance (EP: all 8 cores, dynamic split; CG: 4 mid cores, equal split - the prime core adds nothing to CG). C = heat-aware (B + thermal controller: move off the prime core at skin >= 36 C, back at <= 34 C; expected never to trigger here, so C should equal B). 30 runs per case, one shuffled order.",
+  "repetitions": 30,
+  "seed": 20261207,
+  "sample_interval_s": 0.5,
+  "post_window_s": 0,
+  "max_runtime_s": 600,
+  "cooldown": {"skin_max": 34.0, "ap_max": 38.0, "min_wait_s": 10, "max_wait_s": 300},
+  "configs": [
+    {"label": "EP A default",     "program": "ep.A",     "placement": "default", "threads": 8},
+    {"label": "EP B performance", "program": "ep.A.mod", "placement": "all",     "threads": 8, "bind": true, "env": {"OMP_SCHEDULE": "dynamic,1"}},
+    {"label": "EP C heat-aware",  "program": "ep.A.mod", "placement": "all",     "threads": 8, "bind": true, "env": {"OMP_SCHEDULE": "dynamic,1"},
+     "controller": {"sensor": "SKIN", "hot": 36.0, "cool": 34.0, "hot_mask": "7f"}},
+    {"label": "CG A default",     "program": "cg.A",     "placement": "default", "threads": 8},
+    {"label": "CG B performance", "program": "cg.A",     "placement": "mid",     "threads": 4, "bind": true},
+    {"label": "CG C heat-aware",  "program": "cg.A",     "placement": "mid",     "threads": 4, "bind": true,
+     "controller": {"sensor": "SKIN", "hot": 36.0, "cool": 34.0, "hot_mask": "78"}}
+  ]
+}

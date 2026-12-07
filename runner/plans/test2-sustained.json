@@ -1,0 +1,17 @@
+{
+  "name": "test2-sustained",
+  "purpose": "Test 2 (sustained load): EP class B run 40 times back-to-back per strategy, no cooldown between runs, so heat accumulates as in a long heavy load. Full cooldown before each strategy's block; blocks in a seeded random order. A = default; B = all 8 cores, dynamic split; C = B + thermal controller (move all threads off the prime core at skin >= 36 C, back at <= 34 C; Android's own skin throttling starts at 38 C). Measures run time vs run number, throughput, clock drops and temperature over time.",
+  "order": "sustained",
+  "repetitions": 40,
+  "seed": 20261208,
+  "sample_interval_s": 1.0,
+  "post_window_s": 0,
+  "max_runtime_s": 600,
+  "cooldown": {"skin_max": 29.0, "ap_max": 32.0, "min_wait_s": 60, "max_wait_s": 1200},
+  "configs": [
+    {"label": "EP-B A default",     "program": "ep.B",     "placement": "default", "threads": 8},
+    {"label": "EP-B B performance", "program": "ep.B.mod", "placement": "all",     "threads": 8, "bind": true, "env": {"OMP_SCHEDULE": "dynamic,1"}},
+    {"label": "EP-B C heat-aware",  "program": "ep.B.mod", "placement": "all",     "threads": 8, "bind": true, "env": {"OMP_SCHEDULE": "dynamic,1"},
+     "controller": {"sensor": "SKIN", "hot": 36.0, "cool": 34.0, "hot_mask": "7f"}}
+  ]
+}

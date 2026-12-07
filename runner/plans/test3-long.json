@@ -1,0 +1,16 @@
+{
+  "name": "test3-long",
+  "purpose": "Test 3 (long sustained load): Test 2 showed no throttling within 7-8 min and extrapolated that the skin reaches Android's 38 C limit after ~9 min. Here B and C run EP class B back-to-back for ~20 min each (120 runs) to see whether B throttles and whether C then keeps more throughput. Same B and C as Test 2. Lesson from Test 2: both blocks must start from the same temperature, so the pre-block cooldown target is strict and the wait limit long (30 min).",
+  "order": "sustained",
+  "repetitions": 120,
+  "seed": 20261209,
+  "sample_interval_s": 1.0,
+  "post_window_s": 0,
+  "max_runtime_s": 600,
+  "cooldown": {"skin_max": 29.0, "ap_max": 32.0, "min_wait_s": 120, "max_wait_s": 1800},
+  "configs": [
+    {"label": "EP-B B performance", "program": "ep.B.mod", "placement": "all", "threads": 8, "bind": true, "env": {"OMP_SCHEDULE": "dynamic,1"}},
+    {"label": "EP-B C heat-aware",  "program": "ep.B.mod", "placement": "all", "threads": 8, "bind": true, "env": {"OMP_SCHEDULE": "dynamic,1"},
+     "controller": {"sensor": "SKIN", "hot": 36.0, "cool": 34.0, "hot_mask": "7f"}}
+  ]
+}

@@ -1,0 +1,131 @@
+"""Analysis of a sustained-load results folder (runner plan with "order": "sustained", Test 2).
+
+Each strategy ran N times back-to-back with no cooldown. For each strategy:
+  run time per run number (does it slow down as heat builds?), first/last-10 medians,
+  total time and throughput, temperature at start/end, rise per minute and per run,
+  thermal status, controller moves, and the clocks over the session.
+Plus the same pairwise tests as analyze.py (Mann-Whitney, Holm, A12, bootstrap CI).
+
+Usage: python sustained.py ../results/<folder>
+Writes sustained_summary.csv, tests.csv and fig_sustained_*.png into the folder.
+"""
+import argparse
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+from analyze import compare
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("folder", type=Path)
+    a = ap.parse_args()
+    raw = pd.read_csv(a.folder / "raw.csv")
+    smp = pd.read_csv(a.folder / "samples.csv")
+    raw["npb_time_s"] = raw["npb_time_s"].astype(float)
+    labels = list(dict.fromkeys(raw.sort_values("order").label))
+
+    # session clock: seconds since the first sample of each strategy's block
+    smp = smp.merge(raw[["run_id", "label"]], on="run_id")
+    smp["session_s"] = smp.groupby("label").phone_ns.transform(lambda s: (s - s.min()) / 1e9)
+
+    rows = []
+    for l in labels:
+        g = raw[raw.label == l].sort_values("order")
+        t = g.npb_time_s.to_numpy()
+        s = smp[smp.label == l]
+        minutes = s.session_s.max() / 60
+        moved = g.controller_events.fillna("").str.len() > 0
+        rows.append({
+            "label": l, "runs": len(t), "all_verified": bool(g.verified.all()),
+            "median_s": np.median(t), "first10_median_s": np.median(t[:10]), "last10_median_s": np.median(t[-10:]),
+            "slowdown_last_vs_first_pct": 100 * (np.median(t[-10:]) / np.median(t[:10]) - 1),
+            "total_compute_s": t.sum(), "session_min": minutes, "runs_per_min": len(t) / minutes,
+            "start_skin_c": g.before_SKIN.iloc[0], "end_skin_c": g.after_SKIN.iloc[-1], "max_skin_c": g.max_SKIN.max(),
+            "max_ap_c": g.max_AP.max(),
+            "skin_rise_c": g.after_SKIN.iloc[-1] - g.before_SKIN.iloc[0],
+            "skin_rise_per_min": (g.after_SKIN.iloc[-1] - g.before_SKIN.iloc[0]) / minutes,
+            "skin_rise_per_run": (g.after_SKIN.iloc[-1] - g.before_SKIN.iloc[0]) / len(t),
+            "max_thermal_status": g.max_thermal_status.max(),
+            "runs_with_controller_move": int(moved.sum()),
+            "first_run_moved": int(np.argmax(moved.to_numpy())) + 1 if moved.any() else "",
+            "start_battery_c": g.battery_temp_c.iloc[0], "precooldown_wait_s": g.cooldown_wait_s.iloc[0],
+        })
+    summ = pd.DataFrame(rows)
+    summ.to_csv(a.folder / "sustained_summary.csv", index=False)
+
+    tests = compare(raw)
+    tests.to_csv(a.folder / "tests.csv", index=False)
+
+    # Figure 1: run time vs run number
+    fig, ax = plt.subplots(figsize=(8, 4.5))
+    for l in labels:
+        g = raw[raw.label == l].sort_values("order")
+        n = np.arange(1, len(g) + 1)
+        ax.plot(n, g.npb_time_s, marker="o", ms=3, label=l)
+        moved = g.controller_events.fillna("").str.len().to_numpy() > 0
+        if moved.any():
+            ax.scatter(n[moved], g.npb_time_s.to_numpy()[moved], marker="x", color="black", zorder=3,
+                       label=f"{l}: controller moved off prime")
+    ax.set_xlabel("run number (back-to-back, no cooldown)")
+    ax.set_ylabel("NPB run time (s)")
+    ax.set_title("Sustained load: run time as the phone heats up")
+    ax.legend(fontsize=8)
+    fig.tight_layout()
+    fig.savefig(a.folder / "fig_sustained_runtime.png", dpi=150)
+    plt.close(fig)
+
+    # Figure 2: skin and SoC temperature vs session time
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharex=True)
+    for l in labels:
+        s = smp[smp.label == l]
+        axes[0].plot(s.session_s / 60, s.SKIN, label=l)
+        axes[1].plot(s.session_s / 60, s.AP, label=l)
+    axes[0].axhline(38, ls="--", color="red", lw=1, label="Android skin throttling (38 °C)")
+    axes[0].axhline(36, ls=":", color="gray", lw=1, label="controller threshold (36 °C)")
+    axes[0].set_title("Skin temperature")
+    axes[1].set_title("SoC (AP) temperature")
+    for ax in axes:
+        ax.set_xlabel("minutes since start of the strategy's block")
+        ax.set_ylabel("°C")
+        ax.legend(fontsize=7)
+    fig.tight_layout()
+    fig.savefig(a.folder / "fig_sustained_temperature.png", dpi=150)
+    plt.close(fig)
+
+    # Figure 3: clocks over the session (rolling median smooths the 1 s samples)
+    fig, axes = plt.subplots(1, 3, figsize=(13, 3.8), sharex=True)
+    for i, c in enumerate(["prime", "mid", "little"]):
+        for l in labels:
+            s = smp[(smp.label == l) & (smp.phase == "run")]
+            axes[i].plot(s.session_s / 60, s[f"mhz_{c}"].rolling(15, min_periods=1).median(), label=l)
+        axes[i].set_title(f"{c} cluster clock (rolling median)")
+        axes[i].set_xlabel("minutes")
+        axes[i].set_ylabel("MHz")
+    axes[0].legend(fontsize=7)
+    fig.tight_layout()
+    fig.savefig(a.folder / "fig_sustained_clocks.png", dpi=150)
+    plt.close(fig)
+
+    # Figure 4: boxplot of all runs
+    fig, ax = plt.subplots(figsize=(7, 3))
+    ax.boxplot([raw[raw.label == l].npb_time_s for l in labels], orientation="horizontal", tick_labels=labels)
+    ax.set_xlabel("NPB run time (s)")
+    ax.set_title("Sustained load: all runs per strategy")
+    fig.tight_layout()
+    fig.savefig(a.folder / "fig_sustained_box.png", dpi=150)
+    plt.close(fig)
+
+    pd.set_option("display.width", 250)
+    print(summ.round(2).T.to_string())
+    print("\nPairwise comparisons:")
+    print(tests.drop(columns=["group"]).to_string(index=False, float_format=lambda v: f"{v:.4g}"))
+
+
+if __name__ == "__main__":
+    main()
