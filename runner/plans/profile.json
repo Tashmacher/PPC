@@ -1,0 +1,29 @@
+{
+  "name": "profile",
+  "purpose": "Phase 1 (performance): run time, speedup and hardware counters of each program on each core type and cluster, to derive the per-program core weights used by the strategy (approach B). The cooldown keeps throttling out of the timings; temperature is recorded but not analysed here (it refreshes only every ~8-10 s).",
+  "post_window_s": 0,
+  "repetitions": 5,
+  "seed": 20261205,
+  "sample_interval_s": 0.5,
+  "max_runtime_s": 900,
+  "cooldown": {"skin_max": 34.0, "ap_max": 38.0, "min_wait_s": 10, "max_wait_s": 300},
+  "configs": [
+    {"label": "EP 1T prime",        "program": "ep.A", "placement": "prime",    "threads": 1, "counters": true},
+    {"label": "EP 1T mid",          "program": "ep.A", "placement": "mid1",     "threads": 1, "counters": true},
+    {"label": "EP 1T little",       "program": "ep.A", "placement": "little1",  "threads": 1, "counters": true},
+    {"label": "EP 3T little",       "program": "ep.A", "placement": "little",   "threads": 3, "bind": true, "counters": true},
+    {"label": "EP 4T mid",          "program": "ep.A", "placement": "mid",      "threads": 4, "bind": true, "counters": true},
+    {"label": "EP 5T mid+prime",    "program": "ep.A", "placement": "midprime", "threads": 5, "bind": true, "counters": true},
+    {"label": "EP 8T all bound",    "program": "ep.A", "placement": "all",      "threads": 8, "bind": true, "counters": true},
+    {"label": "EP 8T default (A)",  "program": "ep.A", "placement": "default",  "threads": 8, "counters": true},
+
+    {"label": "CG 1T prime",        "program": "cg.A", "placement": "prime",    "threads": 1, "counters": true},
+    {"label": "CG 1T mid",          "program": "cg.A", "placement": "mid1",     "threads": 1, "counters": true},
+    {"label": "CG 1T little",       "program": "cg.A", "placement": "little1",  "threads": 1, "counters": true},
+    {"label": "CG 3T little",       "program": "cg.A", "placement": "little",   "threads": 3, "bind": true, "counters": true},
+    {"label": "CG 4T mid",          "program": "cg.A", "placement": "mid",      "threads": 4, "bind": true, "counters": true},
+    {"label": "CG 5T mid+prime",    "program": "cg.A", "placement": "midprime", "threads": 5, "bind": true, "counters": true},
+    {"label": "CG 8T all bound",    "program": "cg.A", "placement": "all",      "threads": 8, "bind": true, "counters": true},
+    {"label": "CG 8T default (A)",  "program": "cg.A", "placement": "default",  "threads": 8, "counters": true}
+  ]
+}

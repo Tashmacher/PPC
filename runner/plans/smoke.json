@@ -1,0 +1,16 @@
+{
+  "name": "smoke",
+  "purpose": "Check every runner feature end to end in a few minutes. Numbers are not data.",
+  "repetitions": 2,
+  "seed": 1,
+  "sample_interval_s": 0.5,
+  "max_runtime_s": 300,
+  "cooldown": {"skin_max": 35.0, "ap_max": 40.0, "min_wait_s": 3, "max_wait_s": 120},
+  "configs": [
+    {"label": "A default cg.W", "program": "cg.W", "placement": "default", "threads": 8},
+    {"label": "mid bound cg.W", "program": "cg.W", "placement": "mid", "threads": 4, "bind": true},
+    {"label": "prime counters ep.W", "program": "ep.W", "placement": "prime", "threads": 1, "counters": true},
+    {"label": "C2 controller test ep.A", "program": "ep.A", "placement": "midprime", "threads": 5,
+     "controller": {"sensor": "AP", "hot": 0.0, "cool": -100.0, "hot_mask": "78"}}
+  ]
+}
