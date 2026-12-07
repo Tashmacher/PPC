@@ -1,0 +1,8 @@
+program,label,placement,threads,n,all_verified,median_s,q1_s,q3_s,min_s,max_s,cv_pct,speedup_vs_ref,shapiro_p,max_AP_c
+ep.A.mod,EP 8T all dynamic,all,8,5,True,2.43,2.42,2.44,2.41,2.44,0.537001845568585,,0.4211496560820856,25.6
+ep.A,EP 8T default (A),default,8,5,True,3.14,3.13,3.14,3.12,3.14,0.2853947641990808,,0.04595431801099265,24.4
+ep.A.mod,EP 8T all equal (mod),all,8,5,True,5.12,5.07,5.17,4.93,5.21,2.1299569590588674,,0.6407111388201818,24.6
+ep.A,EP 8T all equal (orig),all,8,5,True,4.94,4.9,4.96,4.88,5.14,2.081871181750812,,0.11903529119366035,24.8
+ep.A.mod,EP 8T all weighted,all,8,5,True,2.67,2.64,2.72,2.59,2.74,2.2672352142007473,,0.8404177500431842,25.4
+ep.A,EP 5T mid+prime equal (orig),midprime,5,5,True,2.95,2.94,2.96,2.94,2.96,0.3389830508474579,,0.11850988780546573,25.3
+ep.A.mod,EP 5T mid+prime weighted,midprime,5,5,True,2.91,2.9,2.92,2.9,2.93,0.4477474179397451,,0.4211496560821017,25.3
