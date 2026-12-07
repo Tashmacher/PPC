@@ -1,0 +1,122 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="ole_IKkICbnk3P0Q2oTz">
+    <mxGraphModel dx="1990" dy="1129" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="1cZIABdDlvk0xgdGDCH7-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="500" width="650" x="80" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="200" width="620" x="95" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="1cZIABdDlvk0xgdGDCH7-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Prime&lt;br&gt;2,9 GHz Cortex-A720" vertex="1">
+          <mxGeometry height="60" width="130" x="111" y="725" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Mid&lt;br&gt;2.6 GHz Cortex-720" vertex="1">
+          <mxGeometry height="60" width="130" x="343" y="725" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Little&lt;br&gt;1.95 GHz Cortex-520" vertex="1">
+          <mxGeometry height="60" width="130" x="561" y="725" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="30" width="25" x="163.5" y="785" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="30" width="25" x="356" y="785" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="30" width="25" x="381" y="785" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="30" width="25" x="406" y="785" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="30" width="25" x="431" y="785" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="30" width="25" x="591" y="785" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="30" width="25" x="616" y="785" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="30" width="25" x="641" y="785" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="250" width="620" x="70" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-26" edge="1" parent="1" source="Ka8FbKUN3AJTwgxlMxO8-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Ka8FbKUN3AJTwgxlMxO8-22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-27" edge="1" parent="1" source="Ka8FbKUN3AJTwgxlMxO8-15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Ka8FbKUN3AJTwgxlMxO8-21">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-15" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Harness Python runner" vertex="1">
+          <mxGeometry height="60" width="120" x="90" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-17" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Phone Galaxy A57" vertex="1">
+          <mxGeometry height="30" width="120" x="347.5" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-19" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="CPU" vertex="1">
+          <mxGeometry height="30" width="60" x="378" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-20" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Computer" vertex="1">
+          <mxGeometry height="30" width="60" x="363.5" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-34" edge="1" parent="1" source="Ka8FbKUN3AJTwgxlMxO8-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Ka8FbKUN3AJTwgxlMxO8-25">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-21" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="adb client" vertex="1">
+          <mxGeometry height="60" width="120" x="473" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-22" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Python analyst" vertex="1">
+          <mxGeometry height="60" width="120" x="313.5" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-30" edge="1" parent="1" source="Ka8FbKUN3AJTwgxlMxO8-24" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;dashPattern=1 4;" target="Ka8FbKUN3AJTwgxlMxO8-15">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-24" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Android NDK&lt;br&gt;Compiles benchmarks" vertex="1">
+          <mxGeometry height="60" width="120" x="90" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-33" edge="1" parent="1" source="Ka8FbKUN3AJTwgxlMxO8-25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=classic;startFill=1;" target="Ka8FbKUN3AJTwgxlMxO8-31">
+          <mxGeometry relative="1" x="-0.0005" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="150" />
+              <mxPoint x="740" y="340" />
+              <mxPoint x="40" y="340" />
+              <mxPoint x="40" y="447.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-25" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="USB" vertex="1">
+          <mxGeometry height="35" width="60" x="655" y="132.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-37" edge="1" parent="1" source="Ka8FbKUN3AJTwgxlMxO8-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Ka8FbKUN3AJTwgxlMxO8-36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-28" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="adb shell + tasket" vertex="1">
+          <mxGeometry height="60" width="120" x="170" y="417.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-35" edge="1" parent="1" source="Ka8FbKUN3AJTwgxlMxO8-31" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Ka8FbKUN3AJTwgxlMxO8-28">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-31" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="USB" vertex="1">
+          <mxGeometry height="35" width="60" x="60" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-39" edge="1" parent="1" source="Ka8FbKUN3AJTwgxlMxO8-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Ka8FbKUN3AJTwgxlMxO8-38">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-36" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="NPB benchmark" vertex="1">
+          <mxGeometry height="60" width="120" x="347.5" y="417.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-40" edge="1" parent="1" source="Ka8FbKUN3AJTwgxlMxO8-38" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Ka8FbKUN3AJTwgxlMxO8-19">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Ka8FbKUN3AJTwgxlMxO8-38" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Kernel scheduler (EAS)" vertex="1">
+          <mxGeometry height="90" width="615" x="100" y="520" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
