@@ -1,0 +1,7 @@
+program,core,median_s,weight
+cg.A,prime,0.65,1.0
+cg.A,mid1,0.82,0.7926829268292683
+cg.A,little1,5.09,0.12770137524557956
+ep.A,mid1,14.66,0.88881309686221
+ep.A,little1,38.1,0.34199475065616797
+ep.A,prime,13.03,1.0
