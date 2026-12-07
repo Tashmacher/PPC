@@ -1,0 +1,11 @@
+# NDK r30 build for Android arm64 (used by setparams only to record build settings)
+CC = aarch64-linux-android37-clang++ -std=c++14
+CLINK = $(CC)
+C_LIB = -lm
+C_INC = -I../common
+CFLAGS = -O3 -fopenmp -static-openmp -static-libstdc++
+CLINKFLAGS = -O3 -fopenmp -static-openmp -static-libstdc++
+UCC = aarch64-linux-android37-clang++
+BINDIR = ../bin
+RAND = randdp
+WTIME = wtime.cpp
