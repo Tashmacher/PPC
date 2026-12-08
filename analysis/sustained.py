@@ -21,6 +21,13 @@ import pandas as pd
 from analyze import compare
 
 
+def guard_engaged(g: pd.DataFrame) -> pd.Series:
+    """Runs that the predictive guard started without the prime core (False if no guard)."""
+    if "guard_engaged" not in g:
+        return pd.Series(False, index=g.index)
+    return g.guard_engaged.astype(str).str.lower() == "true"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("folder", type=Path)
@@ -41,6 +48,7 @@ def main() -> None:
         s = smp[smp.label == l]
         minutes = s.session_s.max() / 60
         moved = g.controller_events.fillna("").str.len() > 0
+        guarded = guard_engaged(g)
         rows.append({
             "label": l, "runs": len(t), "all_verified": bool(g.verified.all()),
             "median_s": np.median(t), "first10_median_s": np.median(t[:10]), "last10_median_s": np.median(t[-10:]),
@@ -54,6 +62,10 @@ def main() -> None:
             "max_thermal_status": g.max_thermal_status.max(),
             "runs_with_controller_move": int(moved.sum()),
             "first_run_moved": int(np.argmax(moved.to_numpy())) + 1 if moved.any() else "",
+            "runs_guard_without_prime": int(guarded.sum()),
+            "first_run_guard_engaged": int(np.argmax(guarded.to_numpy())) + 1 if guarded.any() else "",
+            "minute_guard_engaged": round((s[s.run_id == g.run_id.to_numpy()[np.argmax(guarded.to_numpy())]]
+                                           .session_s.min()) / 60, 2) if guarded.any() else "",
             "start_battery_c": g.battery_temp_c.iloc[0], "precooldown_wait_s": g.cooldown_wait_s.iloc[0],
         })
     summ = pd.DataFrame(rows)
@@ -72,6 +84,10 @@ def main() -> None:
         if moved.any():
             ax.scatter(n[moved], g.npb_time_s.to_numpy()[moved], marker="x", color="black", zorder=3,
                        label=f"{l}: controller moved off prime")
+        guarded = guard_engaged(g).to_numpy()
+        if guarded.any():
+            ax.axvline(n[np.argmax(guarded)], ls=":", lw=1, color=ax.lines[-1].get_color(),
+                       label=f"{l}: guard starts runs without prime")
     ax.set_xlabel("run number (back-to-back, no cooldown)")
     ax.set_ylabel("NPB run time (s)")
     ax.set_title("Sustained load: run time as the phone heats up")
@@ -87,7 +103,7 @@ def main() -> None:
         axes[0].plot(s.session_s / 60, s.SKIN, label=l)
         axes[1].plot(s.session_s / 60, s.AP, label=l)
     axes[0].axhline(38, ls="--", color="red", lw=1, label="Android skin throttling (38 °C)")
-    axes[0].axhline(36, ls=":", color="gray", lw=1, label="controller threshold (36 °C)")
+    axes[0].axhline(36, ls=":", color="gray", lw=1, label="controller / G36 threshold (36 °C)")
     axes[0].set_title("Skin temperature")
     axes[1].set_title("SoC (AP) temperature")
     for ax in axes:

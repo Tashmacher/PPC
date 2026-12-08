@@ -8,6 +8,8 @@ Runs on the laptop and drives the phone over adb. For every run it:
   4. samples cluster clocks and temperatures every ~0.5 s while it runs, and, for
      configurations with a thermal controller, moves the program's threads to other
      cores when a temperature threshold is crossed (approach C2);
+     for configurations with a predictive guard (runner/guard.py), decides before each
+     run of a sustained block whether it starts without the prime core;
   5. parses NPB's own "Time in seconds" and "Verification" lines, and optionally the
      hardware counters from simpleperf;
   6. appends one row to raw.csv (and the samples to samples.csv).
@@ -36,6 +38,8 @@ import threading
 import time
 from pathlib import Path
 
+from guard import PredictiveGuard
+
 ADB = r"C:\Users\nb30979\android-platform-tools\platform-tools\adb.exe"
 PHONE_DIR = "/data/local/tmp/npb/bin"
 STUDY = Path(__file__).resolve().parent.parent
@@ -53,6 +57,7 @@ PLACEMENTS = {
 }
 POLICIES = {"little": 0, "mid": 3, "prime": 7}
 SENSORS = ("AP", "SKIN", "BATTERY")
+GUARD_KEYS = ("engaged", "T_now", "slope_c_per_min", "T_proj", "reason")
 COUNTER_EVENTS = ["cpu-cycles:u", "instructions:u", "raw-stall-backend-mem:u", "cache-misses:u"]
 
 
@@ -183,11 +188,20 @@ def cooldown(sh: PhoneShell, cd: dict) -> tuple[float, dict]:
 
 
 def run_one(sh: PhoneShell, cfg: dict, plan: dict, run_id: int,
-            cool: bool = True) -> tuple[dict, list[dict]]:
+            cool: bool = True, guard: PredictiveGuard | None = None) -> tuple[dict, list[dict]]:
     if cool:
         waited, before = cooldown(sh, plan["cooldown"])
     else:  # sustained mode: next run starts immediately, heat accumulates
         waited, before = 0.0, read_state(sh)
+    gdec = {}
+    if guard is not None:
+        if cool:  # a new block starts: forget the previous block's history
+            guard.reset()
+        if guard.sensor in before:
+            guard.observe(before["phone_ns"] / 1e9, before[guard.sensor])
+        gdec = guard.decide()
+        if gdec["engaged"]:  # placed once at launch, never migrated mid-run
+            cfg = {**cfg, "mask": guard.hot_mask}
     bat = battery_and_screen(sh)
     samples, events = [], []
     done = threading.Event()
@@ -209,6 +223,8 @@ def run_one(sh: PhoneShell, cfg: dict, plan: dict, run_id: int,
             s["t_s"] = round(time.time() - t_start, 3)
             s["phase"] = phase[0]
             s["event"] = ""
+            if guard is not None and guard.sensor in s:
+                guard.observe(s["phone_ns"] / 1e9, s[guard.sensor])
             if ctl and phase[0] == "run":  # thermal controller with hysteresis (approach C2)
                 v = s.get(ctl["sensor"], 0)
                 if not moved and v >= ctl["hot"]:
@@ -244,7 +260,8 @@ def run_one(sh: PhoneShell, cfg: dict, plan: dict, run_id: int,
     run_s = [s for s in samples if s["phase"] == "run"]
 
     row = {"run_id": run_id, "label": cfg["label"], "program": cfg["program"],
-           "placement": cfg.get("placement", ""), "mask": normal_mask if cfg.get("placement") != "default" else "",
+           "placement": cfg.get("placement", ""),
+           "mask": (cfg.get("mask") or normal_mask) if cfg.get("placement") != "default" else "",
            "threads": cfg["threads"], "bind": bool(cfg.get("bind")),
            "env": json.dumps(cfg.get("env", {})), "controller": json.dumps(ctl) if ctl else "",
            **parse_npb(out), "wall_s": round(wall, 3), "cooldown_wait_s": round(waited, 1),
@@ -255,7 +272,8 @@ def run_one(sh: PhoneShell, cfg: dict, plan: dict, run_id: int,
            **{f"mean_mhz_{c}": round(sum(s[f"mhz_{c}"] for s in run_s) / len(run_s))
               if run_s else "" for c in POLICIES},
            **{f"min_mhz_{c}": min((s[f"mhz_{c}"] for s in run_s), default="") for c in POLICIES},
-           "n_samples": len(run_s), "controller_events": " | ".join(events), **bat}
+           "n_samples": len(run_s), "controller_events": " | ".join(events),
+           **{f"guard_{k}": gdec.get(k, "") for k in GUARD_KEYS}, **bat}
     if not row["verified"]:
         row["error_output"] = out[-500:].replace("\n", " ")
     for s in samples:
@@ -345,9 +363,13 @@ def main() -> None:
         raw_f = open(a.out / "raw.csv", "w", newline="", encoding="utf-8")
         smp_f = open(a.out / "samples.csv", "w", newline="", encoding="utf-8")
         raw_w = smp_w = None
+        guards = {ci: PredictiveGuard(c["guard"]) for ci, c in enumerate(plan["configs"]) if c.get("guard")}
+        if guards and not sustained:
+            sys.exit("the predictive guard needs order 'sustained' (it learns within a block)")
         for i, (ci, rep) in enumerate(order):
             cfg = plan["configs"][ci]
-            row, samples = run_one(sh, cfg, plan, i, cool=(not sustained or rep == 0))
+            row, samples = run_one(sh, cfg, plan, i, cool=(not sustained or rep == 0),
+                                   guard=guards.get(ci))
             row = {"order": i, "rep": rep, **row}
             if raw_w is None:
                 raw_w = csv.DictWriter(raw_f, fieldnames=list(row) + ["error_output"])
@@ -363,7 +385,10 @@ def main() -> None:
             ok = "ok " if row["verified"] else "FAIL"
             print(f"[{i + 1}/{len(order)}] {ok} {cfg['label']:<28} {row['npb_time_s']:>7} s  "
                   f"skin {row['before_SKIN']}->{row['after_SKIN']}  waited {row['cooldown_wait_s']} s"
-                  + (f"  {row['controller_events']}" if row["controller_events"] else ""), flush=True)
+                  + (f"  {row['controller_events']}" if row["controller_events"] else "")
+                  + (f"  guard {row['guard_reason']} proj {row['guard_T_proj']}"
+                     f"{' ENGAGED' if row['guard_engaged'] else ''}" if row["guard_reason"] else ""),
+                  flush=True)
         raw_f.close()
         smp_f.close()
         env["finished"] = dt.datetime.now().isoformat(timespec="seconds")

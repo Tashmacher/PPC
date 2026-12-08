@@ -1,0 +1,18 @@
+{
+  "name": "test4-guard",
+  "purpose": "Test 4 (predictive thermal guard): EP class B, 8 threads, 120 back-to-back runs (~20 min) per block. B = all cores, no guard (same-day reference). G38 = predictive guard with Android's real 38 C skin limit: expected never to engage (Test 3 levelled off at 36.7 C), so it should match B. G36 = the same guard with the limit set to 36 C, standing in for a hotter situation in which the skin does reach the limit; it is compared with Test 3's reactive C, which used the same 36 C threshold. The guard projects the skin temperature 3 min ahead from the last 5 min (exponential fit, after a 3 min warm-up) and, when the projection reaches the limit, starts the following runs on CPUs 0-6 (no prime) without migrating threads mid-run. Stricter cooldown than Test 3 so that all blocks start from a similar temperature.",
+  "order": "sustained",
+  "repetitions": 120,
+  "seed": 20261208,
+  "sample_interval_s": 1.0,
+  "post_window_s": 0,
+  "max_runtime_s": 600,
+  "cooldown": {"skin_max": 27.0, "ap_max": 30.0, "min_wait_s": 120, "max_wait_s": 2400},
+  "configs": [
+    {"label": "EP-B B performance", "program": "ep.B.mod", "placement": "all", "threads": 8, "bind": true, "env": {"OMP_SCHEDULE": "dynamic,1"}},
+    {"label": "EP-B G38 guard",     "program": "ep.B.mod", "placement": "all", "threads": 8, "bind": true, "env": {"OMP_SCHEDULE": "dynamic,1"},
+     "guard": {"sensor": "SKIN", "limit": 38.0, "horizon_s": 180, "window_s": 300, "warmup_s": 180, "model": "exp", "hot_mask": "7f"}},
+    {"label": "EP-B G36 guard",     "program": "ep.B.mod", "placement": "all", "threads": 8, "bind": true, "env": {"OMP_SCHEDULE": "dynamic,1"},
+     "guard": {"sensor": "SKIN", "limit": 36.0, "horizon_s": 180, "window_s": 300, "warmup_s": 180, "model": "exp", "hot_mask": "7f"}}
+  ]
+}

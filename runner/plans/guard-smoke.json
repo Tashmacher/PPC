@@ -1,0 +1,15 @@
+{
+  "name": "guard-smoke",
+  "purpose": "Live check of the predictive guard plumbing: the limit is set to 20 C so the guard engages at once (emergency rule) and the runs must start on CPUs 0-6 (mask 7f).",
+  "order": "sustained",
+  "repetitions": 3,
+  "seed": 1,
+  "sample_interval_s": 1.0,
+  "post_window_s": 0,
+  "max_runtime_s": 120,
+  "cooldown": {"skin_max": 99, "ap_max": 99, "min_wait_s": 1, "max_wait_s": 1},
+  "configs": [
+    {"label": "EP-B G smoke", "program": "ep.B.mod", "placement": "all", "threads": 8, "bind": true, "env": {"OMP_SCHEDULE": "dynamic,1"},
+     "guard": {"sensor": "SKIN", "limit": 20.0}}
+  ]
+}
