@@ -1,0 +1,362 @@
+note: phone screen state is Dozing (recorded per run)
+[1/360] ok  EP-B G38 guard                  9.51 s  skin 25.8->26.2  waited 120.2 s  guard warm-up proj None
+[2/360] ok  EP-B G38 guard                  9.51 s  skin 26.2->26.9  waited 0.0 s  guard warm-up proj None
+[3/360] ok  EP-B G38 guard                  9.49 s  skin 26.9->27.4  waited 0.0 s  guard warm-up proj None
+[4/360] ok  EP-B G38 guard                  9.49 s  skin 27.4->27.8  waited 0.0 s  guard warm-up proj None
+[5/360] ok  EP-B G38 guard                  9.51 s  skin 27.8->28.1  waited 0.0 s  guard warm-up proj None
+[6/360] ok  EP-B G38 guard                  9.50 s  skin 28.1->28.4  waited 0.0 s  guard warm-up proj None
+[7/360] ok  EP-B G38 guard                  9.52 s  skin 28.4->28.7  waited 0.0 s  guard warm-up proj None
+[8/360] ok  EP-B G38 guard                  9.50 s  skin 28.7->29.0  waited 0.0 s  guard warm-up proj None
+[9/360] ok  EP-B G38 guard                  9.48 s  skin 29.0->29.2  waited 0.0 s  guard warm-up proj None
+[10/360] ok  EP-B G38 guard                  9.50 s  skin 29.2->29.5  waited 0.0 s  guard warm-up proj None
+[11/360] ok  EP-B G38 guard                  9.51 s  skin 29.5->29.7  waited 0.0 s  guard warm-up proj None
+[12/360] ok  EP-B G38 guard                  9.50 s  skin 29.7->29.9  waited 0.0 s  guard warm-up proj None
+[13/360] ok  EP-B G38 guard                  9.50 s  skin 29.9->30.1  waited 0.0 s  guard warm-up proj None
+[14/360] ok  EP-B G38 guard                  9.51 s  skin 30.1->30.2  waited 0.0 s  guard warm-up proj None
+[15/360] ok  EP-B G38 guard                  9.52 s  skin 30.2->30.4  waited 0.0 s  guard warm-up proj None
+[16/360] ok  EP-B G38 guard                  9.50 s  skin 30.4->30.6  waited 0.0 s  guard warm-up proj None
+[17/360] ok  EP-B G38 guard                  9.51 s  skin 30.6->30.8  waited 0.0 s  guard warm-up proj None
+[18/360] ok  EP-B G38 guard                  9.53 s  skin 30.8->30.9  waited 0.0 s  guard warm-up proj None
+[19/360] ok  EP-B G38 guard                  9.52 s  skin 30.9->31.0  waited 0.0 s  guard predicted ok proj 32.72
+[20/360] ok  EP-B G38 guard                  9.50 s  skin 31.0->31.2  waited 0.0 s  guard predicted ok proj 32.54
+[21/360] ok  EP-B G38 guard                  9.52 s  skin 31.2->31.3  waited 0.0 s  guard predicted ok proj 32.67
+[22/360] ok  EP-B G38 guard                  9.54 s  skin 31.3->31.5  waited 0.0 s  guard predicted ok proj 32.76
+[23/360] ok  EP-B G38 guard                  9.69 s  skin 31.5->31.6  waited 0.0 s  guard predicted ok proj 32.96
+[24/360] ok  EP-B G38 guard                  9.49 s  skin 31.6->31.7  waited 0.0 s  guard predicted ok proj 33.13
+[25/360] ok  EP-B G38 guard                  9.50 s  skin 31.7->31.8  waited 0.0 s  guard predicted ok proj 33.19
+[26/360] ok  EP-B G38 guard                  9.51 s  skin 31.8->31.9  waited 0.0 s  guard predicted ok proj 33.21
+[27/360] ok  EP-B G38 guard                  9.52 s  skin 31.9->32.1  waited 0.0 s  guard predicted ok proj 33.22
+[28/360] ok  EP-B G38 guard                  9.49 s  skin 32.1->32.2  waited 0.0 s  guard predicted ok proj 33.35
+[29/360] ok  EP-B G38 guard                  9.53 s  skin 32.2->32.2  waited 0.0 s  guard predicted ok proj 33.51
+[30/360] ok  EP-B G38 guard                  9.53 s  skin 32.2->32.4  waited 0.0 s  guard predicted ok proj 33.48
+[31/360] ok  EP-B G38 guard                  9.52 s  skin 32.4->32.5  waited 0.0 s  guard predicted ok proj 33.57
+[32/360] ok  EP-B G38 guard                  9.50 s  skin 32.5->32.5  waited 0.0 s  guard predicted ok proj 33.7
+[33/360] ok  EP-B G38 guard                  9.50 s  skin 32.5->32.6  waited 0.0 s  guard predicted ok proj 33.7
+[34/360] ok  EP-B G38 guard                  9.50 s  skin 32.6->32.7  waited 0.0 s  guard predicted ok proj 33.71
+[35/360] ok  EP-B G38 guard                  9.51 s  skin 32.7->32.8  waited 0.0 s  guard predicted ok proj 33.75
+[36/360] ok  EP-B G38 guard                  9.50 s  skin 32.8->32.9  waited 0.0 s  guard predicted ok proj 33.79
+[37/360] ok  EP-B G38 guard                  9.52 s  skin 32.9->32.9  waited 0.0 s  guard predicted ok proj 33.87
+[38/360] ok  EP-B G38 guard                  9.49 s  skin 32.9->33.0  waited 0.0 s  guard predicted ok proj 33.86
+[39/360] ok  EP-B G38 guard                  9.50 s  skin 33.0->33.1  waited 0.0 s  guard predicted ok proj 33.9
+[40/360] ok  EP-B G38 guard                  9.48 s  skin 33.1->33.2  waited 0.0 s  guard predicted ok proj 33.99
+[41/360] ok  EP-B G38 guard                  9.50 s  skin 33.2->33.3  waited 0.0 s  guard predicted ok proj 34.06
+[42/360] ok  EP-B G38 guard                  9.47 s  skin 33.3->33.4  waited 0.0 s  guard predicted ok proj 34.14
+[43/360] ok  EP-B G38 guard                  9.50 s  skin 33.4->33.5  waited 0.0 s  guard predicted ok proj 34.17
+[44/360] ok  EP-B G38 guard                  9.50 s  skin 33.5->33.6  waited 0.0 s  guard predicted ok proj 34.21
+[45/360] ok  EP-B G38 guard                  9.48 s  skin 33.6->33.6  waited 0.0 s  guard predicted ok proj 34.3
+[46/360] ok  EP-B G38 guard                  9.47 s  skin 33.6->33.7  waited 0.0 s  guard predicted ok proj 34.42
+[47/360] ok  EP-B G38 guard                  9.52 s  skin 33.7->33.8  waited 0.0 s  guard predicted ok proj 34.48
+[48/360] ok  EP-B G38 guard                  9.51 s  skin 33.8->33.8  waited 0.0 s  guard predicted ok proj 34.55
+[49/360] ok  EP-B G38 guard                  9.52 s  skin 33.8->33.9  waited 0.0 s  guard predicted ok proj 34.64
+[50/360] ok  EP-B G38 guard                  9.50 s  skin 33.9->33.9  waited 0.0 s  guard predicted ok proj 34.71
+[51/360] ok  EP-B G38 guard                  9.48 s  skin 33.9->34.0  waited 0.0 s  guard predicted ok proj 34.78
+[52/360] ok  EP-B G38 guard                  9.51 s  skin 34.0->34.1  waited 0.0 s  guard predicted ok proj 34.85
+[53/360] ok  EP-B G38 guard                  9.49 s  skin 34.1->34.1  waited 0.0 s  guard predicted ok proj 34.89
+[54/360] ok  EP-B G38 guard                  9.52 s  skin 34.1->34.2  waited 0.0 s  guard predicted ok proj 34.97
+[55/360] ok  EP-B G38 guard                  9.49 s  skin 34.2->34.3  waited 0.0 s  guard predicted ok proj 35.01
+[56/360] ok  EP-B G38 guard                  9.50 s  skin 34.3->34.3  waited 0.0 s  guard predicted ok proj 35.11
+[57/360] ok  EP-B G38 guard                  9.49 s  skin 34.3->34.4  waited 0.0 s  guard predicted ok proj 35.22
+[58/360] ok  EP-B G38 guard                  9.52 s  skin 34.4->34.4  waited 0.0 s  guard predicted ok proj 35.26
+[59/360] ok  EP-B G38 guard                  9.50 s  skin 34.4->34.5  waited 0.0 s  guard predicted ok proj 35.3
+[60/360] ok  EP-B G38 guard                  9.50 s  skin 34.5->34.6  waited 0.0 s  guard predicted ok proj 35.35
+[61/360] ok  EP-B G38 guard                  9.54 s  skin 34.6->34.6  waited 0.0 s  guard predicted ok proj 35.39
+[62/360] ok  EP-B G38 guard                  9.50 s  skin 34.6->34.7  waited 0.0 s  guard predicted ok proj 35.43
+[63/360] ok  EP-B G38 guard                  9.47 s  skin 34.7->34.7  waited 0.0 s  guard predicted ok proj 35.5
+[64/360] ok  EP-B G38 guard                  9.49 s  skin 34.7->34.8  waited 0.0 s  guard predicted ok proj 35.57
+[65/360] ok  EP-B G38 guard                  9.51 s  skin 34.8->34.8  waited 0.0 s  guard predicted ok proj 35.61
+[66/360] ok  EP-B G38 guard                  9.50 s  skin 34.8->34.9  waited 0.0 s  guard predicted ok proj 35.63
+[67/360] ok  EP-B G38 guard                  9.49 s  skin 34.9->34.9  waited 0.0 s  guard predicted ok proj 35.67
+[68/360] ok  EP-B G38 guard                  9.49 s  skin 34.9->35.0  waited 0.0 s  guard predicted ok proj 35.74
+[69/360] ok  EP-B G38 guard                  9.53 s  skin 35.0->35.0  waited 0.0 s  guard predicted ok proj 35.8
+[70/360] ok  EP-B G38 guard                  9.51 s  skin 35.0->35.1  waited 0.0 s  guard predicted ok proj 35.84
+[71/360] ok  EP-B G38 guard                  9.50 s  skin 35.1->35.1  waited 0.0 s  guard predicted ok proj 35.87
+[72/360] ok  EP-B G38 guard                  9.51 s  skin 35.1->35.2  waited 0.0 s  guard predicted ok proj 35.9
+[73/360] ok  EP-B G38 guard                  9.54 s  skin 35.2->35.2  waited 0.0 s  guard predicted ok proj 35.96
+[74/360] ok  EP-B G38 guard                  9.49 s  skin 35.2->35.2  waited 0.0 s  guard predicted ok proj 36.0
+[75/360] ok  EP-B G38 guard                  9.51 s  skin 35.2->35.3  waited 0.0 s  guard predicted ok proj 35.97
+[76/360] ok  EP-B G38 guard                  9.57 s  skin 35.3->35.3  waited 0.0 s  guard predicted ok proj 35.97
+[77/360] ok  EP-B G38 guard                  9.52 s  skin 35.3->35.4  waited 0.0 s  guard predicted ok proj 35.98
+[78/360] ok  EP-B G38 guard                  9.49 s  skin 35.4->35.4  waited 0.0 s  guard predicted ok proj 35.99
+[79/360] ok  EP-B G38 guard                  9.48 s  skin 35.4->35.5  waited 0.0 s  guard predicted ok proj 36.0
+[80/360] ok  EP-B G38 guard                  9.49 s  skin 35.5->35.5  waited 0.0 s  guard predicted ok proj 36.04
+[81/360] ok  EP-B G38 guard                  9.52 s  skin 35.5->35.5  waited 0.0 s  guard predicted ok proj 36.1
+[82/360] ok  EP-B G38 guard                  9.52 s  skin 35.5->35.5  waited 0.0 s  guard predicted ok proj 36.11
+[83/360] ok  EP-B G38 guard                  9.49 s  skin 35.5->35.6  waited 0.0 s  guard predicted ok proj 36.07
+[84/360] ok  EP-B G38 guard                  9.50 s  skin 35.6->35.6  waited 0.0 s  guard predicted ok proj 36.1
+[85/360] ok  EP-B G38 guard                  9.51 s  skin 35.6->35.7  waited 0.0 s  guard predicted ok proj 36.12
+[86/360] ok  EP-B G38 guard                  9.48 s  skin 35.7->35.7  waited 0.0 s  guard predicted ok proj 36.15
+[87/360] ok  EP-B G38 guard                  9.49 s  skin 35.7->35.8  waited 0.0 s  guard predicted ok proj 36.19
+[88/360] ok  EP-B G38 guard                  9.54 s  skin 35.8->35.8  waited 0.0 s  guard predicted ok proj 36.25
+[89/360] ok  EP-B G38 guard                  9.50 s  skin 35.8->35.8  waited 0.0 s  guard predicted ok proj 36.34
+[90/360] ok  EP-B G38 guard                  9.50 s  skin 35.8->35.8  waited 0.0 s  guard predicted ok proj 36.36
+[91/360] ok  EP-B G38 guard                  9.48 s  skin 35.8->35.9  waited 0.0 s  guard predicted ok proj 36.33
+[92/360] ok  EP-B G38 guard                  9.52 s  skin 35.9->35.9  waited 0.0 s  guard predicted ok proj 36.39
+[93/360] ok  EP-B G38 guard                  9.54 s  skin 35.9->36.0  waited 0.0 s  guard predicted ok proj 36.39
+[94/360] ok  EP-B G38 guard                  9.51 s  skin 36.0->36.0  waited 0.0 s  guard predicted ok proj 36.48
+[95/360] ok  EP-B G38 guard                  9.47 s  skin 36.0->36.0  waited 0.0 s  guard predicted ok proj 36.51
+[96/360] ok  EP-B G38 guard                  9.50 s  skin 36.1->36.1  waited 0.0 s  guard predicted ok proj 36.56
+[97/360] ok  EP-B G38 guard                  9.48 s  skin 36.1->36.2  waited 0.0 s  guard predicted ok proj 36.63
+[98/360] ok  EP-B G38 guard                  9.49 s  skin 36.2->36.2  waited 0.0 s  guard predicted ok proj 36.7
+[99/360] ok  EP-B G38 guard                  9.52 s  skin 36.2->36.2  waited 0.0 s  guard predicted ok proj 36.79
+[100/360] ok  EP-B G38 guard                  9.50 s  skin 36.2->36.3  waited 0.0 s  guard predicted ok proj 36.87
+[101/360] ok  EP-B G38 guard                  9.50 s  skin 36.3->36.3  waited 0.0 s  guard predicted ok proj 36.89
+[102/360] ok  EP-B G38 guard                  9.48 s  skin 36.3->36.4  waited 0.0 s  guard predicted ok proj 36.95
+[103/360] ok  EP-B G38 guard                  9.48 s  skin 36.4->36.4  waited 0.0 s  guard predicted ok proj 36.99
+[104/360] ok  EP-B G38 guard                  9.49 s  skin 36.4->36.4  waited 0.0 s  guard predicted ok proj 37.04
+[105/360] ok  EP-B G38 guard                  9.50 s  skin 36.4->36.5  waited 0.0 s  guard predicted ok proj 37.07
+[106/360] ok  EP-B G38 guard                  9.49 s  skin 36.5->36.5  waited 0.0 s  guard predicted ok proj 37.11
+[107/360] ok  EP-B G38 guard                  9.47 s  skin 36.5->36.5  waited 0.0 s  guard predicted ok proj 37.15
+[108/360] ok  EP-B G38 guard                  9.49 s  skin 36.5->36.6  waited 0.0 s  guard predicted ok proj 37.19
+[109/360] ok  EP-B G38 guard                  9.50 s  skin 36.6->36.6  waited 0.0 s  guard predicted ok proj 37.22
+[110/360] ok  EP-B G38 guard                  9.47 s  skin 36.6->36.6  waited 0.0 s  guard predicted ok proj 37.28
+[111/360] ok  EP-B G38 guard                  9.49 s  skin 36.6->36.7  waited 0.0 s  guard predicted ok proj 37.28
+[112/360] ok  EP-B G38 guard                  9.47 s  skin 36.7->36.7  waited 0.0 s  guard predicted ok proj 37.3
+[113/360] ok  EP-B G38 guard                  9.51 s  skin 36.7->36.7  waited 0.0 s  guard predicted ok proj 37.37
+[114/360] ok  EP-B G38 guard                  9.47 s  skin 36.7->36.7  waited 0.0 s  guard predicted ok proj 37.36
+[115/360] ok  EP-B G38 guard                  9.48 s  skin 36.7->36.7  waited 0.0 s  guard predicted ok proj 37.33
+[116/360] ok  EP-B G38 guard                  9.48 s  skin 36.7->36.8  waited 0.0 s  guard predicted ok proj 37.26
+[117/360] ok  EP-B G38 guard                  9.52 s  skin 36.8->36.8  waited 0.0 s  guard predicted ok proj 37.23
+[118/360] ok  EP-B G38 guard                  9.48 s  skin 36.8->36.8  waited 0.0 s  guard predicted ok proj 37.2
+[119/360] ok  EP-B G38 guard                  9.48 s  skin 36.8->36.8  waited 0.0 s  guard predicted ok proj 37.17
+[120/360] ok  EP-B G38 guard                  9.47 s  skin 36.8->36.8  waited 0.0 s  guard predicted ok proj 37.14
+[121/360] ok  EP-B B performance              9.52 s  skin 27.0->27.6  waited 978.4 s
+[122/360] ok  EP-B B performance              9.51 s  skin 27.6->28.2  waited 0.0 s
+[123/360] ok  EP-B B performance              9.50 s  skin 28.2->28.7  waited 0.0 s
+[124/360] ok  EP-B B performance              9.51 s  skin 28.7->29.1  waited 0.0 s
+[125/360] ok  EP-B B performance              9.51 s  skin 29.1->29.4  waited 0.0 s
+[126/360] ok  EP-B B performance              9.50 s  skin 29.4->29.7  waited 0.0 s
+[127/360] ok  EP-B B performance              9.52 s  skin 29.7->30.0  waited 0.0 s
+[128/360] ok  EP-B B performance              9.52 s  skin 30.0->30.2  waited 0.0 s
+[129/360] ok  EP-B B performance              9.51 s  skin 30.2->30.5  waited 0.0 s
+[130/360] ok  EP-B B performance              9.50 s  skin 30.5->30.7  waited 0.0 s
+[131/360] ok  EP-B B performance              9.52 s  skin 30.7->30.9  waited 0.0 s
+[132/360] ok  EP-B B performance              9.49 s  skin 30.9->31.1  waited 0.0 s
+[133/360] ok  EP-B B performance              9.51 s  skin 31.1->31.3  waited 0.0 s
+[134/360] ok  EP-B B performance              9.50 s  skin 31.3->31.5  waited 0.0 s
+[135/360] ok  EP-B B performance              9.51 s  skin 31.5->31.6  waited 0.0 s
+[136/360] ok  EP-B B performance              9.52 s  skin 31.6->31.8  waited 0.0 s
+[137/360] ok  EP-B B performance              9.50 s  skin 31.8->31.9  waited 0.0 s
+[138/360] ok  EP-B B performance              9.50 s  skin 31.9->32.1  waited 0.0 s
+[139/360] ok  EP-B B performance              9.57 s  skin 32.1->32.2  waited 0.0 s
+[140/360] ok  EP-B B performance              9.52 s  skin 32.2->32.4  waited 0.0 s
+[141/360] ok  EP-B B performance              9.51 s  skin 32.4->32.5  waited 0.0 s
+[142/360] ok  EP-B B performance              9.50 s  skin 32.5->32.6  waited 0.0 s
+[143/360] ok  EP-B B performance              9.52 s  skin 32.6->32.7  waited 0.0 s
+[144/360] ok  EP-B B performance              9.52 s  skin 32.7->32.9  waited 0.0 s
+[145/360] ok  EP-B B performance              9.53 s  skin 32.9->32.9  waited 0.0 s
+[146/360] ok  EP-B B performance              9.49 s  skin 32.9->33.1  waited 0.0 s
+[147/360] ok  EP-B B performance              9.49 s  skin 33.1->33.1  waited 0.0 s
+[148/360] ok  EP-B B performance              9.50 s  skin 33.1->33.2  waited 0.0 s
+[149/360] ok  EP-B B performance              9.51 s  skin 33.2->33.3  waited 0.0 s
+[150/360] ok  EP-B B performance              9.49 s  skin 33.3->33.4  waited 0.0 s
+[151/360] ok  EP-B B performance              9.51 s  skin 33.4->33.5  waited 0.0 s
+[152/360] ok  EP-B B performance              9.50 s  skin 33.5->33.6  waited 0.0 s
+[153/360] ok  EP-B B performance              9.49 s  skin 33.6->33.7  waited 0.0 s
+[154/360] ok  EP-B B performance              9.50 s  skin 33.7->33.7  waited 0.0 s
+[155/360] ok  EP-B B performance              9.47 s  skin 33.7->33.8  waited 0.0 s
+[156/360] ok  EP-B B performance              9.51 s  skin 33.8->33.9  waited 0.0 s
+[157/360] ok  EP-B B performance              9.50 s  skin 33.9->34.0  waited 0.0 s
+[158/360] ok  EP-B B performance              9.50 s  skin 34.0->34.0  waited 0.0 s
+[159/360] ok  EP-B B performance              9.50 s  skin 34.0->34.1  waited 0.0 s
+[160/360] ok  EP-B B performance              9.49 s  skin 34.1->34.2  waited 0.0 s
+[161/360] ok  EP-B B performance              9.51 s  skin 34.2->34.2  waited 0.0 s
+[162/360] ok  EP-B B performance              9.51 s  skin 34.2->34.3  waited 0.0 s
+[163/360] ok  EP-B B performance              9.53 s  skin 34.3->34.4  waited 0.0 s
+[164/360] ok  EP-B B performance              9.48 s  skin 34.4->34.4  waited 0.0 s
+[165/360] ok  EP-B B performance              9.52 s  skin 34.4->34.5  waited 0.0 s
+[166/360] ok  EP-B B performance              9.50 s  skin 34.5->34.5  waited 0.0 s
+[167/360] ok  EP-B B performance              9.48 s  skin 34.5->34.6  waited 0.0 s
+[168/360] ok  EP-B B performance              9.68 s  skin 34.6->34.7  waited 0.0 s
+[169/360] ok  EP-B B performance              9.53 s  skin 34.7->34.8  waited 0.0 s
+[170/360] ok  EP-B B performance              9.49 s  skin 34.9->35.0  waited 0.0 s
+[171/360] ok  EP-B B performance              9.50 s  skin 35.0->35.0  waited 0.0 s
+[172/360] ok  EP-B B performance              9.51 s  skin 35.0->35.1  waited 0.0 s
+[173/360] ok  EP-B B performance              9.51 s  skin 35.1->35.1  waited 0.0 s
+[174/360] ok  EP-B B performance              9.51 s  skin 35.1->35.2  waited 0.0 s
+[175/360] ok  EP-B B performance              9.48 s  skin 35.2->35.2  waited 0.0 s
+[176/360] ok  EP-B B performance              9.47 s  skin 35.2->35.3  waited 0.0 s
+[177/360] ok  EP-B B performance              9.52 s  skin 35.3->35.3  waited 0.0 s
+[178/360] ok  EP-B B performance              9.50 s  skin 35.3->35.4  waited 0.0 s
+[179/360] ok  EP-B B performance              9.47 s  skin 35.4->35.4  waited 0.0 s
+[180/360] ok  EP-B B performance              9.51 s  skin 35.4->35.5  waited 0.0 s
+[181/360] ok  EP-B B performance              9.52 s  skin 35.5->35.5  waited 0.0 s
+[182/360] ok  EP-B B performance              9.49 s  skin 35.5->35.6  waited 0.0 s
+[183/360] ok  EP-B B performance              9.50 s  skin 35.6->35.6  waited 0.0 s
+[184/360] ok  EP-B B performance              9.49 s  skin 35.6->35.6  waited 0.0 s
+[185/360] ok  EP-B B performance              9.51 s  skin 35.6->35.7  waited 0.0 s
+[186/360] ok  EP-B B performance              9.51 s  skin 35.7->35.7  waited 0.0 s
+[187/360] ok  EP-B B performance              9.54 s  skin 35.7->35.7  waited 0.0 s
+[188/360] ok  EP-B B performance              9.49 s  skin 35.7->35.8  waited 0.0 s
+[189/360] ok  EP-B B performance              9.53 s  skin 35.8->35.8  waited 0.0 s
+[190/360] ok  EP-B B performance              9.50 s  skin 35.8->35.8  waited 0.0 s
+[191/360] ok  EP-B B performance              9.49 s  skin 35.8->35.9  waited 0.0 s
+[192/360] ok  EP-B B performance              9.51 s  skin 35.9->35.9  waited 0.0 s
+[193/360] ok  EP-B B performance              9.50 s  skin 35.9->36.0  waited 0.0 s
+[194/360] ok  EP-B B performance              9.49 s  skin 36.0->36.0  waited 0.0 s
+[195/360] ok  EP-B B performance              9.49 s  skin 36.0->36.0  waited 0.0 s
+[196/360] ok  EP-B B performance              9.47 s  skin 36.0->36.0  waited 0.0 s
+[197/360] ok  EP-B B performance              9.49 s  skin 36.0->36.1  waited 0.0 s
+[198/360] ok  EP-B B performance              9.51 s  skin 36.1->36.1  waited 0.0 s
+[199/360] ok  EP-B B performance              9.48 s  skin 36.1->36.1  waited 0.0 s
+[200/360] ok  EP-B B performance              9.49 s  skin 36.1->36.2  waited 0.0 s
+[201/360] ok  EP-B B performance              9.68 s  skin 36.2->36.3  waited 0.0 s
+[202/360] ok  EP-B B performance              9.52 s  skin 36.3->36.3  waited 0.0 s
+[203/360] ok  EP-B B performance              9.49 s  skin 36.3->36.3  waited 0.0 s
+[204/360] ok  EP-B B performance              9.53 s  skin 36.3->36.3  waited 0.0 s
+[205/360] ok  EP-B B performance              9.50 s  skin 36.3->36.3  waited 0.0 s
+[206/360] ok  EP-B B performance              9.50 s  skin 36.3->36.3  waited 0.0 s
+[207/360] ok  EP-B B performance              9.49 s  skin 36.3->36.4  waited 0.0 s
+[208/360] ok  EP-B B performance              9.48 s  skin 36.4->36.4  waited 0.0 s
+[209/360] ok  EP-B B performance              9.49 s  skin 36.4->36.4  waited 0.0 s
+[210/360] ok  EP-B B performance              9.53 s  skin 36.4->36.4  waited 0.0 s
+[211/360] ok  EP-B B performance              9.48 s  skin 36.4->36.4  waited 0.0 s
+[212/360] ok  EP-B B performance              9.51 s  skin 36.4->36.5  waited 0.0 s
+[213/360] ok  EP-B B performance              9.50 s  skin 36.5->36.5  waited 0.0 s
+[214/360] ok  EP-B B performance              9.48 s  skin 36.5->36.5  waited 0.0 s
+[215/360] ok  EP-B B performance              9.49 s  skin 36.5->36.5  waited 0.0 s
+[216/360] ok  EP-B B performance              9.48 s  skin 36.5->36.5  waited 0.0 s
+[217/360] ok  EP-B B performance              9.47 s  skin 36.5->36.5  waited 0.0 s
+[218/360] ok  EP-B B performance              9.48 s  skin 36.5->36.5  waited 0.0 s
+[219/360] ok  EP-B B performance              9.54 s  skin 36.5->36.6  waited 0.0 s
+[220/360] ok  EP-B B performance              9.49 s  skin 36.6->36.6  waited 0.0 s
+[221/360] ok  EP-B B performance              9.50 s  skin 36.6->36.6  waited 0.0 s
+[222/360] ok  EP-B B performance              9.47 s  skin 36.6->36.6  waited 0.0 s
+[223/360] ok  EP-B B performance              9.53 s  skin 36.6->36.7  waited 0.0 s
+[224/360] ok  EP-B B performance              9.48 s  skin 36.7->36.7  waited 0.0 s
+[225/360] ok  EP-B B performance              9.47 s  skin 36.7->36.7  waited 0.0 s
+[226/360] ok  EP-B B performance              9.49 s  skin 36.7->36.8  waited 0.0 s
+[227/360] ok  EP-B B performance              9.49 s  skin 36.8->36.8  waited 0.0 s
+[228/360] ok  EP-B B performance              9.47 s  skin 36.8->36.8  waited 0.0 s
+[229/360] ok  EP-B B performance              9.47 s  skin 36.8->36.8  waited 0.0 s
+[230/360] ok  EP-B B performance              9.49 s  skin 36.9->36.9  waited 0.0 s
+[231/360] ok  EP-B B performance              9.49 s  skin 36.9->36.9  waited 0.0 s
+[232/360] ok  EP-B B performance              9.50 s  skin 36.9->36.9  waited 0.0 s
+[233/360] ok  EP-B B performance              9.50 s  skin 36.9->36.9  waited 0.0 s
+[234/360] ok  EP-B B performance              9.50 s  skin 36.9->37.0  waited 0.0 s
+[235/360] ok  EP-B B performance              9.50 s  skin 37.0->37.0  waited 0.0 s
+[236/360] ok  EP-B B performance              9.47 s  skin 37.0->37.0  waited 0.0 s
+[237/360] ok  EP-B B performance              9.48 s  skin 37.0->37.1  waited 0.0 s
+[238/360] ok  EP-B B performance              9.46 s  skin 37.1->37.1  waited 0.0 s
+[239/360] ok  EP-B B performance              9.53 s  skin 37.1->37.1  waited 0.0 s
+[240/360] ok  EP-B B performance              9.51 s  skin 37.1->37.1  waited 0.0 s
+[241/360] ok  EP-B G36 guard                  9.56 s  skin 27.0->27.6  waited 1000.6 s  guard warm-up proj None
+[242/360] ok  EP-B G36 guard                  9.48 s  skin 27.6->28.3  waited 0.0 s  guard warm-up proj None
+[243/360] ok  EP-B G36 guard                  9.50 s  skin 28.3->28.8  waited 0.0 s  guard warm-up proj None
+[244/360] ok  EP-B G36 guard                  9.51 s  skin 28.8->29.2  waited 0.0 s  guard warm-up proj None
+[245/360] ok  EP-B G36 guard                  9.51 s  skin 29.2->29.5  waited 0.0 s  guard warm-up proj None
+[246/360] ok  EP-B G36 guard                  9.48 s  skin 29.5->29.8  waited 0.0 s  guard warm-up proj None
+[247/360] ok  EP-B G36 guard                  9.52 s  skin 29.8->30.1  waited 0.0 s  guard warm-up proj None
+[248/360] ok  EP-B G36 guard                  9.51 s  skin 30.1->30.3  waited 0.0 s  guard warm-up proj None
+[249/360] ok  EP-B G36 guard                  9.50 s  skin 30.3->30.6  waited 0.0 s  guard warm-up proj None
+[250/360] ok  EP-B G36 guard                  9.50 s  skin 30.6->30.8  waited 0.0 s  guard warm-up proj None
+[251/360] ok  EP-B G36 guard                  9.49 s  skin 30.8->31.0  waited 0.0 s  guard warm-up proj None
+[252/360] ok  EP-B G36 guard                  9.52 s  skin 31.0->31.2  waited 0.0 s  guard warm-up proj None
+[253/360] ok  EP-B G36 guard                  9.52 s  skin 31.2->31.4  waited 0.0 s  guard warm-up proj None
+[254/360] ok  EP-B G36 guard                  9.52 s  skin 31.4->31.6  waited 0.0 s  guard warm-up proj None
+[255/360] ok  EP-B G36 guard                  9.50 s  skin 31.6->31.7  waited 0.0 s  guard warm-up proj None
+[256/360] ok  EP-B G36 guard                  9.50 s  skin 31.7->31.9  waited 0.0 s  guard warm-up proj None
+[257/360] ok  EP-B G36 guard                  9.50 s  skin 31.9->32.0  waited 0.0 s  guard warm-up proj None
+[258/360] ok  EP-B G36 guard                  9.51 s  skin 32.0->32.2  waited 0.0 s  guard warm-up proj None
+[259/360] ok  EP-B G36 guard                  9.54 s  skin 32.2->32.3  waited 0.0 s  guard predicted ok proj 33.7
+[260/360] ok  EP-B G36 guard                  9.52 s  skin 32.3->32.5  waited 0.0 s  guard predicted ok proj 33.87
+[261/360] ok  EP-B G36 guard                  9.51 s  skin 32.5->32.6  waited 0.0 s  guard predicted ok proj 34.06
+[262/360] ok  EP-B G36 guard                  9.50 s  skin 32.6->32.7  waited 0.0 s  guard predicted ok proj 34.27
+[263/360] ok  EP-B G36 guard                  9.49 s  skin 32.7->32.8  waited 0.0 s  guard predicted ok proj 34.26
+[264/360] ok  EP-B G36 guard                  9.51 s  skin 32.8->32.9  waited 0.0 s  guard predicted ok proj 34.2
+[265/360] ok  EP-B G36 guard                  9.49 s  skin 32.9->33.0  waited 0.0 s  guard predicted ok proj 34.21
+[266/360] ok  EP-B G36 guard                  9.49 s  skin 33.0->33.1  waited 0.0 s  guard predicted ok proj 34.21
+[267/360] ok  EP-B G36 guard                  9.49 s  skin 33.1->33.2  waited 0.0 s  guard predicted ok proj 34.21
+[268/360] ok  EP-B G36 guard                  9.50 s  skin 33.2->33.4  waited 0.0 s  guard predicted ok proj 34.25
+[269/360] ok  EP-B G36 guard                  9.50 s  skin 33.4->33.4  waited 0.0 s  guard predicted ok proj 34.37
+[270/360] ok  EP-B G36 guard                  9.51 s  skin 33.4->33.5  waited 0.0 s  guard predicted ok proj 34.45
+[271/360] ok  EP-B G36 guard                  9.51 s  skin 33.5->33.6  waited 0.0 s  guard predicted ok proj 34.52
+[272/360] ok  EP-B G36 guard                  9.49 s  skin 33.6->33.7  waited 0.0 s  guard predicted ok proj 34.56
+[273/360] ok  EP-B G36 guard                  9.50 s  skin 33.7->33.7  waited 0.0 s  guard predicted ok proj 34.64
+[274/360] ok  EP-B G36 guard                  9.52 s  skin 33.7->33.8  waited 0.0 s  guard predicted ok proj 34.64
+[275/360] ok  EP-B G36 guard                  9.49 s  skin 33.8->33.9  waited 0.0 s  guard predicted ok proj 34.67
+[276/360] ok  EP-B G36 guard                  9.59 s  skin 33.9->34.0  waited 0.0 s  guard predicted ok proj 34.73
+[277/360] ok  EP-B G36 guard                  9.50 s  skin 34.0->34.1  waited 0.0 s  guard predicted ok proj 34.77
+[278/360] ok  EP-B G36 guard                  9.48 s  skin 34.1->34.1  waited 0.0 s  guard predicted ok proj 34.84
+[279/360] ok  EP-B G36 guard                  9.48 s  skin 34.1->34.2  waited 0.0 s  guard predicted ok proj 34.91
+[280/360] ok  EP-B G36 guard                  9.50 s  skin 34.2->34.3  waited 0.0 s  guard predicted ok proj 34.94
+[281/360] ok  EP-B G36 guard                  9.49 s  skin 34.3->34.3  waited 0.0 s  guard predicted ok proj 35.03
+[282/360] ok  EP-B G36 guard                  9.51 s  skin 34.3->34.4  waited 0.0 s  guard predicted ok proj 35.09
+[283/360] ok  EP-B G36 guard                  9.47 s  skin 34.4->34.4  waited 0.0 s  guard predicted ok proj 35.14
+[284/360] ok  EP-B G36 guard                  9.48 s  skin 34.4->34.5  waited 0.0 s  guard predicted ok proj 35.17
+[285/360] ok  EP-B G36 guard                  9.47 s  skin 34.5->34.6  waited 0.0 s  guard predicted ok proj 35.2
+[286/360] ok  EP-B G36 guard                  9.49 s  skin 34.6->34.6  waited 0.0 s  guard predicted ok proj 35.28
+[287/360] ok  EP-B G36 guard                  9.48 s  skin 34.6->34.7  waited 0.0 s  guard predicted ok proj 35.33
+[288/360] ok  EP-B G36 guard                  9.80 s  skin 34.7->34.7  waited 0.0 s  guard predicted ok proj 35.4
+[289/360] ok  EP-B G36 guard                  9.57 s  skin 34.7->34.9  waited 0.0 s  guard predicted ok proj 35.42
+[290/360] ok  EP-B G36 guard                  9.50 s  skin 34.9->35.0  waited 0.0 s  guard predicted ok proj 35.56
+[291/360] ok  EP-B G36 guard                  9.57 s  skin 35.0->35.1  waited 0.0 s  guard predicted ok proj 35.69
+[292/360] ok  EP-B G36 guard                  9.48 s  skin 35.1->35.1  waited 0.0 s  guard predicted ok proj 35.79
+[293/360] ok  EP-B G36 guard                  9.48 s  skin 35.1->35.2  waited 0.0 s  guard predicted hot 1/2 proj 35.92
+[294/360] ok  EP-B G36 guard                 11.40 s  skin 35.2->35.1  waited 0.0 s  guard predicted proj 36.0 ENGAGED
+[295/360] ok  EP-B G36 guard                 11.39 s  skin 35.1->34.9  waited 0.0 s  guard hold proj None ENGAGED
+[296/360] ok  EP-B G36 guard                 11.41 s  skin 34.9->34.8  waited 0.0 s  guard hold proj None ENGAGED
+[297/360] ok  EP-B G36 guard                 11.41 s  skin 34.8->34.7  waited 0.0 s  guard hold proj None ENGAGED
+[298/360] ok  EP-B G36 guard                 11.41 s  skin 34.7->34.6  waited 0.0 s  guard hold proj None ENGAGED
+[299/360] ok  EP-B G36 guard                 11.42 s  skin 34.6->34.6  waited 0.0 s  guard hold proj None ENGAGED
+[300/360] ok  EP-B G36 guard                 11.39 s  skin 34.6->34.5  waited 0.0 s  guard hold proj None ENGAGED
+[301/360] ok  EP-B G36 guard                 11.43 s  skin 34.5->34.5  waited 0.0 s  guard hold proj None ENGAGED
+[302/360] ok  EP-B G36 guard                 11.41 s  skin 34.5->34.5  waited 0.0 s  guard hold proj None ENGAGED
+[303/360] ok  EP-B G36 guard                 11.39 s  skin 34.5->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[304/360] ok  EP-B G36 guard                 11.42 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[305/360] ok  EP-B G36 guard                 11.39 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[306/360] ok  EP-B G36 guard                 11.39 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[307/360] ok  EP-B G36 guard                 11.42 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[308/360] ok  EP-B G36 guard                 11.39 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[309/360] ok  EP-B G36 guard                 11.41 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[310/360] ok  EP-B G36 guard                 11.39 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[311/360] ok  EP-B G36 guard                 11.39 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[312/360] ok  EP-B G36 guard                 11.41 s  skin 34.4->34.3  waited 0.0 s  guard hold proj None ENGAGED
+[313/360] ok  EP-B G36 guard                 11.40 s  skin 34.3->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[314/360] ok  EP-B G36 guard                 11.39 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[315/360] ok  EP-B G36 guard                 11.38 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[316/360] ok  EP-B G36 guard                 11.39 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[317/360] ok  EP-B G36 guard                 11.40 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[318/360] ok  EP-B G36 guard                 11.40 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[319/360] ok  EP-B G36 guard                 11.41 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[320/360] ok  EP-B G36 guard                 11.40 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[321/360] ok  EP-B G36 guard                 11.40 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[322/360] ok  EP-B G36 guard                 11.41 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[323/360] ok  EP-B G36 guard                 11.39 s  skin 34.4->34.3  waited 0.0 s  guard hold proj None ENGAGED
+[324/360] ok  EP-B G36 guard                 11.42 s  skin 34.3->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[325/360] ok  EP-B G36 guard                 11.38 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[326/360] ok  EP-B G36 guard                 11.42 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[327/360] ok  EP-B G36 guard                 11.40 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[328/360] ok  EP-B G36 guard                 11.38 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[329/360] ok  EP-B G36 guard                 11.40 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[330/360] ok  EP-B G36 guard                 11.41 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[331/360] ok  EP-B G36 guard                 11.37 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[332/360] ok  EP-B G36 guard                 11.39 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[333/360] ok  EP-B G36 guard                 11.39 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[334/360] ok  EP-B G36 guard                 11.44 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[335/360] ok  EP-B G36 guard                 11.40 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[336/360] ok  EP-B G36 guard                 11.47 s  skin 34.4->34.4  waited 0.0 s  guard hold proj None ENGAGED
+[337/360] ok  EP-B G36 guard                 11.36 s  skin 34.4->34.5  waited 0.0 s  guard hold proj None ENGAGED
+[338/360] ok  EP-B G36 guard                 11.38 s  skin 34.5->34.5  waited 0.0 s  guard hold proj None ENGAGED
+[339/360] ok  EP-B G36 guard                 11.44 s  skin 34.5->34.5  waited 0.0 s  guard hold proj None ENGAGED
+[340/360] ok  EP-B G36 guard                 11.38 s  skin 34.5->34.5  waited 0.0 s  guard hold proj None ENGAGED
+[341/360] ok  EP-B G36 guard                 11.36 s  skin 34.5->34.5  waited 0.0 s  guard hold proj None ENGAGED
+[342/360] ok  EP-B G36 guard                 11.38 s  skin 34.5->34.5  waited 0.0 s  guard hold proj None ENGAGED
+[343/360] ok  EP-B G36 guard                 11.39 s  skin 34.5->34.5  waited 0.0 s  guard hold proj None ENGAGED
+[344/360] ok  EP-B G36 guard                 11.42 s  skin 34.5->34.5  waited 0.0 s  guard hold proj None ENGAGED
+[345/360] ok  EP-B G36 guard                 11.37 s  skin 34.5->34.5  waited 0.0 s  guard hold proj None ENGAGED
+[346/360] ok  EP-B G36 guard                 11.38 s  skin 34.5->34.5  waited 0.0 s  guard hold proj None ENGAGED
+[347/360] ok  EP-B G36 guard                 11.42 s  skin 34.5->34.5  waited 0.0 s  guard hold proj None ENGAGED
+[348/360] ok  EP-B G36 guard                 11.40 s  skin 34.5->34.5  waited 0.0 s  guard hold proj None ENGAGED
+[349/360] ok  EP-B G36 guard                 11.52 s  skin 34.5->34.6  waited 0.0 s  guard hold proj None ENGAGED
+[350/360] ok  EP-B G36 guard                 11.38 s  skin 34.6->34.6  waited 0.0 s  guard hold proj None ENGAGED
+[351/360] ok  EP-B G36 guard                 11.37 s  skin 34.6->34.6  waited 0.0 s  guard hold proj None ENGAGED
+[352/360] ok  EP-B G36 guard                 11.39 s  skin 34.6->34.6  waited 0.0 s  guard hold proj None ENGAGED
+[353/360] ok  EP-B G36 guard                 11.38 s  skin 34.6->34.6  waited 0.0 s  guard hold proj None ENGAGED
+[354/360] ok  EP-B G36 guard                 11.39 s  skin 34.6->34.5  waited 0.0 s  guard hold proj None ENGAGED
+[355/360] ok  EP-B G36 guard                 11.39 s  skin 34.5->34.5  waited 0.0 s  guard hold proj None ENGAGED
+[356/360] ok  EP-B G36 guard                 11.37 s  skin 34.5->34.6  waited 0.0 s  guard hold proj None ENGAGED
+[357/360] ok  EP-B G36 guard                 11.38 s  skin 34.6->34.6  waited 0.0 s  guard hold proj None ENGAGED
+[358/360] ok  EP-B G36 guard                 11.42 s  skin 34.6->34.6  waited 0.0 s  guard hold proj None ENGAGED
+[359/360] ok  EP-B G36 guard                 11.36 s  skin 34.6->34.6  waited 0.0 s  guard hold proj None ENGAGED
+[360/360] ok  EP-B G36 guard                 11.37 s  skin 34.6->34.6  waited 0.0 s  guard hold proj None ENGAGED
+done

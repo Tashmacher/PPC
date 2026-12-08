@@ -1,0 +1,2 @@
+label,runs,all_verified,median_s,first10_median_s,last10_median_s,slowdown_last_vs_first_pct,total_compute_s,session_min,runs_per_min,start_skin_c,end_skin_c,max_skin_c,max_ap_c,skin_rise_c,skin_rise_per_min,skin_rise_per_run,max_thermal_status,runs_with_controller_move,first_run_moved,runs_guard_without_prime,first_run_guard_engaged,minute_guard_engaged,start_battery_c,precooldown_wait_s
+EP-B G smoke,3,True,11.41,11.41,11.41,0.0,34.22,0.5855127311333334,5.123714379690982,25.6,26.9,26.9,28.0,1.2999999999999972,2.2202762311994206,0.4333333333333324,0,0,,3,1,0.0,20.6,1.2
