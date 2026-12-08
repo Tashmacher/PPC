@@ -1,0 +1,4 @@
+block,runs,start_skin,max_skin,median_s,total_s,block_min,runs_moved_midrun,first_move_min,runs_without_prime_from_start,first_no_prime_min,last5min_skin_mean
+B,120,27.0,37.1,9.5,1140.4,20.4,0,,0,,36.7
+C,120,29.0,36.1,9.52,1221.8,21.7,54,8.0,0,,36.0
+G36,120,27.0,35.2,11.37,1267.7,22.5,0,,67,9.0,34.5

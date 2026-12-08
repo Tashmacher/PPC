@@ -92,7 +92,7 @@ def main() -> None:
     axes[1].set_ylabel("skin (°C)")
     axes[2].set_ylabel("prime clock,\n1-min mean (MHz)")
     axes[2].set_xlabel("minutes since start of the block (back-to-back runs, no cooldown)")
-    axes[0].set_title("EP class B for one hour: B (Test 5) vs A (Test 6), one block each", fontsize=10)
+    axes[0].set_title("EP class B for one hour: B vs A, one block each", fontsize=10)
     for ax in axes:
         ax.grid(axis="y", color=GRID, lw=0.8)
         ax.set_axisbelow(True)
