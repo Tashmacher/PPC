@@ -1,0 +1,381 @@
+%% Bibliography for the phone-core-study report.
+%% Every entry in the literature sections was checked on 8 December 2026 against Crossref
+%% (DOI metadata), the USENIX proceedings pages (OSDI 2026, ATC 2016) and arXiv; fields
+%% that could not be confirmed (e.g. a DOI for USENIX ATC 2016) are omitted.
+
+% ---- Benchmarks ----
+@article{bailey1991npb,
+  author    = {D. H. Bailey and E. Barszcz and J. T. Barton and D. S. Browning and R. L. Carter and L. Dagum and R. A. Fatoohi and P. O. Frederickson and T. A. Lasinski and R. S. Schreiber and H. D. Simon and V. Venkatakrishnan and S. K. Weeratunga},
+  title     = {The {NAS} Parallel Benchmarks},
+  journal   = {The International Journal of Supercomputing Applications},
+  volume    = {5},
+  number    = {3},
+  pages     = {63--73},
+  month     = sep,
+  year      = {1991},
+  doi       = {10.1177/109434209100500306}
+}
+
+@article{loff2021npbcpp,
+  author  = {J{\'u}nior L{\"o}ff and Dalvan Griebler and Gabriele Mencagli and Gabriell Araujo and Massimo Torquati and Marco Danelutto and Luiz Gustavo Fernandes},
+  title   = {The {NAS} Parallel Benchmarks for evaluating {C++} parallel programming frameworks on shared-memory architectures},
+  journal = {Future Generation Computer Systems},
+  volume  = {125},
+  pages   = {743--757},
+  month   = dec,
+  year    = {2021},
+  doi     = {10.1016/j.future.2021.07.021}
+}
+
+% ---- Scheduling on asymmetric multicores and mobile CPUs ----
+@inproceedings{saez2020aid,
+  author    = {Juan Carlos Saez and Fernando Castro and Manuel Prieto-Matias},
+  title     = {Enabling performance portability of data-parallel {OpenMP} applications on asymmetric multicore processors},
+  booktitle = {Proceedings of the 49th International Conference on Parallel Processing (ICPP)},
+  pages     = {1--11},
+  publisher = {ACM},
+  year      = {2020},
+  doi       = {10.1145/3404397.3404441}
+}
+
+@inproceedings{saez2010camp,
+  author    = {Juan Carlos Saez and Manuel Prieto and Alexandra Fedorova and Sergey Blagodurov},
+  title     = {A Comprehensive Scheduler for Asymmetric Multicore Systems},
+  booktitle = {Proceedings of the 5th European Conference on Computer Systems (EuroSys)},
+  pages     = {139--152},
+  publisher = {ACM},
+  year      = {2010},
+  doi       = {10.1145/1755913.1755929}
+}
+
+@inproceedings{joao2013uba,
+  author    = {Jos{\'e} A. Joao and M. Aater Suleman and Onur Mutlu and Yale N. Patt},
+  title     = {Utility-based acceleration of multithreaded applications on asymmetric {CMPs}},
+  booktitle = {Proceedings of the 40th Annual International Symposium on Computer Architecture (ISCA)},
+  pages     = {154--165},
+  publisher = {ACM},
+  year      = {2013},
+  doi       = {10.1145/2485922.2485936}
+}
+
+@inproceedings{ribic2014hermes,
+  author    = {Haris Ribic and Yu David Liu},
+  title     = {Energy-Efficient Work-Stealing Language Runtimes},
+  booktitle = {Proceedings of the 19th International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)},
+  pages     = {513--528},
+  publisher = {ACM},
+  year      = {2014},
+  doi       = {10.1145/2541940.2541971}
+}
+
+@inproceedings{torng2016aaws,
+  author    = {Christopher Torng and Moyang Wang and Christopher Batten},
+  title     = {Asymmetry-Aware Work-Stealing Runtimes},
+  booktitle = {2016 ACM/IEEE 43rd Annual International Symposium on Computer Architecture (ISCA)},
+  pages     = {40--52},
+  publisher = {IEEE},
+  year      = {2016},
+  doi       = {10.1109/ISCA.2016.14}
+}
+
+@article{chronaki2017tpds,
+  author  = {Kallia Chronaki and Alejandro Rico and Marc Casas and Miquel Moreto and Rosa M. Badia and Eduard Ayguad{\'e} and Jes{\'u}s Labarta and Mateo Valero},
+  title   = {Task Scheduling Techniques for Asymmetric Multi-Core Systems},
+  journal = {IEEE Transactions on Parallel and Distributed Systems},
+  volume  = {28},
+  number  = {7},
+  pages   = {2074--2087},
+  month   = jul,
+  year    = {2017},
+  doi     = {10.1109/TPDS.2016.2633347}
+}
+
+@inproceedings{muthukaruppan2014price,
+  author    = {Thannirmalai Somu Muthukaruppan and Anuj Pathania and Tulika Mitra},
+  title     = {Price Theory Based Power Management for Heterogeneous Multi-Cores},
+  booktitle = {Proceedings of the 19th International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)},
+  pages     = {161--176},
+  publisher = {ACM},
+  year      = {2014},
+  doi       = {10.1145/2541940.2541974}
+}
+
+@inproceedings{halpern2016rise,
+  author    = {Matthew Halpern and Yuhao Zhu and Vijay Janapa Reddi},
+  title     = {Mobile {CPU}'s Rise to Power: Quantifying the Impact of Generational Mobile {CPU} Design Trends on Performance, Energy, and User Satisfaction},
+  booktitle = {2016 IEEE International Symposium on High Performance Computer Architecture (HPCA)},
+  pages     = {64--76},
+  publisher = {IEEE},
+  year      = {2016},
+  doi       = {10.1109/HPCA.2016.7446054}
+}
+
+@inproceedings{zhu2016discounted,
+  author    = {Meng Zhu and Kai Shen},
+  title     = {Energy Discounted Computing on Multicore Smartphones},
+  booktitle = {2016 USENIX Annual Technical Conference (USENIX ATC 16)},
+  pages     = {129--141},
+  address   = {Denver, CO},
+  publisher = {USENIX Association},
+  year      = {2016}
+}
+
+@inproceedings{sang2026sani,
+  author    = {Qianlong Sang and Puyi He and Huanghuang Liang and Yili Gong and Chuang Hu and Xiaobo Zhou and Dazhao Cheng},
+  title     = {Unleash All Cores: Asymmetry-Aware Scalable {DNN} Inference on Mobile {CPUs}},
+  booktitle = {20th USENIX Symposium on Operating Systems Design and Implementation (OSDI 26)},
+  pages     = {2337--2352},
+  address   = {Seattle, WA},
+  publisher = {USENIX Association},
+  month     = jul,
+  year      = {2026},
+  url       = {https://www.usenix.org/conference/osdi26/presentation/sang}
+}
+
+@inproceedings{xiao2026trinity,
+  author    = {Jun Xiao and Qinhui Gu and Ligeng Chen and Lizhi Sun and Zicheng Wang and Yinggang Guo and Lu Liu and Hao Wu and Borui Li},
+  title     = {Surviving the Impossible Trinity: Revisiting {CPU} Scheduling Problem on Modern {COTS} Mobile Devices (Operational Systems)},
+  booktitle = {20th USENIX Symposium on Operating Systems Design and Implementation (OSDI 26)},
+  pages     = {2353--2366},
+  address   = {Seattle, WA},
+  publisher = {USENIX Association},
+  month     = jul,
+  year      = {2026},
+  url       = {https://www.usenix.org/conference/osdi26/presentation/xiao}
+}
+
+@misc{krishna2018compiler,
+  author        = {Jyothi Krishna V S and Shankar Balachandran},
+  title         = {Compiler Enhanced Scheduling for {OpenMP} for Heterogeneous Multiprocessors},
+  howpublished  = {arXiv preprint arXiv:1808.06074},
+  eprint        = {1808.06074},
+  archiveprefix = {arXiv},
+  year          = {2018},
+  doi           = {10.48550/arXiv.1808.06074},
+  note          = {Presented at the 2nd EEHCO workshop, HiPEAC 2016}
+}
+
+@inproceedings{kim2021ztt,
+  author    = {Seyeon Kim and Kyungmin Bin and Sangtae Ha and Kyunghan Lee and Song Chong},
+  title     = {{zTT}: Learning-based {DVFS} with Zero Thermal Throttling for Mobile Devices},
+  booktitle = {Proceedings of the 19th Annual International Conference on Mobile Systems, Applications, and Services (MobiSys)},
+  pages     = {41--53},
+  year      = {2021},
+  publisher = {ACM},
+  doi       = {10.1145/3458864.3468161}
+}
+
+@inproceedings{georges2007rigorous,
+  author    = {Andy Georges and Dries Buytaert and Lieven Eeckhout},
+  title     = {Statistically Rigorous {Java} Performance Evaluation},
+  booktitle = {Proceedings of the 22nd Annual ACM SIGPLAN Conference on Object-Oriented Programming Systems, Languages, and Applications (OOPSLA)},
+  pages     = {57--76},
+  year      = {2007},
+  publisher = {ACM},
+  doi       = {10.1145/1297027.1297033}
+}
+
+% ---- Loop scheduling and thermal-aware placement (related work) ----
+@article{polychronopoulos1987gss,
+  author  = {Constantine D. Polychronopoulos and David J. Kuck},
+  title   = {Guided Self-Scheduling: A Practical Scheduling Scheme for Parallel Supercomputers},
+  journal = {IEEE Transactions on Computers},
+  volume  = {C-36},
+  number  = {12},
+  pages   = {1425--1439},
+  month   = dec,
+  year    = {1987},
+  doi     = {10.1109/TC.1987.5009495}
+}
+
+@article{tzen1993tss,
+  author  = {Ten H. Tzen and Lionel M. Ni},
+  title   = {Trapezoid Self-Scheduling: A Practical Scheduling Scheme for Parallel Compilers},
+  journal = {IEEE Transactions on Parallel and Distributed Systems},
+  volume  = {4},
+  number  = {1},
+  pages   = {87--98},
+  year    = {1993},
+  doi     = {10.1109/71.205655}
+}
+
+@inproceedings{donald2006thermal,
+  author    = {James Donald and Margaret Martonosi},
+  title     = {Techniques for Multicore Thermal Management: Classification and New Exploration},
+  booktitle = {33rd International Symposium on Computer Architecture (ISCA)},
+  pages     = {78--88},
+  publisher = {IEEE},
+  year      = {2006},
+  doi       = {10.1109/ISCA.2006.39}
+}
+
+@inproceedings{choi2007thermalsched,
+  author    = {Jeonghwan Choi and Chen-Yong Cher and Hubertus Franke and Hendrik Hamann and Alan Weger and Pradip Bose},
+  title     = {Thermal-aware Task Scheduling at the System Software Level},
+  booktitle = {Proceedings of the 2007 International Symposium on Low Power Electronics and Design (ISLPED)},
+  pages     = {213--218},
+  publisher = {ACM},
+  year      = {2007},
+  doi       = {10.1145/1283780.1283826}
+}
+
+% ---- Infrastructure documentation (platform, OS, tools) ----
+% Each entry was checked on the live page on 8 December 2026.
+% Online documentation has no publication date; the access date is given instead.
+@manual{arm102530,
+  title        = {Arm Cortex-A720 Core Technical Reference Manual},
+  organization = {Arm Limited},
+  number       = {102530},
+  year         = {2023},
+  url          = {https://developer.arm.com/documentation/102530/0002},
+  note         = {Issue 0002-05 (r0p2), 30 November 2023}
+}
+
+@manual{arm102517,
+  title        = {Arm Cortex-A520 Core Technical Reference Manual},
+  organization = {Arm Limited},
+  number       = {102517},
+  year         = {2024},
+  url          = {https://developer.arm.com/documentation/102517/0004},
+  note         = {Issue 0004-07 (r0p4), 8 November 2024}
+}
+
+@manual{arm102547,
+  title        = {Arm DynamIQ Shared Unit-120 Technical Reference Manual},
+  organization = {Arm Limited},
+  number       = {102547},
+  url          = {https://developer.arm.com/documentation/102547/0201},
+  note         = {Revision r2p1. Issue date not shown; accessed 8 December 2026}
+}
+
+@manual{linux_eas,
+  title        = {Energy Aware Scheduling},
+  organization = {The Linux Kernel documentation},
+  url          = {https://docs.kernel.org/scheduler/sched-energy.html},
+  note         = {Accessed 8 December 2026}
+}
+
+@manual{linux_sysctl,
+  title        = {Documentation for /proc/sys/kernel/},
+  organization = {The Linux Kernel documentation},
+  url          = {https://docs.kernel.org/admin-guide/sysctl/kernel.html},
+  note         = {Entry sched\_energy\_aware. Accessed 8 December 2026}
+}
+
+@manual{linux_capacity,
+  title        = {Capacity Aware Scheduling},
+  organization = {The Linux Kernel documentation},
+  url          = {https://docs.kernel.org/scheduler/sched-capacity.html},
+  note         = {Accessed 8 December 2026}
+}
+
+@manual{openmp61,
+  title        = {OpenMP Application Programming Interface, Version 6.1},
+  organization = {OpenMP Architecture Review Board},
+  year         = {2026},
+  month        = nov,
+  url          = {https://www.openmp.org/specifications/},
+  note         = {Sections 4.1.3 OMP\_NUM\_THREADS, 4.1.6 OMP\_PLACES, 4.1.7 OMP\_PROC\_BIND, 4.3.1 OMP\_SCHEDULE}
+}
+
+@manual{adb,
+  title        = {Android Debug Bridge (adb)},
+  organization = {Android Developers, Google},
+  url          = {https://developer.android.com/tools/adb},
+  note         = {Accessed 8 December 2026}
+}
+
+@manual{aosp_thermal,
+  title        = {Thermal mitigation},
+  organization = {Android Open Source Project},
+  url          = {https://source.android.com/docs/core/power/thermal-mitigation},
+  note         = {Accessed 8 December 2026}
+}
+
+@manual{aosp_cgroups,
+  title        = {Cgroup abstraction layer},
+  organization = {Android Open Source Project},
+  url          = {https://source.android.com/docs/core/perf/cgroups},
+  note         = {Accessed 8 December 2026}
+}
+
+@manual{simpleperf,
+  title        = {Simpleperf},
+  organization = {Android NDK, Google},
+  url          = {https://developer.android.com/ndk/guides/simpleperf},
+  note         = {Accessed 8 December 2026}
+}
+
+% ---- Experimental design ----
+@article{hurlbert1984pseudo,
+  author    = {Stuart H. Hurlbert},
+  title     = {Pseudoreplication and the Design of Ecological Field Experiments},
+  journal   = {Ecological Monographs},
+  volume    = {54},
+  number    = {2},
+  pages     = {187--211},
+  doi       = {10.2307/1942661},
+  year      = {1984}
+}
+
+@inproceedings{kalibera2013rigorous,
+  author    = {Tomas Kalibera and Richard Jones},
+  title     = {Rigorous Benchmarking in Reasonable Time},
+  booktitle = {Proceedings of the 2013 International Symposium on Memory Management (ISMM)},
+  pages     = {63--74},
+  year      = {2013},
+  publisher = {ACM},
+  doi       = {10.1145/2464157.2464160}
+}
+
+% ---- Heterogeneous mobile scheduling and smartphone thermal behaviour (related work) ----
+@inproceedings{kim2014utilization,
+  author    = {Myungsun Kim and Kibeom Kim and James R. Geraci and Seongsoo Hong},
+  title     = {Utilization-aware load balancing for the energy efficient operation of the {big.LITTLE} processor},
+  booktitle = {Design, Automation \& Test in Europe Conference \& Exhibition (DATE)},
+  pages     = {1--4},
+  address   = {Dresden, Germany},
+  publisher = {IEEE},
+  year      = {2014},
+  doi       = {10.7873/date2014.236}
+}
+
+@inproceedings{muthukaruppan2013hierarchical,
+  author    = {Thannirmalai Somu Muthukaruppan and Mihai Pricopi and Vanchinathan Venkataramani and Tulika Mitra and Sanjay Vishin},
+  title     = {Hierarchical power management for asymmetric multi-core in dark silicon era},
+  booktitle = {Proceedings of the 50th Annual Design Automation Conference (DAC)},
+  pages     = {1--9},
+  address   = {Austin, TX},
+  publisher = {ACM},
+  year      = {2013},
+  doi       = {10.1145/2463209.2488949}
+}
+
+@inproceedings{egilmez2015skin,
+  author    = {Begum Egilmez and Gokhan Memik and Seda Ogrenci-Memik and Oguz Ergin},
+  title     = {User-Specific Skin Temperature-Aware {DVFS} for Smartphones},
+  booktitle = {Design, Automation \& Test in Europe Conference \& Exhibition (DATE)},
+  pages     = {1217--1220},
+  address   = {Grenoble, France},
+  publisher = {IEEE},
+  year      = {2015},
+  doi       = {10.7873/date.2015.0148}
+}
+
+@inproceedings{singla2015predictive,
+  author    = {Gaurav Singla and Gurinderjit Kaur and Ali K. Unver and Umit Y. Ogras},
+  title     = {Predictive Dynamic Thermal and Power Management for Heterogeneous Mobile Platforms},
+  booktitle = {Design, Automation \& Test in Europe Conference \& Exhibition (DATE)},
+  pages     = {960--965},
+  address   = {Grenoble, France},
+  publisher = {IEEE},
+  year      = {2015},
+  doi       = {10.7873/date.2015.1036}
+}
+
+@manual{adpf,
+  title        = {Android Dynamic Performance Framework},
+  organization = {Android Developers, Google},
+  url          = {https://developer.android.com/games/optimize/adpf},
+  note         = {Thermal API and Performance Hint API. Accessed 8 December 2026}
+}
