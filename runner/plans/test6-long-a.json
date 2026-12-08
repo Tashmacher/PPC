@@ -1,0 +1,14 @@
+{
+  "name": "test6-long-a",
+  "purpose": "Test 6 (one-hour sustained load, A only): the matching run for Test 5. A = Android's default (unmodified NPB, no taskset, no binding, 8 threads, as in Tests 1 and 2), EP class B back-to-back for about 60 min. Test 5 showed that B reaches about 38 C skin after ~25 min and is then held there by the phone's own frequency control (thermal status stays 0; Android's LIGHT level is 40 C). Question: once both are capped at the same skin temperature, does B still complete more work per minute than the default, or does A catch up? About 300 runs at ~12 s. Same cooldown target as Tests 4 and 5. One block: descriptive comparison with Test 5 (same day, same start target).",
+  "order": "sustained",
+  "repetitions": 300,
+  "seed": 20261211,
+  "sample_interval_s": 1.0,
+  "post_window_s": 0,
+  "max_runtime_s": 600,
+  "cooldown": {"skin_max": 27.0, "ap_max": 30.0, "min_wait_s": 120, "max_wait_s": 2400},
+  "configs": [
+    {"label": "EP-B A default", "program": "ep.B", "placement": "default", "threads": 8}
+  ]
+}

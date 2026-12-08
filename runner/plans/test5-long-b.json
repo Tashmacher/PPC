@@ -1,0 +1,14 @@
+{
+  "name": "test5-long-b",
+  "purpose": "Test 5 (one-hour sustained load, B only): Tests 3 and 4 showed no throttling within 20 min, but the skin was still rising slowly (36.7 and 37.1 C) and a two-time-constant fit bounds its steady state only to about 37-38 C. Here B (all 8 cores, the performance strategy) runs EP class B back-to-back for about 60 min (380 runs) to see whether the skin ever reaches Android's 38 C limit and, if it does, what throttling costs (clocks and run time after the crossing). Same B configuration and cooldown target as Test 4.",
+  "order": "sustained",
+  "repetitions": 380,
+  "seed": 20261210,
+  "sample_interval_s": 1.0,
+  "post_window_s": 0,
+  "max_runtime_s": 600,
+  "cooldown": {"skin_max": 27.0, "ap_max": 30.0, "min_wait_s": 120, "max_wait_s": 2400},
+  "configs": [
+    {"label": "EP-B B performance", "program": "ep.B.mod", "placement": "all", "threads": 8, "bind": true, "env": {"OMP_SCHEDULE": "dynamic,1"}}
+  ]
+}
