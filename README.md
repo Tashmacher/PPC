@@ -46,7 +46,7 @@ one block per strategy, so they are descriptive (see `docs/methodology-replicati
 Two diagrams explain the set-up. Open them with [diagrams.net](https://app.diagrams.net) or the
 Draw.io extension for VS Code.
 
-### 1. The experiment loop: `PPC.drawio`
+### 1. The experiment loop: `docs/PPC.drawio` (PDF: `docs/PPC.pdf`)
 
 A closed loop between the laptop and the phone. The laptop decides *how* a run is placed and
 split; the phone runs it; the measurements come back and decide what is analysed next.
@@ -85,7 +85,7 @@ flowchart LR
 - **Inside the phone,** threads that are not pinned are placed by the Linux scheduler together with
   Samsung's EMS module; the study can constrain that choice but not change the scheduler.
 
-### 2. Where the study acts: `docs/phone-architecture.drawio`
+### 2. Where the study acts: `docs/phone-architecture.drawio` (PDF: `docs/phone-architecture.pdf`)
 
 The phone drawn as four layers, marking where the study can **set** something and where it can
 only **read**:
@@ -234,7 +234,7 @@ as descriptive (`docs/methodology-replication.md`).
 
 - `PLATFORM.md` – the phone and how each fact was measured (scheduler, governor, root, thermal thresholds)
 - `LITERATURE.md` – literature notes
-- `PPC.drawio` – the experiment loop diagram
+- `docs/PPC.drawio` – the experiment loop diagram (PDF: `docs/PPC.pdf`)
 - `build/` – cross-compilation for Android (`build.py`, `config/`, `params/`); binaries in `build/bin`
 - `src-modified/` – modified EP and CG with a run-time selectable work split (`CHANGES.md`)
 - `runner/` – experiment runner (`run.py`), predictive guard (`guard.py`), plan files (`plans/`), `README.md`
