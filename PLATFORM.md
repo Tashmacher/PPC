@@ -53,6 +53,33 @@ place per CPU; verified 6 Dec: threads on CPUs 0–7 (8 threads) and 3–7 (5 th
 across runs. Profile results of 5 Dec for "8T all bound" and "5T mid+prime" used the wrong places
 and must be re-measured; "3T little" and "4T mid" were unaffected (one CPU per place inside those masks).
 
+## Scheduler and governor: Linux + Samsung EMS, not plain EAS (checked 8 Dec 2026)
+
+Raw output: `results/platform-checks-2026-12-08/scheduler-and-root.txt`.
+
+- The kernel is built with Linux's Energy Aware Scheduling support (`CONFIG_ENERGY_MODEL=y`,
+  the sysctl `sched_energy_aware` exists), but whether it is active cannot be read from adb:
+  `cat /proc/sys/kernel/sched_energy_aware` → *Permission denied*.
+- The cpufreq governor is Samsung's `energy_aware` (driver `exynos_cpufreq`), although
+  `schedutil` is available. The kernel documentation states that using EAS with any governor
+  other than schedutil is not supported (docs.kernel.org, "Energy Aware Scheduling", §6.4).
+- Samsung's vendor scheduler module `ems` is loaded (`/proc/modules`; `/sys/kernel/ems` →
+  `/sys/devices/platform/ems`). It has its own energy tables (`energy_table/`), per-cluster
+  groups matching the cpufreq policies (`ego/coregroup0`, `coregroup3`, `coregroup7`) and
+  tuning (`emstune`). Most of its files are not readable without root.
+- **So:** thread placement that we do not pin is decided by the Linux scheduler together with
+  Samsung's EMS module; call it that, not "EAS". `cpu_capacity` 358/914/1024 is still the
+  kernel's own rating and is what both use.
+
+## Root is needed to change kernel settings (checked 8 Dec 2026)
+
+adb runs as `uid=2000(shell)`, SELinux context `u:r:shell:s0`, no `su`. Writing the *current*
+value back (so nothing could change) is refused:
+`echo energy_aware > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor` → *Permission
+denied*, exit 1 (the file is `-rw-r--r-- root root`). The same holds for
+`/proc/sys/kernel/sched_energy_aware`. The study therefore acts only through process
+affinity (`taskset`) and the program's own threads (OpenMP), which need no privileges.
+
 ## Tools on the device
 
 `taskset`, `nproc`, `simpleperf` (hardware counters), `dalvikvm` / `app_process` (Android

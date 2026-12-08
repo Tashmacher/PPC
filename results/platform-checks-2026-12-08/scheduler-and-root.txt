@@ -1,0 +1,78 @@
++ date
+Tue Dec  8 02:05:36 WET 2026
++ id
+uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0
++ getprop ro.build.fingerprint
+samsung/a57xnaeea/a57x:17/CP2A.260605.016/A576BXXS7BZK1_OXM7BZK1:user/release-keys
++ uname -r
+6.12.69-android16-6-p6d73eb0-abogkiA576BXXS7BZK1-4k
++ cat /proc/sys/kernel/sched_energy_aware
+cat: /proc/sys/kernel/sched_energy_aware: Permission denied
+exit=1
++ >/sys/devices/system/cpu/cpufreq/policy0/scaling_governor 
+/system/bin/sh: can't create /sys/devices/system/cpu/cpufreq/policy0/scaling_governor: Permission denied
++ echo 'exit=1'
++ cat /sys/devices/system/cpu/cpufreq/policy0/scaling_governor
+energy_aware
++ cat /sys/devices/system/cpu/cpufreq/policy0/scaling_available_governors
+energy_aware conservative powersave performance schedutil 
++ cat /sys/devices/system/cpu/cpufreq/policy0/scaling_driver
+exynos_cpufreq
++ zcat /proc/config.gz
++ grep -E 'CONFIG_ENERGY_MODEL|CONFIG_SCHED_MC=|CONFIG_CPU_FREQ_DEFAULT_GOV|CONFIG_CPU_FREQ_GOV_SCHEDUTIL'
+CONFIG_SCHED_MC=y
+CONFIG_ENERGY_MODEL=y
+# CONFIG_CPU_FREQ_DEFAULT_GOV_PERFORMANCE is not set
+# CONFIG_CPU_FREQ_DEFAULT_GOV_POWERSAVE is not set
+# CONFIG_CPU_FREQ_DEFAULT_GOV_USERSPACE is not set
+# CONFIG_CPU_FREQ_DEFAULT_GOV_ONDEMAND is not set
+# CONFIG_CPU_FREQ_DEFAULT_GOV_CONSERVATIVE is not set
+CONFIG_CPU_FREQ_DEFAULT_GOV_SCHEDUTIL=y
+CONFIG_CPU_FREQ_GOV_SCHEDUTIL=y
++ ls /proc/sys/kernel/
++ grep sched_energy
+sched_energy_aware
++ cat /proc/modules
++ grep -E '^ems |^exynos_cpufreq '
++ cut '-d ' -f1
+exynos_cpufreq
+ems
++ ls -l /sys/kernel/ems
+lrwxrwxrwx 1 root root 0 2026-12-03 14:02 /sys/kernel/ems -> ../devices/platform/ems
++ ls /sys/devices/platform/ems
+avg_nr_margin
+driver
+driver_override
+dslt
+ecs
+egg
+ego
+emstune
+energy_table
+freq_variant
+gsc
+halo
+modalias
+multi_load
+of_node
+pago
+pe_list
+perf_events
+power
+sched_stat
+sched_topology
+subsystem
+sysbusy
+taskgroup
+uevent
+util_est
++ ls /sys/devices/platform/ems/energy_table
+default_table_idx
+enable_ipc_selection
+energy_domains
+energy_table
+static_power_table
++ ls /sys/devices/platform/ems/ego
+coregroup0
+coregroup3
+coregroup7
