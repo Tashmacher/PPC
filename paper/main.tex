@@ -35,11 +35,11 @@ Cortex-A520 cores, four out-of-order Cortex-A720 cores and one faster
 and two NAS Parallel Benchmarks at opposite extremes, compute-bound EP and
 memory-bound CG. Running EP on all cores with a dynamic split and CG on the
 four mid cores makes them 1.29$\times$ and 2.27$\times$ faster than Android's
-default, because the in-order cores stall on CG's memory accesses in a way the
-kernel's per-core capacity rating does not capture, and over an hour of
-sustained load the advantage only falls from 1.27$\times$ to 1.25$\times$, as
-the phone's own clock control trims the prime core by about 2\% while
-Android's thermal status reports nothing. Placement that gives up the prime
+default (the in-order cores stall on CG's memory accesses, which the kernel's
+per-core capacity rating does not capture), and over an hour of sustained load
+the advantage falls only from 1.27$\times$ to 1.25$\times$: the phone's own
+clock control trims the prime core by about 2\% while Android's thermal status
+reports nothing. Placement that gives up the prime
 core to avoid heat keeps the phone cooler but makes each run without that core
 about 20\% slower, so in our single-block sustained measurements placing for
 performance and accepting the throttling is the better choice for parallel
@@ -249,8 +249,8 @@ act only through placement.\\
 \noindent\textbf{Gap.}
 No study we found measures thread placement and OpenMP loop scheduling for
 standard parallel benchmarks on a current three-cluster phone, using only
-the controls available without root, with heat as a second outcome. This
-study fills that gap for two programs at opposite extremes.
+the controls available without root, with heat as a second outcome. We do
+this for two programs at opposite extremes.
 
 %% ===================================================================
 \section{Experimental Setup and Method} \label{sec:method}
@@ -735,19 +735,18 @@ behaviour must be fixed across configurations.
 
 \subsection{Forthcoming Work}
 
-\noindent\textbf{Make the sustained results testable.} Repeat each sustained
-block three or more times per strategy, in counterbalanced order and with the
-room temperature recorded. Objective: turn the descriptive answer to RQ2 into
-one with confidence intervals.\
+\noindent\textbf{Make the sustained results testable.} Repeating each
+sustained block three or more times per strategy, in counterbalanced order and
+with the room temperature recorded, would let the answer to RQ2 carry
+confidence intervals instead of single observations.\\
 
-\noindent\textbf{Widen the workload.} Run CG under sustained load, two further
-NPB programs, and several programs at once. Objective: test whether the
+\noindent\textbf{Widen the workload.} CG under sustained load, two further NPB
+programs and several programs running at once would show whether the
 placement rule (classify, then place and split) holds beyond the two
-extremes.\
+extremes.\\
 
-\noindent\textbf{Measure energy.} With an external power meter, compare the
-energy per run of A and B. Objective: check whether the faster placement also
-costs less energy.\
+\noindent\textbf{Measure energy.} An external power meter would show whether
+the faster placement B also uses less energy per run than A.\\
 
 \noindent\textbf{Towards a heterogeneity- and heat-aware scheduler.}
 The results suggest a user-level feedback loop: (1)~\emph{classify} the
@@ -770,13 +769,13 @@ Table~\ref{tab:plan} orders the remaining work by week from this report.
 \footnotesize
 \begin{tabular}{@{}ll@{}}
 \toprule
-Weeks & Work \
+Weeks & Work \\
 \midrule
-1--2 & Replicated sustained blocks (A, B, C, G36), room temperature logged \
-3    & CG sustained; two further NPB programs on a cool phone \
-4    & Energy per run with an external power meter \
-5    & Prototype of the classify--place--split--guard loop \
-6    & Analysis, final report \
+1--2 & Replicated sustained blocks (A, B, C, G36), room temperature logged \\
+3    & CG sustained; two further NPB programs on a cool phone \\
+4    & Energy per run with an external power meter \\
+5    & Prototype of the classify--place--split--guard loop \\
+6    & Analysis, final report \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -801,16 +800,16 @@ Avoiding that heat is the worse deal: both heat-aware strategies kept the phone
 cooler, the predictive guard more cleanly, but each run without the prime core
 was about 20\% slower. Placement should therefore aim at performance first,
 and give up capacity for heat only when the throttling it avoids costs more
-than the capacity. In our measurements on this phone it does not.\
+than the capacity. In our measurements on this phone it does not.\\
 
 \noindent\textbf{Self-assessment.} RQ1 is answered with independent,
 randomised runs and inferential statistics. RQ2 is answered, but only
 descriptively: each sustained result is a single block of one program, so the
 replication in the plan is the main open item. The harness (build, runner,
-heat controllers, analysis) is complete and reusable for that work.\
+heat controllers, analysis) is complete and reusable for that work.\\
 
 \noindent\textbf{Main difficulties.} Most difficulties came from the platform
-rather than the programs (Section~\ref{sec:lessons}). Without root, the
+(Section~\ref{sec:lessons}). Without root, the
 governor and the scheduler's settings could not be changed or even read, and
 \texttt{/sys/class/thermal} was closed, so temperatures came from Android's
 thermal service, which refreshes only every 8--10\,s. The OpenMP runtime's
@@ -818,12 +817,12 @@ thermal service, which refreshes only every 8--10\,s. The OpenMP runtime's
 hid the vendor's throttling, and a small coding detail in the EP change cost
 16\%; each was found only by cross-checking. Sustained runs cannot be
 randomised within a block, which limits the statistics, and energy could not
-be measured without a power meter.\
+be measured without a power meter.\\
 
 \noindent\textbf{Use of AI tools.} Claude Code was used to build the build
 scripts, the experiment runner and the analysis scripts, and to help draft this
 report. All measurements were run on the phone, and every number in this
-report comes from the recorded data.\
+report comes from the recorded data.\\
 
 \noindent\textbf{Reproducibility.} The modified NPB sources (every change
 marked), the build script, the runner and its plan files, the analysis scripts
