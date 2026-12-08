@@ -108,11 +108,13 @@
 }
 
 @inproceedings{kim2021ztt,
-  author    = {Kim and others},
-  title     = {{zTT}: Learning-based {DVFS} with Zero Thermal Throttling},
-  booktitle = {International Conference on Mobile Systems, Applications, and Services (MobiSys)},
+  author    = {Seyeon Kim and Kyungmin Bin and Sangtae Ha and Kyunghan Lee and Song Chong},
+  title     = {{zTT}: Learning-based {DVFS} with Zero Thermal Throttling for Mobile Devices},
+  booktitle = {Proceedings of the 19th Annual International Conference on Mobile Systems, Applications, and Services (MobiSys)},
+  pages     = {41--53},
   year      = {2021},
-  note      = {Full text not checked \textbf{[verify]}}
+  publisher = {ACM},
+  doi       = {10.1145/3458864.3468161}
 }
 
 @inproceedings{georges2007rigorous,
@@ -121,4 +123,112 @@
   booktitle = {ACM SIGPLAN Conference on Object-Oriented Programming, Systems, Languages, and Applications (OOPSLA)},
   year      = {2007},
   publisher = {ACM}
+}
+
+% ---- Infrastructure documentation (platform, OS, tools) ----
+% Each entry was checked on the live page on 8 December 2026.
+% Online documentation has no publication date; the access date is given instead.
+@manual{arm102530,
+  title        = {Arm Cortex-A720 Core Technical Reference Manual},
+  organization = {Arm Limited},
+  number       = {102530},
+  year         = {2023},
+  url          = {https://developer.arm.com/documentation/102530/0002},
+  note         = {Issue 0002-05 (r0p2), 30 November 2023}
+}
+
+@manual{arm102517,
+  title        = {Arm Cortex-A520 Core Technical Reference Manual},
+  organization = {Arm Limited},
+  number       = {102517},
+  year         = {2024},
+  url          = {https://developer.arm.com/documentation/102517/0004},
+  note         = {Issue 0004-07 (r0p4), 8 November 2024}
+}
+
+@manual{arm102547,
+  title        = {Arm DynamIQ Shared Unit-120 Technical Reference Manual},
+  organization = {Arm Limited},
+  number       = {102547},
+  url          = {https://developer.arm.com/documentation/102547/0201},
+  note         = {Revision r2p1. Issue date not shown; accessed 8 December 2026}
+}
+
+@manual{linux_eas,
+  title        = {Energy Aware Scheduling},
+  organization = {The Linux Kernel documentation},
+  url          = {https://docs.kernel.org/scheduler/sched-energy.html},
+  note         = {Accessed 8 December 2026}
+}
+
+@manual{linux_sysctl,
+  title        = {Documentation for /proc/sys/kernel/},
+  organization = {The Linux Kernel documentation},
+  url          = {https://docs.kernel.org/admin-guide/sysctl/kernel.html},
+  note         = {Entry sched\_energy\_aware. Accessed 8 December 2026}
+}
+
+@manual{linux_capacity,
+  title        = {Capacity Aware Scheduling},
+  organization = {The Linux Kernel documentation},
+  url          = {https://docs.kernel.org/scheduler/sched-capacity.html},
+  note         = {Accessed 8 December 2026}
+}
+
+@manual{openmp61,
+  title        = {OpenMP Application Programming Interface, Version 6.1},
+  organization = {OpenMP Architecture Review Board},
+  year         = {2026},
+  month        = nov,
+  url          = {https://www.openmp.org/specifications/},
+  note         = {Sections 4.1.3 OMP\_NUM\_THREADS, 4.1.6 OMP\_PLACES, 4.1.7 OMP\_PROC\_BIND, 4.3.1 OMP\_SCHEDULE}
+}
+
+@manual{adb,
+  title        = {Android Debug Bridge (adb)},
+  organization = {Android Developers, Google},
+  url          = {https://developer.android.com/tools/adb},
+  note         = {Accessed 8 December 2026}
+}
+
+@manual{aosp_thermal,
+  title        = {Thermal mitigation},
+  organization = {Android Open Source Project},
+  url          = {https://source.android.com/docs/core/power/thermal-mitigation},
+  note         = {Accessed 8 December 2026}
+}
+
+@manual{aosp_cgroups,
+  title        = {Cgroup abstraction layer},
+  organization = {Android Open Source Project},
+  url          = {https://source.android.com/docs/core/perf/cgroups},
+  note         = {Accessed 8 December 2026}
+}
+
+@manual{simpleperf,
+  title        = {Simpleperf},
+  organization = {Android NDK, Google},
+  url          = {https://developer.android.com/ndk/guides/simpleperf},
+  note         = {Accessed 8 December 2026}
+}
+
+% ---- Experimental design ----
+@article{hurlbert1984pseudo,
+  author    = {Stuart H. Hurlbert},
+  title     = {Pseudoreplication and the Design of Ecological Field Experiments},
+  journal   = {Ecological Monographs},
+  volume    = {54},
+  number    = {2},
+  pages     = {187--211},
+  year      = {1984}
+}
+
+@inproceedings{kalibera2013rigorous,
+  author    = {Tomas Kalibera and Richard Jones},
+  title     = {Rigorous Benchmarking in Reasonable Time},
+  booktitle = {Proceedings of the 2013 International Symposium on Memory Management (ISMM)},
+  pages     = {63--74},
+  year      = {2013},
+  publisher = {ACM},
+  doi       = {10.1145/2464157.2464160}
 }

@@ -1,7 +1,7 @@
 %%
 %% Final report for the PPC project (Programacao Paralela e Concorrente, FCUL).
 %% Based on the course template (acmart, sigplan).
-%% FIRST DRAFT, 7 Dec 2026. Test 3 results are pending (see \pending below).
+%% SECOND DRAFT, 8 Dec 2026: restructured into three experiments, all results in.
 %%
 \documentclass[sigplan]{acmart}
 \settopmatter{printacmref=false} % Removes citation information below abstract
@@ -11,7 +11,6 @@
 \usepackage{booktabs}
 
 \newcommand{\degC}{\ensuremath{^\circ}C}
-\newcommand{\pending}{\textbf{[RESULTS PENDING --- Test 3 running]}}
 
 %% end of the preamble, start of the body of the document source.
 \begin{document}
@@ -31,19 +30,20 @@
 \begin{abstract}
 Phone CPUs combine slow in-order cores with fast out-of-order cores, but
 parallel programs usually split their work equally and leave placement to the
-operating system. We measure how to place and split OpenMP work on the eight
+operating system. We study how to place and split OpenMP work on the eight
 cores of a Samsung Galaxy A57 (3$\times$Cortex-A520, 4$\times$Cortex-A720,
 1$\times$Cortex-A720 at a higher clock) without root access, using two NAS
-Parallel Benchmarks at opposite extremes: EP (compute-bound) and CG
-(memory-bound). The right placement depends on the program: EP should use all
-cores with a dynamic split, CG only the four mid cores. Against Android's default,
-these choices make EP 1.29$\times$ and CG 2.27$\times$ faster from a cool phone,
-and EP stays 1.28$\times$ faster over 40 back-to-back runs with a similar skin
-temperature rise per run. The kernel's core capacity rating predicts EP's core
-speeds but overrates the little cores for CG by about 2.7$\times$; hardware
-counters point to memory stalls on the in-order core. A simple thermal
-controller that leaves the prime core when the skin is hot cost 20\% of speed
-without a measurable benefit in our 7-minute test; a 20-minute test is running.
+Parallel Benchmarks at opposite extremes, EP (compute-bound) and CG
+(memory-bound). EP should use all cores with a dynamic split, CG only the four
+mid cores; against Android's default this makes EP 1.29$\times$ and CG
+2.27$\times$ faster. Hardware counters show why: the in-order little cores stall
+on CG's memory accesses, which the kernel's per-core capacity rating does not
+capture. The advantage survives sustained heat: over an hour, the performance
+placement did 1.25$\times$ the work of the default, while the phone's own clock
+control, unseen by Android's thermal status, cost it about 2\%. Heat-aware
+placement, reactive or predictive, keeps the phone cooler by giving up the
+prime core, but each such run is about 20\% slower: here, avoiding heat costs
+about ten times more than the throttling it avoids.
 \end{abstract}
 
 \pagestyle{plain} % removes running headers
@@ -54,161 +54,177 @@ without a measurable benefit in our 7-minute test; a 20-minute test is running.
 \section{Introduction}
 
 \noindent\textbf{Context.}
-Since ARM's big.LITTLE, almost every phone CPU is \emph{heterogeneous}: it has
-cores of different micro-architectures and clocks grouped in clusters. Current
-DynamIQ designs have three clusters. The phone studied here has three
-in-order Cortex-A520 ``little'' cores, four out-of-order Cortex-A720 ``mid''
-cores and one Cortex-A720 ``prime'' core with a higher clock. Android's Linux
-kernel places threads with the Energy Aware Scheduler (EAS), which rates every
-core with a single number, its \texttt{cpu\_capacity}. Parallel programs written
-for servers, such as OpenMP programs, usually assume identical cores: they
-split a loop into equal parts and wait at a barrier for the slowest one.\\
+Almost every phone CPU is now \emph{heterogeneous}: it groups cores of
+different micro-architectures and clocks into clusters, and current DynamIQ
+designs have three. The phone studied here has three in-order Cortex-A520
+``little'' cores, four out-of-order Cortex-A720 ``mid'' cores and one
+Cortex-A720 ``prime'' core with a higher clock. Threads that are not pinned are
+placed by the Linux scheduler together with Samsung's vendor scheduler module
+(EMS), and the kernel rates every core with a single number, its
+\texttt{cpu\_capacity}. Parallel programs written for servers, such as OpenMP
+programs, usually assume identical cores: they split a loop into equal parts
+and wait at a barrier for the slowest one.\\
 
 \noindent\textbf{Problem.}
 Given a parallel program and this CPU, which cores should run it and how should
-the work be divided among them, so that the program finishes as soon as
-possible? A phone adds a second concern: heat. The skin temperature at which
-Android starts to throttle (38\,\degC{}) is only about 5\,\degC{} above idle on
-our phone, so a placement that is fast for one run may not be fast, or
-comfortable, for a long one.\\
+the work be divided, so that it finishes as soon as possible? A phone adds
+heat. Android's first throttling level (LIGHT) starts at a skin temperature of
+40\,\degC{}, but the phone's own clock control acts earlier: under sustained
+load it trims the prime core once the skin reaches about 38\,\degC{}, while
+Android still reports no throttling (Section~\ref{sec:lessons}). A placement
+that is fast for one run may therefore not be fast, or comfortable, for a long
+one.\\
+
+\noindent\textbf{Research question.}
+\emph{How much does thread placement matter for parallel workloads on a
+heterogeneous mobile CPU, and does a heat-aware placement policy pay off under
+sustained load?} We split it in two:
+\textbf{RQ1}~How much faster can user-level placement make a parallel program
+on this CPU, and why?
+\textbf{RQ2}~Does that advantage survive sustained heat, and does a placement
+that avoids heat cost less than the throttling it avoids?
+We do not search for an optimal schedule; we compare placement principles that
+follow from the hardware, using two NAS Parallel
+Benchmarks~\cite{bailey1991npb,loff2021npbcpp} at opposite extremes (EP and CG),
+only unprivileged controls, and NPB's own run time as the primary measure.
+Energy is not measured (we have no power meter).\\
 
 \noindent\textbf{Motivation.}
 An equal split on unequal cores makes every thread wait for the slowest core,
 and the operating system does not know the program's barriers. The literature
 on asymmetric multicores (Section~\ref{sec:relatedwork}) mostly uses
 simulators, frequency-scaled x86 machines or older two-cluster boards, and the
-mobile-systems literature mostly measures app responsiveness. We found no
-verified study that runs a standard parallel benchmark suite with OpenMP loop
-scheduling on a current three-cluster phone; the nearest recent work studies
-DNN inference~\cite{sang2026sani}. A phone is also a realistic setting for the
-question, because an app developer cannot change the kernel or get root: only
-user-level controls (affinity, thread count, the OpenMP schedule) are
-available.\\
-
-\noindent\textbf{Goals.}
-(1)~Measure how two programs at opposite extremes, EP and CG from the NAS
-Parallel Benchmarks~\cite{bailey1991npb,loff2021npbcpp}, run on each core type
-and cluster, and explain the differences with hardware counters.
-(2)~Compare three placement strategies: Android's default, a performance
-strategy derived from (1), and a heat-aware variant of it; performance (NPB's
-own run time) is the primary measure, heat a recorded cost and a constraint.
-(3)~Do this with unprivileged controls only, with a reproducible runner and
-non-parametric statistics. Energy is not measured (we have no power meter).\\
+mobile-systems literature mostly measures app responsiveness. We found no study
+that runs a standard parallel benchmark suite with OpenMP loop scheduling on a
+current three-cluster phone; the nearest recent work studies DNN
+inference~\cite{sang2026sani}. A phone is also a realistic setting, because an
+app developer cannot change the kernel or get root: only affinity, thread count
+and the OpenMP schedule are available.\\
 
 \noindent\textbf{Outline.}
-Section~\ref{sec:background} gives the background, and
-Section~\ref{sec:relatedwork} the related work.
-Section~\ref{sec:method} describes the platform, the changes to NPB, the runner
-and the strategies. Section~\ref{sec:profile} characterises the two programs on
-each core type. Sections~\ref{sec:test1}, \ref{sec:test2} and~\ref{sec:test3}
-present the three tests: isolated runs, a sustained load, and a long sustained
-load (in progress). Section~\ref{sec:lessons} collects methodological pitfalls
-of this platform, and Section~\ref{sec:conclusions} closes with forthcoming
-work and conclusions.
+Sections~\ref{sec:background}--\ref{sec:method} give the background, related
+work and method; Section~\ref{sec:profile} characterises the two programs on
+each core type and derives the performance strategy. Three experiments follow:
+placement on a cool phone (Section~\ref{sec:exp1}, RQ1), an hour of sustained
+load (Section~\ref{sec:exp2}, RQ2) and reactive against predictive heat control
+(Section~\ref{sec:exp3}, RQ2). Section~\ref{sec:lessons} lists pitfalls of the
+platform and Section~\ref{sec:conclusions} concludes.
 
 %% ===================================================================
 \section{Background} \label{sec:background}
 
 \noindent\textbf{Heterogeneous clusters.}
-Each cluster on our phone has its own clock (one \texttt{cpufreq} policy per
-cluster). The A720 is an out-of-order core that can keep several cache misses
-in flight; the A520 is an in-order core, which stalls on a miss until the data
-arrives. The kernel publishes a static relative speed per core,
-\texttt{cpu\_capacity}, scaled so that the fastest core has 1024; on our phone
-it is 358 (little), 914 (mid) and 1024 (prime). EAS uses this rating, the load
-history of each thread and an energy model to choose a core; it knows nothing
-about the program's synchronisation.\\
+Each cluster has its own clock (one \texttt{cpufreq} policy per cluster). The
+A720 is an out-of-order core (with register renaming) that can keep several
+cache misses in flight~\cite{arm102530}; the A520 is an in-order
+core~\cite{arm102517}, which stalls on a miss until the data arrives. Each core
+has its own L1 caches, and all cores share the L3 cache of the DynamIQ
+cluster~\cite{arm102547}. The kernel publishes a static relative speed per core,
+\texttt{cpu\_capacity}, with 1024 for the fastest core~\cite{linux_capacity};
+on our phone it is 358 (little), 914 (mid) and 1024 (prime). Mainline Linux's
+Energy Aware Scheduling uses this rating, each thread's load history and an
+energy model to choose a core~\cite{linux_eas}. Our phone instead runs
+Samsung's EMS module on top of the Linux scheduler, with its own energy tables
+and a vendor frequency governor; its policy is not documented and most of its
+settings cannot be read without root. Neither knows anything about the
+program's synchronisation. Figure~\ref{fig:arch} shows these layers and where
+the study can act.\\
 
-\noindent\textbf{Android cpusets.}
-Android confines process groups to CPU sets: background tasks to the little
-cores (0--2), the display server to the mid cores (3--6), foreground apps to
-CPUs 0--6 or 0--7. A process started from \texttt{adb shell} is in the root
-cpuset and may use all eight CPUs, so an affinity mask set with
-\texttt{taskset} is not narrowed further.\\
+\begin{figure}[t]
+\centering
+\IfFileExists{figures/phone_architecture.pdf}{%
+\includegraphics[width=\columnwidth]{figures/phone_architecture.pdf}}{%
+\fbox{\parbox{0.9\columnwidth}{\centering\small Export
+\texttt{docs/phone-architecture.drawio} to
+\texttt{paper/figures/phone\_architecture.pdf}}}}
+\caption{Where the study acts. Thread count, binding and work split (OpenMP,
+in our modified NPB) and CPU pinning and thermal control (Android user space)
+are set without root; the kernel (Linux scheduler with Samsung's EMS module,
+cpufreq governor, cpusets) and the hardware are only observed. Cluster layout,
+clocks, \texttt{cpu\_capacity}, governor, cpusets and the thermal thresholds
+were measured on this phone; core micro-architecture and the cache hierarchy
+come from Arm's documentation~\cite{arm102530,arm102517,arm102547}, and the L2
+layout (*) is the SoC maker's choice.}
+\label{fig:arch}
+\end{figure}
 
 \noindent\textbf{OpenMP work splitting and pinning.}
-An OpenMP \texttt{for} loop is divided among the threads of a team by its
-schedule. \texttt{static} (the default when no clause is given, and what NPB
-uses) gives every thread an equal contiguous share; \texttt{dynamic,c} lets
-threads take chunks of \texttt{c} iterations as they finish, which balances
-unequal cores at the cost of some coordination; \texttt{schedule(runtime)}
-defers the choice to the \texttt{OMP\_SCHEDULE} variable.
-\texttt{OMP\_PROC\_BIND=true} with \texttt{OMP\_PLACES} pins each thread to one
-place (a core or a hardware thread), so a thread cannot migrate between clusters.\\
+An OpenMP \texttt{for} loop is divided among the team's threads by its
+schedule: \texttt{static} (the default, and what NPB uses) gives every thread
+an equal contiguous share; \texttt{dynamic,c} lets threads take chunks of
+\texttt{c} iterations as they finish, which balances unequal cores at some
+coordination cost; \texttt{schedule(runtime)} defers the choice to
+\texttt{OMP\_SCHEDULE}. \texttt{OMP\_PROC\_BIND=true} with \texttt{OMP\_PLACES}
+pins each thread to one place, and \texttt{OMP\_NUM\_THREADS} sets the team
+size~\cite{openmp61}.\\
 
 \noindent\textbf{EP and CG.}
-NPB EP (``embarrassingly parallel'') generates pairs of Gaussian random numbers
-in independent batches (4\,096 batches in class~A, 16\,384 in class~B, each of
-$2^{16}$ pairs) and adds the per-thread sums in one reduction at the end. It
-needs almost no memory traffic and no synchronisation. NPB CG estimates an
-eigenvalue with the conjugate-gradient method: its core is a sparse
-matrix-vector product with the irregular access \texttt{p[colidx[k]]}
-(class~A: $n=14\,000$, NPB parameter \texttt{NONZER}~=~11, 15 outer
-iterations of 25 CG steps each). Each CG step has several parallel loops, dot-product reductions and
-implicit barriers, so CG is memory-bound and synchronisation-heavy. The two
-programs were chosen as opposite extremes.\\
+NPB EP generates pairs of Gaussian random numbers in independent batches
+(4\,096 in class~A, 16\,384 in class~B) and adds the per-thread sums in one
+final reduction: almost no memory traffic and no synchronisation. NPB CG
+estimates an eigenvalue with the conjugate-gradient method; its core is a
+sparse matrix-vector product with the irregular access \texttt{p[colidx[k]]},
+and every CG step has several parallel loops, reductions and barriers, so CG is
+memory-bound and synchronisation-heavy.\\
 
 \noindent\textbf{Thermal limits.}
-Android exposes temperatures through its thermal service. On our phone the
-skin throttling thresholds start at 38\,\degC{} (then 40, 42, 45, 47\,\degC{});
-at rest we read SoC 31.4\,\degC{} and skin 32.7\,\degC{} on 29~Nov. When a
-threshold is crossed, Android lowers the cluster clocks, which a user-level
-program sees only as slower runs.
+Android exposes temperatures and a thermal status (NONE, LIGHT, MODERATE,
+SEVERE, CRITICAL, EMERGENCY, SHUTDOWN) through its thermal
+service~\cite{aosp_thermal}. On our phone the skin thresholds of these levels
+are 38, 40, 42, 45, 47, 60 and 90\,\degC{}, so the first throttling level
+(LIGHT) starts at 40\,\degC{}; 38\,\degC{} belongs to NONE. Below Android's
+levels the vendor's own frequency control can lower the clocks while the status
+still reads NONE; a user-level program sees either only as slower runs.
 
 %% ===================================================================
 \section{Related Work} \label{sec:relatedwork}
 
-\noindent\textbf{Scheduling on asymmetric multicores.}
-CAMP~\cite{saez2010camp} schedules single- and multi-threaded programs on
-asymmetric cores using both efficiency and thread-level parallelism, on an
-Opteron with asymmetry emulated by clock scaling. Utility-based
-acceleration~\cite{joao2013uba} decides which threads of a multithreaded program
-to run on big cores, on a simulator, and is one of the few A/A* papers that uses
-NAS kernels (IS and FT). These works motivate placement by program behaviour,
-but on emulated or simulated asymmetry.\\
-
-\noindent\textbf{Parallel runtimes on asymmetric cores.}
-Work-stealing runtimes have been made asymmetry-aware for performance and
-energy~\cite{ribic2014hermes,torng2016aaws}, and task runtimes on real
-big.LITTLE boards~\cite{chronaki2017tpds}. They change the runtime, while we
-use only the stock LLVM OpenMP runtime and a small change to the benchmark.
-NPB-CPP~\cite{loff2021npbcpp}, the C++ port we use, was evaluated only on
-symmetric servers (Xeon, EPYC, Power8).\\
+\noindent\textbf{Asymmetric multicores.}
+CAMP~\cite{saez2010camp} schedules programs on asymmetric cores by efficiency
+and thread-level parallelism, on an Opteron with asymmetry emulated by clock
+scaling; utility-based acceleration~\cite{joao2013uba} picks the threads to run
+on big cores, on a simulator, using NAS kernels (IS and FT). Work-stealing
+runtimes have been made asymmetry-aware~\cite{ribic2014hermes,torng2016aaws},
+and task runtimes studied on real big.LITTLE boards~\cite{chronaki2017tpds}.
+They change the runtime; we use the stock LLVM OpenMP runtime and a small change
+to the benchmark. NPB-CPP~\cite{loff2021npbcpp}, the port we use, was evaluated
+only on symmetric servers.\\
 
 \noindent\textbf{Closest work.}
-AID~\cite{saez2020aid} is the closest in design: it runs NAS benchmarks (BT, CG,
-EP, FT, IS, LU, MG, OpenMP, class~B) together with PARSEC and Rodinia on a real
-Odroid-XU4 (Cortex-A15/A7) and compares OpenMP \texttt{static} and
-\texttt{dynamic} schedules with big-first and small-first thread orders.
-Krishna and
-Balachandran~\cite{krishna2018compiler} also use NPB EP, IS and CG on an
-Odroid-XU3. We differ in the platform (a current three-cluster DynamIQ phone,
-with an in-order little core and a distinct prime core), in the constraint
+AID~\cite{saez2020aid} runs NAS benchmarks (including CG and EP, OpenMP,
+class~B) with PARSEC and Rodinia on an Odroid-XU4 (Cortex-A15/A7) and compares
+\texttt{static} and \texttt{dynamic} schedules with big-first and small-first
+thread orders; Krishna and Balachandran~\cite{krishna2018compiler} use NPB EP,
+IS and CG on an Odroid-XU3. We differ in the platform (a current three-cluster
+phone with an in-order little core and a distinct prime core), the constraint
 (no root, unmodified kernel and runtime) and in treating heat as a second
 measured outcome.\\
 
 \noindent\textbf{Mobile systems.}
-Mobile CPU studies characterise phones with single-threaded and
-app workloads~\cite{halpern2016rise}, manage power on big.LITTLE with affinity
-and DVFS~\cite{muthukaruppan2014price}, and note that phone apps expose little
-parallelism~\cite{zhu2016discounted}. Recent work revisits CPU scheduling on a
+Phone CPU studies characterise single-threaded and app
+workloads~\cite{halpern2016rise}, manage power on big.LITTLE with affinity and
+DVFS~\cite{muthukaruppan2014price}, and note that apps expose little
+parallelism~\cite{zhu2016discounted}. Recent work revisits scheduling on a
 current Snapdragon phone for app launch and frame rate~\cite{xiao2026trinity},
 and SANI~\cite{sang2026sani} scales DNN inference across all cores of a Pixel~9,
-whose Tensor~G4 has the same A720 and A520 cores as our phone. On heat,
-learning-based DVFS aims at avoiding thermal throttling~\cite{kim2021ztt}
-\textbf{[verify]}; it needs control over clocks, which we do not have, so our
-heat-aware strategy acts only through placement.
+whose Tensor~G4 has the same A720 and A520 cores as our phone. zTT~\cite{kim2021ztt}
+learns a joint CPU and GPU frequency policy that avoids thermal throttling; it
+needs control over clocks, which we do not have, so our heat-aware strategies
+act only through placement.
 
 %% ===================================================================
 \section{Experimental Setup and Method} \label{sec:method}
 
-\subsection{Platform}
-
-Table~\ref{tab:platform} summarises the phone, as read over \texttt{adb} on
-29~Nov~2026. The frequency governor is \texttt{energy\_aware} on all clusters.
-The kernel reports the L2 and L3 caches as shared by all eight CPUs without
-sizes, which is unlikely for a private A720 L2, so we do not rely on sysfs cache
-information.
+\noindent\textbf{Platform.}
+Table~\ref{tab:platform} summarises the phone, as read over \texttt{adb}. The
+frequency governor is Samsung's \texttt{energy\_aware}, although
+\texttt{schedutil} is available, and mainline Energy Aware Scheduling is not
+supported with any other governor than \texttt{schedutil}~\cite{linux_eas};
+Samsung's EMS module is loaded. \texttt{adb shell} runs without root, so the
+governor cannot be changed and the \texttt{sched\_energy\_aware}
+switch~\cite{linux_sysctl} cannot even be read. A process started from
+\texttt{adb shell} is in the root cpuset~\cite{aosp_cgroups} and may use all
+eight CPUs, so a \texttt{taskset} mask is not narrowed further.\\
 
 \begin{table}[t]
 \caption{The device (measured over \texttt{adb}).}
@@ -222,185 +238,151 @@ Little & 0--2 & Cortex-A520 & 1.95\,GHz & 358 \\
 Mid    & 3--6 & Cortex-A720 & 2.60\,GHz & 914 \\
 Prime  & 7    & Cortex-A720 & 2.91\,GHz & 1024 \\
 \midrule
-\multicolumn{5}{@{}l@{}}{Samsung Galaxy A57 (SM-A576B)} \\
-\multicolumn{5}{@{}l@{}}{SoC Exynos \texttt{s5e8865}, 7.3\,GB RAM} \\
+\multicolumn{5}{@{}l@{}}{Samsung Galaxy A57 (SM-A576B), Exynos \texttt{s5e8865}, 7.3\,GB} \\
 \multicolumn{5}{@{}l@{}}{Android 17 (SDK 37), Linux kernel 6.12.69} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Benchmarks and build}
-
+\noindent\textbf{Benchmarks and build.}
 We use the OpenMP version of NPB-CPP~\cite{loff2021npbcpp} (commit
-\texttt{5bc1e2c}), cross-compiled on a laptop with the Android NDK~r30 (Clang~21.0,
-\texttt{-O3 -fopenmp}, OpenMP runtime and C++ library linked statically, so the
-binary needs nothing installed on the phone). Classes~A and~B are used. NPB
-checks its own result after every run; all runs reported here verified.
-
-\noindent\textbf{Changes to NPB.}
-Unmodified NPB has no \texttt{schedule} clause, so every loop is split equally.
-To choose the split at run time without recompiling, we made a small, marked
-change to two files (the unmodified binaries remain the baseline):
-\begin{itemize}
-\item \textbf{EP:} the body of the batch loop was moved into a lambda with its
-own local sums; the loop either uses \texttt{schedule(runtime)} or, if
+\texttt{5bc1e2c}), cross-compiled with the Android NDK~r30 (Clang~21.0,
+\texttt{-O3 -fopenmp}, OpenMP runtime and C++ library linked statically),
+classes~A and~B. NPB checks its own result after every run; all runs reported
+here verified. Unmodified NPB splits every loop equally, so we made a small,
+marked change to two files (the unmodified binaries remain the baseline). In
+EP, the batch loop either uses \texttt{schedule(runtime)} or, if
 \texttt{NPB\_WEIGHTS} is set, gives each pinned thread a contiguous range of
-batches proportional to the weight of the CPU it runs on (a \emph{weighted}
-split).
-\item \textbf{CG:} \texttt{schedule(runtime)} was added to the eight loops of
-\texttt{conj\_grad}. The two sparse matrix-vector loops lose their
-\texttt{nowait}, because the next loop reads values written by the same thread,
-which is only guaranteed when both loops share one static partition. No
-weighted split was implemented for CG.
-\end{itemize}
-A first version of the EP change was 16\% slower than the original with the
-same equal split (5.71 vs 4.92\,s), because the lambda captured the sums by
-reference. After the fix, one thread takes 13.03 vs 13.04\,s, and eight pinned
-threads with an equal split 5.12 vs 4.94\,s, a residual overhead of 3.6\% that
-we did not remove (medians of 5 runs). For CG on four mid cores the modified
-and original binaries both take 0.41\,s, so the two extra barriers per CG step
-are not visible at NPB's 0.01\,s timer resolution.
+batches proportional to its CPU's weight (a \emph{weighted} split); this adds
+a residual 3.6\% overhead at an equal split. In CG, \texttt{schedule(runtime)}
+was added to the eight loops of \texttt{conj\_grad}; the two sparse
+matrix-vector loops lose their \texttt{nowait}, because the next loop reads
+values written by the same thread, which is only safe with one shared static
+partition. The extra barriers are not visible at NPB's 0.01\,s resolution.\\
 
-\subsection{Runner}
-
-A Python runner on the laptop drives the phone over USB with \texttt{adb}. A
-plan file lists configurations (program, affinity mask, thread count, pinning,
-environment, optional thermal controller) and a repetition count; all
-(configuration, repetition) pairs run in one random order fixed by a seed.
-Before each run the runner waits at least a minimum time and then until skin
-and SoC temperatures are below given limits (or a maximum wait has passed). It
-then starts
+\noindent\textbf{Runner.}
+A Python runner on a laptop drives the phone over USB with
+\texttt{adb}~\cite{adb}. A plan file lists configurations (program, affinity
+mask, thread count, pinning, environment, optional thermal control) and a
+repetition count; all pairs run in one random order fixed by a seed. Before
+each run the runner waits until skin and SoC temperatures are below given
+limits (or a maximum wait has passed), then starts
 \begin{quote}
 \footnotesize\ttfamily
 env OMP\_NUM\_THREADS=$T$ \\
 \hspace*{1em}[OMP\_PROC\_BIND=true OMP\_PLACES=threads] \\
 \hspace*{1em}[taskset $M$] ./prog
 \end{quote}
-\noindent optionally wrapped in \texttt{simpleperf stat} for hardware counters (user space
-only, as kernel counting is not allowed from \texttt{adb shell}). Every 0.5\,s
-(1\,s in the sustained tests) it reads the three cluster clocks and the
-thermal service. For every run it records NPB's time, verification, wall time,
-temperatures before, after and maximum, Android's thermal status, mean and
-minimum cluster clocks, battery and screen state. Before starting, it checks
-that the binaries on the phone have the same SHA-256 as the local build.
+\noindent optionally wrapped in \texttt{simpleperf stat}~\cite{simpleperf}
+(user-space counters only). Every 0.5--1\,s it reads the three cluster clocks
+and the thermal service, and for every run it records NPB's time,
+verification, temperatures, thermal status, clocks and battery state; it also
+checks that the binaries on the phone match the local build (SHA-256). In
+\emph{sustained} mode a strategy's runs are executed back to back, after one
+cooldown before the strategy's block. The phone was always on USB power with
+the screen off.\\
 
-In \emph{sustained} mode a strategy's runs are executed back to back with no
-cooldown, after one full cooldown before the strategy's block; blocks run in a
-seeded random order.
-
-\subsection{Strategies}
-
+\noindent\textbf{Strategies.}
 \begin{itemize}
-\item[\textbf{A}] \textbf{Default.} Unmodified NPB, 8 threads, no affinity:
-Android decides where threads run.
-\item[\textbf{B}] \textbf{Performance.} From the characterisation of
-Section~\ref{sec:profile}. EP: all 8 cores, one pinned thread per core, dynamic
-split (\texttt{OMP\_SCHEDULE=dynamic,1}, one batch per chunk). CG: the 4 mid
-cores, pinned, equal split (unmodified binary); the prime core adds nothing to CG.
-\item[\textbf{C}] \textbf{Heat-aware.} B plus a thermal controller in the runner:
-when the skin reading reaches 36\,\degC{} it re-pins all program threads off
-the prime core (mask \texttt{7f} for EP, \texttt{78} for CG); when it falls to
-34\,\degC{} it lets them back. The thresholds sit 2\,\degC{} below Android's
-first throttling threshold.
+\item[\textbf{A}] \textbf{Default.} Unmodified NPB, 8 threads, no affinity.
+\item[\textbf{B}] \textbf{Performance} (derived in Section~\ref{sec:profile}).
+EP: all 8 cores, one pinned thread per core, \texttt{OMP\_SCHEDULE=dynamic,1}.
+CG: the 4 mid cores, pinned, equal split.
+\item[\textbf{C}] \textbf{Reactive heat control.} B plus a controller in the
+runner: when the skin reaches 36\,\degC{} it re-pins all threads off the prime
+core (mask \texttt{7f}); at 34\,\degC{} it lets them back. The limit sits
+2\,\degC{} below the 38\,\degC{} at which the vendor's control holds the skin
+(Section~\ref{sec:exp2}).
+\item[\textbf{G}] \textbf{Predictive guard.} B plus a guard that decides once,
+when each run starts, whether the run uses the prime core, and never moves
+threads during a run. After a 3-minute warm-up it fits an exponential approach
+to the last 5 minutes of skin readings and projects it 3 minutes ahead. If the
+projection reaches the limit minus 0.2\,\degC{} on two consecutive decisions,
+or the skin is within 0.5\,\degC{} of the limit, every following run starts on
+CPUs 0--6; the prime core returns when the skin falls 2\,\degC{} below the
+limit. We use limits of 38\,\degC{} (G38) and 36\,\degC{} (G36). The horizon is
+short because the skin heats with two time constants, about a minute for the
+chip and ten for the case, so its final level cannot be predicted early.
 \end{itemize}
-Moving 8 EP threads onto 7 CPUs puts two threads on one CPU; with a dynamic
-split this costs one core's share rather than stalling every barrier. For CG
-the controller mask equals B's placement, so C for CG can never differ from B;
-it was kept for symmetry.
+Without the prime core, 8 EP threads share 7 CPUs; with a dynamic split this
+costs one core's share rather than stalling every barrier. For CG, B already
+avoids the prime core, so C and G cannot differ from B; C was kept in
+Experiment~I for symmetry.
 
-\subsection{Statistics}
+\subsection{Statistics} \label{sec:stats}
 
-NPB's time is the primary measure. We report medians and interquartile ranges
-(IQR). The Shapiro--Wilk test rejects normality in every Test~1 configuration
-($p < 10^{-4}$), largely because NPB reports times in 0.01\,s steps, which
-creates many ties. Pairs of configurations are therefore compared with the
-two-sided Mann--Whitney U test, with Holm correction over all pairs of a test,
-the Vargha--Delaney $A_{12}$ effect size (probability that a run of the first
-configuration is slower than a run of the second), and a bootstrap 95\%
-confidence interval (10\,000 resamples) of the ratio of medians (the speedup),
-following the spirit of Georges et al.~\cite{georges2007rigorous}.
+NPB's time is the primary measure; we report medians and interquartile ranges.
+Normality is rejected in every Experiment~I configuration (Shapiro--Wilk,
+$p < 10^{-4}$), largely because NPB reports times in 0.01\,s steps, so pairs
+are compared with the two-sided Mann--Whitney U test with Holm correction, the
+Vargha--Delaney $A_{12}$ effect size and a bootstrap 95\% confidence interval
+(10\,000 resamples) of the ratio of medians, in the spirit of
+Georges et al.~\cite{georges2007rigorous}. In Experiment~I every run has its own
+cooldown and all runs are in one random order, so runs are independent units.
+In the sustained experiments (II and III) each strategy is a single block of
+back-to-back runs: each run starts from the temperature the previous one left,
+and conditions fixed for a block (start temperature, room, battery, order) are
+confounded with the strategy. The unit of replication is the block, and with
+one block per strategy no test or confidence interval between strategies is
+valid~\cite{hurlbert1984pseudo,kalibera2013rigorous}. We report those
+experiments descriptively, with each block's start temperature, and stress
+claims that hold within a single block.
 
 %% ===================================================================
 \section{Where Each Program Wants to Run} \label{sec:profile}
 
-The phase-1 profile (5~Dec) ran EP and CG class~A on each core type and
-cluster, 5 runs each, with counters; a split check (6~Dec) compared splits and
-re-measured the pinned configurations affected by the pinning bug of
-Section~\ref{sec:lessons}. Table~\ref{tab:profile} gives the medians.
+A profile ran EP and CG class~A on each core type and cluster (5 runs each,
+with counters), and a split check compared work splits.
+Table~\ref{tab:profile} gives the medians and, from the 1-thread runs, each
+core's speed relative to the prime core next to the kernel's
+\texttt{cpu\_capacity}.\\
 
 \begin{table}[t]
-\caption{Class A run time (s), median of 5 runs. ``eq'' = equal (static)
-split, ``dyn'' = dynamic, ``w'' = weighted. Rows marked $^\dagger$ are from
-the split checks of 6~Dec; the others from the profile of 5~Dec. ``dyn''
-and ``w'' use the modified binary (3.6\% overhead for EP), the others the
-original.}
+\caption{Class A run time (s), median of 5 runs, and relative core speed
+(1 thread, prime = 1) against \texttt{cpu\_capacity}/1024. eq = equal split,
+dyn = dynamic, w = weighted.}
 \label{tab:profile}
-\small
+\footnotesize
 \begin{tabular}{@{}lrr@{}}
 \toprule
 Configuration & EP & CG \\
 \midrule
-1 thread, prime                & 13.03 & 0.65 \\
-1 thread, mid                  & 14.66 & 0.82 \\
-1 thread, little               & 38.10 & 5.09 \\
-3 threads, little, pinned      & 13.23 & 2.05 \\
+1 thread, prime / mid / little & 13.03 / 14.66 / 38.10 & 0.65 / 0.82 / 5.09 \\
 4 threads, mid, pinned         & 3.67  & 0.41 \\
-5 threads, mid+prime, pinned, eq$^\dagger$ & 2.95 & 0.41 \\
-5 threads, mid+prime, pinned, w$^\dagger$  & 2.91 & --- \\
-8 threads, default (A)$^\dagger$           & 3.14 & 0.94 \\
-8 threads, all, pinned, eq$^\dagger$       & 4.94 & 0.92 \\
-8 threads, all, pinned, dyn$^\dagger$      & 2.43 & 0.48 \\
-8 threads, all, pinned, w$^\dagger$        & 2.67 & --- \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Per-program core weights}
-
-Dividing the 1-thread prime time by the 1-thread time on each core gives a
-per-program weight (prime = 1), shown in Table~\ref{tab:weights} next to the
-kernel's \texttt{cpu\_capacity} scaled the same way. For EP the kernel's rating
-is accurate. For CG it is accurate for the mid core but overrates the little
-core by about 2.7$\times$ (0.350 vs 0.128): a little core runs CG 7.8$\times$
-slower than the prime core, against 2.9$\times$ for EP.
-
-\begin{table}[t]
-\caption{Relative core speed, 1 thread, prime = 1.}
-\label{tab:weights}
-\small
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Core & EP (measured) & CG (measured) & \texttt{cpu\_capacity}/1024 \\
+5 threads, mid+prime, eq / w   & 2.95 / 2.91 & 0.41 / --- \\
+8 threads, default (A)         & 3.14 & 0.94 \\
+8 threads, all, pinned, eq     & 4.94 & 0.92 \\
+8 threads, all, pinned, dyn    & 2.43 & 0.48 \\
+8 threads, all, pinned, w      & 2.67 & --- \\
 \midrule
-Little (A520) & 0.342 & 0.128 & 0.350 \\
-Mid (A720)    & 0.889 & 0.793 & 0.893 \\
-Prime (A720)  & 1     & 1     & 1 \\
+Speed, little / mid (prime = 1) & 0.342 / 0.889 & 0.128 / 0.793 \\
+\texttt{cpu\_capacity}/1024     & 0.350 / 0.893 & 0.350 / 0.893 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Why the little core is so slow for CG}
+\noindent\textbf{The capacity rating fits EP but not CG.} For EP the kernel's
+rating matches the measured speeds. For CG it overrates the little core by
+about 2.7$\times$ (0.350 against 0.128): a little core runs CG 7.8$\times$
+slower than the prime core, against 2.9$\times$ for EP.\\
 
-Table~\ref{tab:counters} shows \texttt{simpleperf} counters from an exploratory
-diagnostic (one run each, user space only). Both cores execute the same number
-of instructions, so the same work is done. On CG the little core spends half of
-its cycles stalled on memory and reaches an IPC of 0.58, against 15\% and 2.85
-on the prime core; it also accumulates about 8 stall cycles per counted cache
-miss, against 0.7. On EP the memory-stall share is below 0.5\% on both cores and
-the cycle ratio is only 1.9. The run-time ratio decomposes as cycle ratio
-$\times$ clock ratio: 4.9\,$\times$\,1.56\,$\approx$\,7.6 for CG and
-1.9\,$\times$\,1.51\,$\approx$\,2.9 for EP. This is consistent with the in-order
-A520 being unable to overlap the irregular cache misses of
-\texttt{p[colidx[k]]}, while the out-of-order A720 keeps several in flight. The
-5-run profile gives the same picture (little: IPC 0.61, 46\% memory-stall
-cycles; prime: 2.76, 18\%). We have not verified the mechanism beyond these
-counters.
+\noindent\textbf{Why the little core is so slow for CG.}
+Table~\ref{tab:counters} shows \texttt{simpleperf} counters (one run each,
+user space only). Both cores execute the same instructions. On CG the little
+core spends half of its cycles stalled on memory, with an IPC of 0.58 and about
+8 stall cycles per counted cache miss, against 15\%, 2.85 and 0.7 on the prime
+core; on EP the memory-stall share is below 0.5\% on both. The run-time ratio
+is the cycle ratio times the clock ratio: 4.9\,$\times$\,1.56\,$\approx$\,7.6
+for CG and 1.9\,$\times$\,1.51\,$\approx$\,2.9 for EP. This is consistent with
+the in-order A520 being unable to overlap the irregular misses of
+\texttt{p[colidx[k]]}, which the out-of-order A720 keeps in flight; the 5-run
+profile agrees (little: IPC 0.61, 46\% stall cycles; prime: 2.76, 18\%).\\
 
 \begin{table}[t]
-\caption{Hardware counters, 1 thread, little (CPU 0) vs prime (CPU 7); one run
-each (exploratory diagnostic, 5~Dec). CG class A, EP class W.}
+\caption{Hardware counters, 1 thread, little (CPU 0) against prime (CPU 7), one
+run each. CG class A, EP class W.}
 \label{tab:counters}
-\small
+\footnotesize
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
  & \multicolumn{2}{c}{CG A} & \multicolumn{2}{c}{EP W} \\
@@ -416,64 +398,45 @@ Stall cycles per miss  & 8.1   & 0.7   & ---   & --- \\
 \end{tabular}
 \end{table}
 
-\subsection{CG is limited by memory bandwidth}
+\noindent\textbf{CG is limited by memory bandwidth.}
+Four mid cores run CG only 2.0$\times$ faster than one, and the prime core adds
+nothing (0.41\,s); the IPC per core falls from 2.52 to 1.60 and the
+memory-stall share rises from 7\% to 53\%. The mid cluster already saturates
+memory, so extra cores add contention: even a dynamic split on all 8 cores
+(0.48\,s) is slower than the 4 mid cores. Hence B for CG: 4 mid cores.\\
 
-CG on four mid cores takes 0.41\,s, only 2.0$\times$ faster than on one mid
-core, and adding the prime core gives no further gain (0.41\,s). In the profile,
-the IPC per core falls from 2.52 with one mid thread to 1.60 with four, while
-the memory-stall share rises from 7\% to 53\%. The mid cluster already saturates
-the memory system, so extra cores only add contention. Dynamic splitting on all
-8 cores (chunk 64) recovers much of the loss of the equal split (0.48 vs
-0.92\,s), but is still slower than leaving the little cores and the prime core
-idle. Hence strategy B for CG: 4 mid cores, equal split.
-
-\subsection{The equal split ties every thread to the little cores}
-
-With 8 pinned threads and an equal split, each thread gets 1/8 of the work and
-the team waits for the little cores: EP takes 4.94\,s, close to the 1-thread
-little time divided by eight (38.10/8 = 4.76\,s). This is worse than Android's
-unpinned default (3.14\,s), where EAS can migrate threads that finish early. For
-CG the equal split on all 8 cores (0.92\,s) is more than twice as slow as 4 mid
-cores (0.41\,s).
-
-\subsection{Dynamic beats weighted for EP}
-
-With the measured weights (0.342/0.889/1), the summed capacity of all 8 cores is
-5.58 prime-core equivalents, so an ideal split would run EP~A in about
-13.03/5.58 = 2.33\,s (a derived bound, not a measurement). The dynamic split
-reaches 2.43\,s. The weighted split, a static split proportional to the 1-thread
-weights, is slower (2.67\,s). A likely reason is that the weights were measured
-with one busy core: with all cores busy the clocks are lower than in the
-1-thread runs (e.g.\ the median of the per-run mean prime clock was 2.72\,GHz
-in the 1-thread EP profile and 2.44\,GHz in the 8-thread weighted runs), so the
-static shares no longer match, while the dynamic split adapts at run time. On
-the five mid+prime cores, where the cores are nearly equal, weighted and equal
-splits differ little (2.91 vs 2.95\,s). Hence strategy B for EP: all 8 cores,
-dynamic split.
+\noindent\textbf{For EP, split dynamically.}
+With an equal split on all 8 pinned cores, every thread waits for the little
+cores: EP takes 4.94\,s, close to 38.10/8 = 4.76\,s and worse than Android's
+default (3.14\,s), which can migrate threads that finish early. The measured
+speeds add up to 5.58 prime-core equivalents, a bound of about 2.33\,s; the
+dynamic split reaches 2.43\,s. A weighted split is slower (2.67\,s), likely
+because the weights come from 1-thread runs while the clocks are lower with
+all cores busy (median prime clock 2.72 against 2.44\,GHz); the dynamic split
+adapts at run time. Hence B for EP: all 8 cores, dynamic split.
 
 %% ===================================================================
-\section{Test 1: Isolated Runs} \label{sec:test1}
+\section{Experiment I: Placement on a Cool Phone} \label{sec:exp1}
 
 \noindent\textbf{Method.} EP and CG class~A, strategies A, B and C, 30 runs
-each (180 runs), in one shuffled order (seed 20261207). Before every run the
+each (180 runs) in one shuffled order (seed 20261207). Before every run the
 runner waited at least 10\,s and until skin $\le$ 34\,\degC{} and SoC $\le$
-38\,\degC{}. The phone was on USB power with the screen off.\\
+38\,\degC{}, so every run starts from a cool phone.\\
 
-\noindent\textbf{Results.} Table~\ref{tab:test1} and
-Figures~\ref{fig:box-ep} and~\ref{fig:box-cg} show the run times. B is
-1.29$\times$ faster than A for EP (95\% CI 1.28--1.30) and 2.27$\times$ faster
-for CG (95\% CI 2.22--2.29). Both differences have $A_{12} = 1.0$ (every A run
-slower than every B run) and Holm-corrected $p < 10^{-10}$. B and C do not
-differ (EP: $p_{\mathrm{Holm}} = 0.78$, $A_{12} = 0.52$; CG:
-$p_{\mathrm{Holm}} = 0.42$, $A_{12} = 0.57$). This is expected: the highest skin
-reading in any Test~1 run was 27.5\,\degC{}, so the controller never acted, and
-Android's thermal status stayed 0. Test~1 therefore measures B against A only;
-C equals B by construction when the phone is cool.
+\noindent\textbf{Results.} Table~\ref{tab:exp1} and Figure~\ref{fig:box} show
+the run times. B is 1.29$\times$ faster than A for EP (95\% CI 1.28--1.30) and
+2.27$\times$ faster for CG (95\% CI 2.22--2.29), both with $A_{12} = 1.0$ (every
+A run slower than every B run) and Holm-corrected $p < 10^{-10}$. B and C do not
+differ (EP: $p_{\mathrm{Holm}} = 0.78$, $A_{12} = 0.52$; CG: $0.42$, $0.57$),
+as expected: the skin never exceeded 27.5\,\degC{}, so the controller never
+acted. The larger gain for the memory-bound program is the answer to RQ1: the
+default spreads CG over in-order cores that stall on memory and over more cores
+than memory can feed, which a single capacity number per core cannot capture.
 
 \begin{table}[t]
-\caption{Test 1, class A, 30 runs per cell: median (IQR) in seconds. All runs
-verified.}
-\label{tab:test1}
+\caption{Experiment I, class A, 30 independent runs per cell: median (IQR) in
+seconds. All runs verified.}
+\label{tab:exp1}
 \footnotesize
 \begin{tabular}{@{}lll@{}}
 \toprule
@@ -490,243 +453,284 @@ Speedup A$\to$B (95\% CI) & 1.29 (1.28--1.30) & 2.27 (2.22--2.29) \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_box_EP.png}
-\caption{Test 1, EP class A: run time of each strategy (30 runs, log scale).}
-\label{fig:box-ep}
-\end{figure}
-
-\begin{figure}[t]
-\centering
-\includegraphics[width=\columnwidth]{figures/fig_box_CG.png}
-\caption{Test 1, CG class A: run time of each strategy (30 runs, log scale).
-NPB's 0.01\,s resolution collapses most B and C runs onto 0.41\,s.}
-\label{fig:box-cg}
+\includegraphics[width=0.49\columnwidth]{figures/fig_box_EP.png}\hfill
+\includegraphics[width=0.49\columnwidth]{figures/fig_box_CG.png}
+\caption{Experiment I: run time of each strategy, EP (left) and CG (right),
+class A, 30 runs, log scale. NPB's 0.01\,s resolution collapses most CG B and
+C runs onto 0.41\,s.}
+\label{fig:box}
 \end{figure}
 
 %% ===================================================================
-\section{Test 2: Sustained Load} \label{sec:test2}
+\section{Experiment II: Sustained Load} \label{sec:exp2}
 
-\noindent\textbf{Method.} EP class~B (about 9--12\,s per run) run 40 times back
-to back per strategy, with no cooldown between runs, so heat accumulates as in
-a long heavy computation. Before each strategy's block the runner waited at
-least 60\,s and until skin $\le$ 29\,\degC{} and SoC $\le$ 32\,\degC{}, for at
-most 20\,min. Blocks ran in a seeded random order, which turned out to be B, A,
-C. Clocks and temperatures were sampled every second. Only EP was run; for
-CG, strategy C cannot differ from B (Section~\ref{sec:method}).\\
+\noindent\textbf{Question.} Does B's advantage survive when the phone heats up:
+does B throttle, at what cost, and is it still ahead of the default once both
+are hot?\\
 
-\noindent\textbf{Results.} Table~\ref{tab:test2} summarises the blocks and
-Figures~\ref{fig:sust-runtime} and~\ref{fig:sust-temp} show run time and
-temperature over time. None of the 120 runs reached a non-zero Android thermal
-status, and B's run time did not change between its first and last ten runs
-(median 9.48\,s in both): there was no throttling within 7--8 minutes.
-B was the fastest throughout: 9.48\,s per run and 5.9 runs per minute, against
-12.11\,s and 4.7 runs per minute for A (A takes 1.28$\times$ as long, 95\% CI
-1.27--1.28 from the inverse speedup 0.783, $A_{12}=0$ for B being slower).
-Every strategy raised the skin by about 0.2\,\degC{} per run (0.21, 0.20 and
-0.18\,\degC{} for B, A and C). Because every run does the same work, this
-suggests that the heat per unit of work is about the same for the three
-placements; B simply does the work, and produces the heat, faster
-(1.23\,\degC{}/min against 0.93\,\degC{}/min for A).
+\noindent\textbf{Method.} EP class~B (9.5--12\,s per run) ran back to back.
+Only EP was run: for CG, B already avoids the prime core. A first session ran
+40 runs (7--9 minutes) per strategy in the seeded order B, A, C, after a
+cooldown to skin $\le$ 29\,\degC{}. Because it showed no throttling, a second
+session ran about an hour of B (seed 20261210) and then of A (seed 20261211) on
+the same night, each after a cooldown to skin $\le$ 27\,\degC{} and SoC $\le$
+30\,\degC{}; they started at 25.2 and 27.0\,\degC{}. Clocks and temperatures
+were sampled every second.\\
+
+\noindent\textbf{Short blocks.} In the 40-run blocks B took 9.48\,s per run and
+A 12.11\,s, with no throttling and thermal status 0 throughout. Every strategy
+raised the skin by about 0.2\,\degC{} per run (0.21, 0.20 and 0.18\,\degC{} for
+B, A and C): the heat per unit of work appears similar for all placements, and
+B simply produces it faster (1.23 against 0.93\,\degC{} per minute).
 
 \begin{table}[t]
-\caption{Test 2, EP class B, 40 back-to-back runs per strategy. Times are
-medians; skin in \degC{}. C's controller acted in runs 28--40.}
-\label{tab:test2}
+\caption{One hour of EP class~B per strategy, by time window since the start
+of the block: median run time, maximum skin (\degC{}) and mean prime-cluster
+clock. Android's thermal status was 0 throughout.}
+\label{tab:onehour}
 \footnotesize
-\begin{tabular}{@{}lrrr@{}}
+\begin{tabular}{l rrr rrr}
 \toprule
- & B & A & C \\
+ & \multicolumn{3}{c}{B, performance} & \multicolumn{3}{c}{A, default} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Minutes & s/run & skin & MHz & s/run & skin & MHz \\
 \midrule
-Run time, all runs (s)         & 9.48  & 12.11 & 9.49 \\
-Run time, last 10 runs (s)     & 9.48  & 12.13 & 11.38 \\
-Block duration (min)           & 6.8   & 8.5   & 7.1 \\
-Runs per minute                & 5.9   & 4.7   & 5.6 \\
-Skin at start / end            & 27.1 / 35.4 & 29.0 / 36.9 & 29.2 / 36.4 \\
-Skin rise per run              & 0.21  & 0.20  & 0.18 \\
-Max.\ SoC temperature          & 42.9  & 44.5  & 43.8 \\
-Max.\ Android thermal status   & 0     & 0     & 0 \\
-Runs with controller move      & ---   & ---   & 13 \\
+0--10   & 9.51 & 34.5 & 2694 & 12.11 & 34.2 & 2762 \\
+10--20  & 9.51 & 36.9 & 2689 & 12.14 & 35.7 & 2756 \\
+20--25  & 9.52 & 37.8 & 2694 & 12.09 & 36.2 & 2762 \\
+25--30  & 9.65 & 38.5 & 2553 & 12.13 & 36.9 & 2764 \\
+30--40  & 9.60 & 38.2 & 2582 & 12.13 & 37.1 & 2751 \\
+40--50  & 9.61 & 38.2 & 2545 & 12.12 & 37.4 & 2753 \\
+50--60  & 9.68 & 38.4 & 2479 & 12.12 & 37.2 & 2760 \\
+\midrule
+0--60 runs & \multicolumn{3}{c}{350} & \multicolumn{3}{c}{281} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig_long_ab.png}
+\caption{One hour of EP class~B, B (blue) against A (orange), one block each.
+Top: run time per run. Middle: skin temperature; dashed, Android's first
+throttling level (LIGHT, 40\,\degC{}); dotted, the 38\,\degC{} at which the
+phone's own clock control holds B. Bottom: prime-cluster clock, 1-minute
+rolling mean. B's clock falls only once its skin reaches 38\,\degC{}; A's never
+falls.}
+\label{fig:onehour}
+\end{figure*}
+
+\noindent\textbf{One hour.} Table~\ref{tab:onehour} and
+Figure~\ref{fig:onehour} show the two hours. For 25 minutes B ran at its
+cool-phone speed (9.51\,s) while its skin rose from 25.2 to 38\,\degC{}, which
+it reached at minute 25.4. From then on the skin stayed between 37.8 and
+38.5\,\degC{}, never near Android's LIGHT level, and the thermal status stayed 0.
+What held it there was the clock: the prime cluster's mean clock fell from
+about 2\,690 to 2\,550\,MHz within five minutes and kept drifting down, to
+2\,480\,MHz in the last ten minutes, while the mid and little clusters barely
+changed. B's median rose by 1.5--2\%, to 9.60--9.68\,s. A's skin levelled off
+at about 37\,\degC{} (at most 37.4\,\degC{}), its prime clock stayed near
+2\,760\,MHz, and its median stayed at 12.09--12.14\,s. Every run verified.
+
+Over the first 60 minutes B completed 350 runs and A 281: B did 1.25$\times$
+the work of the default. The ratio of medians is 1.27$\times$ on a cool phone
+(12.11 against 9.51\,s) and still 1.25$\times$ in the last ten minutes (12.12
+against 9.68\,s). The thermal cap costs B about 2\% and leaves almost all of
+its advantage.\\
+
+\noindent\textbf{Discussion.} Sustained load on this phone is limited not by
+Android's throttling levels but by the vendor's clock control, which keeps the
+skin near 38\,\degC{} by trimming the prime cluster. The placement that is
+fastest when cool stays fastest when hot, because the trim is small next to
+what B gains from all cores and a dynamic split. This answers the first half of
+RQ2, and bounds what a heat-aware placement can win here: about 2\%.\\
+
+\noindent\textbf{Limitations.} Each strategy is one block per session. A
+started 1.8\,\degC{} warmer, which gave B a few more minutes before its trim;
+but A was never trimmed, and the trim costs about 2\%, so this cannot explain a
+25\% gap. B's cool-phase median was 9.48--9.51\,s in all four sessions in which
+it ran and A's 12.11\,s in both of its sessions, so the speeds are reproducible.
+B's prime clock was still falling at minute 60, so an hour is not a steady
+state, and the room temperature was not measured.
+
+%% ===================================================================
+\section{Experiment III: Reactive versus Predictive Heat Control}
+\label{sec:exp3}
+
+\noindent\textbf{Question.} A heat-aware placement gives up the fastest core to
+keep the phone cooler. Does that pay off, and does acting before a limit (G)
+behave better than reacting to it (C)?\\
+
+\noindent\textbf{Method.} EP class~B, 120 back-to-back runs (about 20 minutes)
+per block, in two sessions on the night of 7--8~Dec. Session~1 ran B and then
+C (seed 20261209), each after a cooldown to skin $\le$ 29\,\degC{}; they
+started at 25.0 and 29.0\,\degC{}. Session~2 ran G38, B and G36 in a seeded
+order (seed 20261208), each after a cooldown to skin $\le$ 27\,\degC{}; they
+started at 25.8, 27.0 and 27.0\,\degC{}. G36 shares C's limit, so the two show
+the reactive and predictive approach to the same goal. The guard's parameters
+were chosen by replaying earlier temperature traces offline and fixed before
+session~2. Before session~1 we expected B to throttle within about
+9 minutes, extrapolating the short blocks' heating rate to 38\,\degC{}, which
+we then took to be Android's first throttling level; it did not.\\
+
+\begin{table}[t]
+\caption{Experiment III: 120 back-to-back runs of EP class~B per block.
+No prime: runs without the prime core (moved mid-run for C, started so for G).
+Skin in \degC{}; thermal status 0 throughout.}
+\label{tab:exp3}
+\footnotesize
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Block & Ses. & Start & Max & Median & Total & No \\
+ & & skin & skin & s/run & s & prime \\
+\midrule
+B   & 1 & 25.0 & 36.7 & 9.51 & 1\,143.5 & 0 \\
+C   & 1 & 29.0 & 36.1 & 9.52 & 1\,221.8 & 54 \\
+G38 & 2 & 25.8 & 36.8 & 9.50 & 1\,140.3 & 0 \\
+B   & 2 & 27.0 & 37.1 & 9.50 & 1\,140.4 & 0 \\
+G36 & 2 & 27.0 & 35.2 & 11.37 & 1\,267.7 & 67 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_sustained_runtime.png}
-\caption{Test 2: run time per run as the phone heats up. Crosses mark C's runs
-in which the controller moved the threads off the prime core.}
-\label{fig:sust-runtime}
+\includegraphics[width=\columnwidth]{figures/fig_heat_control.png}
+\caption{Experiment III: run time (top) and skin temperature (bottom) of B and
+G36 (session~2) and of the reactive C (session~1), one block each. C starts
+every run on all cores and moves its threads off the prime core whenever the
+skin is at 36\,\degC{}; G36 starts every run without the prime core from
+minute 9.0.}
+\label{fig:heat}
 \end{figure}
 
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/fig_sustained_temperature.png}
-\caption{Test 2: skin (left) and SoC (right) temperature since the start of each
-strategy's block. Dashed: Android's first skin throttling threshold
-(38\,\degC{}); dotted: the controller's threshold (36\,\degC{}). The steps
-reflect the 8--10\,s refresh of the thermal service.}
-\label{fig:sust-temp}
-\end{figure*}
+\noindent\textbf{Reactive control (C).} In the 40-run block of
+Experiment~II, C's last ten runs, all moved off the prime core, took 11.38\,s
+instead of 9.49\,s (+20\%), close to the 1.22$\times$ predicted by the prime
+core's share of EP's capacity (1/5.58). In session~1 (Table~\ref{tab:exp3},
+Figure~\ref{fig:heat}) C first moved its threads at minute 8.0 and then in 54
+runs, holding its skin at about 36.0\,\degC{}. Runs with a move took 11.36\,s,
+runs without 9.49\,s. Since every run starts on all cores, the controller acts
+inside the run, usually within 0.2\,s but up to about 10\,s late, the refresh
+interval of the thermal readings. C's runs took 1\,221.8\,s of compute against
+1\,143.5\,s for B (+6.9\%), while B ran for 20 minutes without throttling (first
+and last ten runs 9.51 and 9.48\,s; skin 25.0 to 36.7\,\degC{}).\\
 
-\noindent\textbf{The heat-aware strategy.} C's skin reading reached
-36\,\degC{} during run 28. From then on the skin stayed at about
-36\,\degC{} (it never fell back to 34\,\degC{}), and in each of the remaining
-13 runs (28--40) the controller moved the threads off the prime core, usually
-within 0.2\,s of the start. C's last ten runs took 11.38\,s instead of 9.49\,s,
-20\% longer. This matches the share of capacity that the
-prime core contributes to EP: with the weights of
-Table~\ref{tab:weights} it is 1/5.58 of the total, so removing it predicts
-runs about 1.22$\times$ longer. In return, C's skin temperature kept rising,
-more slowly, to 36.4\,\degC{} at the end of the block; within this test the
-controller therefore cost speed without any benefit, since B never reached a
-throttling threshold.\\
+\noindent\textbf{Predictive control (G).} G36 engaged at minute 9.0, when the
+skin was 35.2\,\degC{} and the forecast had reached 36\,\degC{} twice in a row.
+All 67 remaining runs started without the prime core and no thread was moved
+during a run. The skin fell back to about 34.5\,\degC{} and never reached the
+limit; since it never fell to the release point (34\,\degC{}), the prime core
+stayed off. G36 took 1\,267.7\,s against 1\,140.4\,s for B in its session
+(+11.2\%). G38 never engaged (last forecast 37.1\,\degC{}, trigger
+37.8\,\degC{}) and matched B (1\,140.3 against 1\,140.4\,s): the guard costs
+nothing while the limit is not approached.\\
 
-\noindent\textbf{Extrapolation (estimate, not measured).} At B's average rate of
-1.23\,\degC{}/min from 27.1\,\degC{}, the skin would reach Android's
-38\,\degC{} threshold after about 9 minutes. The curves in
-Figure~\ref{fig:sust-temp} flatten over time, so the average rate overstates
-the late rate and 9 minutes is, if anything, an early estimate. Test~3 was
-designed to check this.\\
+\noindent\textbf{Discussion.} The guard does what it was designed for: it acts
+before the limit, never migrates threads mid-run, and keeps a margin where the
+reactive controller oscillates at the limit; its skin settled about
+1.5\,\degC{} lower. It pays for the margin with more runs without the prime
+core (67 against 54). For both, each such run costs about 20\%, while
+Experiment~II shows that the throttling they avoid costs about 2\%: avoiding
+heat by giving up the fastest core costs roughly ten times more than the heat,
+which answers the second half of RQ2 in the negative. A heat-aware placement
+pays off only when the throttling it avoids costs more than the core it gives
+up, or when a skin limit is itself a requirement; then the predictive guard is
+the better way to meet it.\\
 
-\noindent\textbf{Caveats.} Each strategy ran in one session, so between-session
-variation is not captured. The blocks started from different temperatures: B
-from 27.1\,\degC{} skin, A and C from about 29\,\degC{}; C's pre-block cooldown
-hit the 20-minute limit without reaching the target. Battery temperature at
-the start was 21.2\,\degC{} for B and 24.2\,\degC{} for A and C. The phone was
-charging over USB (which heats the battery) and the screen was off, which is
-not how a phone is used. Temperature readings refresh only every 8--10\,s, so
-the controller reacts up to about 10\,s late (in run 30 it moved the threads
-only 9.3\,s after the start). Two isolated slower C runs before the controller
-acted (runs 23--24, 9.94 and 9.70\,s) are not explained by the recorded data.
-
-%% ===================================================================
-\section{Test 3: Long Sustained Load} \label{sec:test3}
-
-\noindent\textbf{Method.} Test~3 repeats Test~2 for strategies B and C only,
-with 120 back-to-back runs of EP class~B per strategy (about 20 minutes each;
-seed 20261209), so that B can reach Android's throttling thresholds. Learning
-from Test~2, the pre-block cooldown is stricter: at least 120\,s and until skin
-$\le$ 29\,\degC{} and SoC $\le$ 32\,\degC{}, for at most 30 minutes, so that both
-blocks start from the same temperature. All other settings are those of
-Test~2.\\
-
-\noindent\textbf{Hypotheses.}
-(H1) B's skin temperature reaches 38\,\degC{} after roughly 9 minutes
-(the Test~2 extrapolation), Android's thermal status becomes non-zero and the
-cluster clocks fall, so B's run time rises in the second half of the block.
-(H2) C moves off the prime core at 36\,\degC{} and runs about 20\% slower from
-then on; it outperforms B over the whole block only if Android's throttling
-costs B more than the prime core's share. (H3) The skin rise per unit of work
-stays similar for B and C.\\
-
-\noindent\textbf{Results.} \pending{} --- run time per run, runs per minute, time
-to 38\,\degC{}, thermal status, clocks and skin temperature for B and C; the
-corresponding figure will be added here.
+\noindent\textbf{Limitations.} All blocks are single observations. C and G36
+come from different sessions with different start temperatures (29.0 against
+27.0\,\degC{}), so they show a difference in behaviour, not a controlled
+difference in speed; within each session B is the reference. The guard was
+tuned on earlier traces of the same phone and program.
 
 %% ===================================================================
 \section{Methodological Lessons} \label{sec:lessons}
 
-Several findings about the platform affected the measurements and are, we
-believe, useful to anyone repeating this kind of study on Android.\\
-
 \noindent\textbf{\texttt{OMP\_PLACES=cores} is wrong on this phone.}
-\texttt{topology/core\_id} restarts at 0 in every cluster (CPUs 0, 3 and 7 all
-report core~0). The LLVM OpenMP runtime of NDK~r30 reads this as one socket
-with 4 cores of 3 hardware threads each and builds the mixed ``cores''
-\{0,3,7\}, \{1,4\}, \{2,5\}, \{6\}. With \texttt{OMP\_PLACES=cores} and 8
-threads, two threads were bound to CPU~6 alone and the others to sets mixing
-little, mid and prime cores. \texttt{OMP\_PLACES=threads} gives one place per
-CPU, which we verified. The profile rows ``8 threads, all, pinned'' and ``5
-threads, mid+prime'' of 5~Dec used the wrong places and were re-measured
-(Table~\ref{tab:profile}).\\
+\texttt{topology/core\_id} restarts at 0 in every cluster, so the NDK~r30 LLVM
+OpenMP runtime builds mixed ``cores'' such as \{0,3,7\}: with 8 threads, two
+were bound to CPU~6 alone and the others to sets mixing all three core types.
+\texttt{OMP\_PLACES=threads} gives one place per CPU, which we verified; the
+affected profile rows were re-measured.\\
 
-\noindent\textbf{Read the live thermal values, and know their refresh rate.}
-\texttt{dumpsys thermalservice} first prints a ``Cached temperatures'' section
-that is not refreshed during a run (it stayed at 32.8\,\degC{} through a 78\,s
-full-load run); live values are under ``Current temperatures from HAL''. Even
-those refresh only about every 8--10\,s, and \texttt{/sys/class/thermal} is not
-readable from the shell. Per-run temperature rises are therefore meaningful
-only for runs of tens of seconds, which is why the sustained tests use class~B.
-Cluster clocks (\texttt{scaling\_cur\_freq}) are live.\\
+\noindent\textbf{Read the live thermal values.}
+\texttt{dumpsys thermalservice} first prints a cached section that is not
+refreshed during a run; live values come from the HAL section, and even those
+refresh only every 8--10\,s (\texttt{/sys/class/thermal} is not readable).
+Per-run temperature changes are therefore meaningful only for runs of tens of
+seconds, hence class~B in the sustained experiments. Cluster clocks are live.\\
 
-\noindent\textbf{Do not trust NPB's ``Total threads'' line.} It did not reliably
-report the real thread count, so the runner always sets
-\texttt{OMP\_NUM\_THREADS} itself.\\
+\noindent\textbf{Android's thermal status hides the throttling.}
+We first took the HAL's 38\,\degC{} skin value to be Android's throttling
+point; it is the NONE threshold, and LIGHT is 40\,\degC{}~\cite{aosp_thermal}.
+Yet the clocks fall earlier: in Experiment~II the prime clock was trimmed by
+about 8\% once B's skin reached 38\,\degC{}, while the status stayed 0. The
+trim comes from the phone's own frequency control (Samsung's governor and EMS),
+whose policy cannot be read without root. A study, or a heat-aware scheduler,
+that waits for the thermal status will miss it: watch the clocks and the run
+time instead.\\
 
-\noindent\textbf{Small code changes can cost more than the effect studied.}
-The first modified EP was 16\% slower than the original because a lambda
-captured the sums by reference; comparing the modified binary with the original
-under the same equal split caught it.\\
-
-\noindent\textbf{Spin-waiting matters for CG.} In the exploratory diagnostic, CG
-class~A with 8 threads took 0.81--0.83\,s with the default spin-wait at barriers
-and 2.20--2.42\,s with \texttt{KMP\_BLOCKTIME=0} (3 runs each), so the runtime's
-barrier behaviour must be kept fixed across configurations.
+\noindent\textbf{Small things move results.} A first version of the EP change
+was 16\% slower than the original because a lambda captured the sums by
+reference; comparing modified and original binaries at the same split caught
+it. CG with 8 threads took 0.81--0.83\,s with the default spin-wait at barriers
+and 2.20--2.42\,s with \texttt{KMP\_BLOCKTIME=0}, so the runtime's barrier
+behaviour must be fixed across configurations.
 
 %% ===================================================================
 \section{Forthcoming Work and Conclusions} \label{sec:conclusions}
 
-\subsection{Towards a heterogeneity- and heat-aware scheduler}
+\noindent\textbf{Towards a heterogeneity- and heat-aware scheduler.}
+The results suggest a feedback loop: (1)~\emph{classify} the program from
+counters such as IPC and the memory-stall share, which separated EP and CG
+clearly; (2)~\emph{place} by adding a core type only while it helps;
+(3)~\emph{split} dynamically, or with weights updated from measured progress
+rather than static ratios or the kernel's capacity; (4)~\emph{guard} against
+heat predictively, at run start, and only when the throttling avoided would
+cost more than the capacity given up, watching clocks and progress rather than
+Android's thermal status. Such a loop could live in the OpenMP runtime, a
+user-space service, behind Android's performance-hint API (ADPF), or in the
+kernel scheduler, which would need root or the vendor's cooperation.\\
 
-The results suggest a scheduler organised as a feedback loop with four steps.
-(1)~\emph{Classify} the program from hardware counters, e.g.\ IPC and the
-memory-stall share, which separated EP and CG clearly. (2)~\emph{Place}: add a
-core type only while it helps; for CG the mid cluster saturates memory and the
-little cores hurt. (3)~\emph{Split}: dynamic, or weighted with weights updated
-online from measured progress rather than from static 1-thread ratios or the
-kernel's capacity. (4)~\emph{Thermal guard}: predictive rather than reactive,
-giving up the prime core first. That last choice is an assumption still to
-be tested: we did not measure how much of the heat each core produces. Such a loop
-could live in the OpenMP runtime, in a user-space service, behind Android's
-performance-hint API (ADPF), or as an extension of EAS in the kernel.
+\noindent\textbf{Next steps.} Replicate the sustained blocks (three or more
+per strategy, counterbalanced, with room temperature recorded) so that they can
+be tested rather than described; extend to CG, the other NPB programs, several
+programs at once, and phones with harsher throttling, where heat-aware
+placement might pay off; and measure energy with an external power meter.\\
 
-\subsection{Next steps}
-
-\begin{itemize}
-\item Report Test~3 and decide whether a heat-aware placement pays off once
-Android throttles.
-\item Validate counter-based weight prediction on the other NPB kernels (MG,
-FT, IS) and pseudo-applications (BT, SP, LU).
-\item A hybrid split: weighted initial shares refined dynamically.
-\item A predictive thermal model fitted to the Test~2 and Test~3 data, to act
-before a threshold is reached rather than after the 8--10\,s sensor delay.
-\item Several programs at once (co-scheduling), which our tests did not cover.
-\item Energy: an external power meter, or a rough estimate from battery
-current; without it we make no energy claims.
-\item Other SoCs, to see whether the CG result follows from the in-order
-little core in general.
-\end{itemize}
-
-\subsection{Conclusions}
-
+\noindent\textbf{Conclusions.}
 On a current three-cluster phone CPU, the best placement of parallel work
-depends strongly on the program, and the information the kernel uses to place
-threads, a single capacity number per core, fits a compute-bound program but
-not a memory-bound one. For EP, all eight cores with a dynamic split were
-1.29$\times$ faster than Android's default from a cool phone and 1.28$\times$
-faster over 40 back-to-back runs. For CG, the four mid cores alone were
-2.27$\times$ faster than the default, because the in-order little cores stall
-on memory and the mid cluster already saturates memory bandwidth. Both gains
-need only unprivileged controls (affinity, thread count, OpenMP schedule) and,
-for EP, a small change to the benchmark. In our sustained test the faster
-placement raised the skin temperature by the same amount per run as the
-default, and a simple reactive controller that gave up the prime core cost
-20\% of speed without a measurable benefit within 7 minutes; whether it pays
-off once Android throttles is the question of the running Test~3. The main
-difficulties were platform pitfalls (OpenMP place detection, stale and slow
-thermal readings) that silently distort results if not checked.\\
+depends strongly on the program, and the single capacity number per core that
+the kernel uses fits a compute-bound program but not a memory-bound one (RQ1).
+All eight cores with a dynamic split made EP 1.29$\times$ faster than Android's
+default; the four mid cores alone made CG 2.27$\times$ faster, because the
+in-order little cores stall on memory and the mid cluster already saturates
+memory bandwidth. Both gains need only unprivileged controls and, for EP, a
+small change to the benchmark.
+
+The advantage survives heat (RQ2). Over an hour, the performance placement did
+1.25$\times$ the work of the default, against 1.27$\times$ on a cool phone: once
+its skin reached about 38\,\degC{}, the phone's own clock control trimmed the
+prime core and cost it about 2\%, while Android's thermal status never left 0.
+Avoiding that heat is the worse deal: both heat-aware strategies kept the phone
+cooler, the predictive guard more cleanly, but each run without the prime core
+was about 20\% slower. The principle that follows is simple: place for
+performance first, and give up capacity for heat only when the throttling it
+avoids costs more than the capacity. On this phone it does not. The sustained
+results are single blocks of one program, so they describe this phone rather
+than prove a general law.\\
 
 \noindent\textbf{Use of AI tools.} Claude Code was used to build the build
 scripts, the experiment runner and the analysis scripts, and to help draft this
 report. All measurements were run on the phone, and every number in this
 report comes from the recorded data.\\
 
-\noindent\textbf{Reproducibility.} The modified NPB sources (every change marked),
-the build script, the runner and its plan files, the analysis scripts and the
-raw data of every test (\texttt{raw.csv}, \texttt{samples.csv}, and
-\texttt{env.json}, which records the phone build, kernel, governors,
-capacities, NDK, NPB commit, the SHA-256 of every binary on laptop and phone,
-and the plan) are kept with the study. A public repository is being prepared.
+\noindent\textbf{Reproducibility.} The modified NPB sources (every change
+marked), the build script, the runner and its plan files, the analysis scripts
+and the raw data of every run (including \texttt{env.json}, which records the
+phone build, kernel, governors, capacities, NDK, NPB commit and the SHA-256 of
+every binary) are kept with the study. A public repository is being prepared.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \bibliographystyle{ACM-Reference-Format}
