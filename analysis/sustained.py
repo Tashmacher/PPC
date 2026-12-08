@@ -108,7 +108,8 @@ def main() -> None:
         s = smp[smp.label == l]
         axes[0].plot(s.session_s / 60, s.SKIN, label=l)
         axes[1].plot(s.session_s / 60, s.AP, label=l)
-    axes[0].axhline(38, ls="--", color="red", lw=1, label="Android skin throttling (38 °C)")
+    axes[0].axhline(40, ls="--", color="red", lw=1, label="Android LIGHT throttling level (40 °C)")
+    axes[0].axhline(38, ls="-.", color="orange", lw=1, label="vendor clock control holds ~38 °C (Test 5)")
     axes[0].axhline(36, ls=":", color="gray", lw=1, label="controller / G36 threshold (36 °C)")
     axes[0].set_title("Skin temperature")
     axes[1].set_title("SoC (AP) temperature")

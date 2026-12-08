@@ -44,7 +44,7 @@ With room for only one figure, keep the layer figure; it answers the research qu
 | Governor `energy_aware`, one policy per cluster (0, 3, 7) | `env.json` → `governors`; PLATFORM.md | M |
 | cpusets: top-app 0–7, foreground 0–6, background 0–2 | PLATFORM.md cpusets table. Android's documentation (`aosp_cgroups`) describes the task-profile mechanism but does **not** list these groups, so the values are our measurement only | M |
 | Thermal service refreshes every ~8–10 s | PLATFORM.md (measured 6 Dec) | M |
-| Skin throttling from 38 °C | PLATFORM.md (thermal thresholds read from `dumpsys thermalservice`) | M |
+| First throttling level (LIGHT) at skin 40 °C | Thresholds read from the HAL (`results/platform-checks-2026-12-08/thermal-thresholds.txt`), indexed by severity starting at NONE as defined in AOSP `TemperatureThreshold.aidl` / `ThrottlingSeverity.aidl`; 38 °C is the NONE slot (PLATFORM.md). Earlier versions of this figure said 38 °C | M, C |
 | In-order A520 | `arm102517`, features page: "In-order pipeline" | C |
 | Out-of-order A720 | **Not stated in those words** in `arm102530`; its technical overview lists register rename and an instruction-issue stage, the building blocks of out-of-order execution. Consistent with our counters (CG IPC 0.58 on the A520 vs 2.85 on the A720, `results/2026-12-05-cg-diagnostic.md`). Write "out-of-order (register renaming, [arm102530])" or find an Arm source that says it explicitly | C (indirect), M |
 | L1 per core, shared L3 (DSU) | L1 per core (`arm102530`, `arm102517`); "All the cores and complexes in the DSU-120 DynamIQ cluster share the L3 cache" (`arm102547`). Sizes are configuration options, and sysfs cache info is unreliable on this kernel (PLATFORM.md), so no sizes are given | C |
@@ -77,7 +77,7 @@ Each caption separates what was **measured on this phone** from what comes from
 > pinning with `taskset`, and our thermal control). The kernel (Linux scheduler with
 > Samsung's EMS module, cpufreq governor, cpusets) and the hardware are only observed. Measured on this phone:
 > cluster layout, clocks, `cpu_capacity`, governor, cpusets, the thermal service's refresh
-> interval and its 38 °C skin-throttling threshold. From vendor documentation, not measured:
+> interval and its skin thresholds (first throttling level 40 °C). From vendor documentation, not measured:
 > core microarchitecture (in-order A520, out-of-order A720) and the cache hierarchy; the L2
 > layout (*) is the SoC maker's configuration choice [arm102530, arm102517, arm102547].
 

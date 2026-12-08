@@ -1,0 +1,14 @@
+# dumpsys thermalservice, 2026-12-08T03:34:30+00:00 (laptop time), during Test 5
+Thermal Status: 0
+Current temperatures from HAL:
+	Temperature{mValue=47.6, mType=0, mName=AP, mStatus=0}
+	Temperature{mValue=28.4, mType=2, mName=BAT, mStatus=0}
+	Temperature{mValue=40.2, mType=5, mName=PA, mStatus=0}
+	Temperature{mValue=38.4, mType=3, mName=SKIN, mStatus=0}
+	Temperature{mValue=0.0, mType=2, mName=SUBBAT, mStatus=0}
+	Temperature{mValue=27.7, mType=4, mName=USB, mStatus=0}
+Current cooling devices from HAL:
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=2, mName=BAT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, 55.0, 85.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[38.0, 40.0, 42.0, 45.0, 47.0, 60.0, 90.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:

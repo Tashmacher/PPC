@@ -88,9 +88,30 @@ runtime, runs `.dex`, not `.jar`). No Python, no C compiler, no desktop JVM.
 ## Thermal
 
 Readable through `dumpsys thermalservice` (the sysfs thermal zones are not readable from the
-shell). At rest: SoC (`AP`) 31.4 °C, skin 32.7 °C, battery 28.1 °C. Skin throttling thresholds
-start at **38 °C** (then 40, 42, 45, 47 °C), only ~5 °C above idle, so sustained load will be
-throttled quickly. Temperatures must be recorded around every run.
+shell). At rest: SoC (`AP`) 31.4 °C, skin 32.7 °C, battery 28.1 °C. Temperatures must be
+recorded around every run.
+
+**Skin thresholds (corrected 8 Dec 2026).** The HAL reports the skin's hot thresholds as
+`[38.0, 40.0, 42.0, 45.0, 47.0, 60.0, 90.0]` (raw output:
+`results/platform-checks-2026-12-08/thermal-thresholds.txt`). Android's thermal HAL defines this
+array as one value per `ThrottlingSeverity` level, *starting with NONE*
+(`TemperatureThreshold.aidl`, `ThrottlingSeverity.aidl` in AOSP `hardware/interfaces/thermal/aidl`):
+
+| Level | NONE | LIGHT | MODERATE | SEVERE | CRITICAL | EMERGENCY | SHUTDOWN |
+|---|---|---|---|---|---|---|---|
+| Skin ≥ | 38 °C | **40 °C** | 42 °C | 45 °C | 47 °C | 60 °C | 90 °C |
+
+So Android's first throttling level (thermal status 1, LIGHT) is **40 °C**, not 38 °C. The 38 °C
+value sits in the NONE slot, which the interface does not use for throttling (AOSP leaves it NaN).
+Until 8 Dec this file said "throttling starts at 38 °C"; that was a misreading, and the plans and
+`env.json` files of Tests 2–4 repeat it in their "purpose" text (left unchanged as a record).
+
+**What actually limits sustained load.** In Test 5 (B for 60 min) the thermal status stayed 0
+throughout, even at a skin peak of 38.5 °C, but the phone's own frequency control (Samsung's
+governor / EMS, below Android's status levels) began trimming the prime cluster's clock at
+about 37 °C (minute ~21) and then held the skin at 38.0–38.2 °C. Thermal status is therefore
+not a valid indicator of throttling on this phone: use the cluster clocks and the run time.
+That the vendor control targets 38 °C (the NONE-slot value) is a plausible guess, not verified.
 
 **Read the right section.** `dumpsys thermalservice` prints a "Cached temperatures" section
 first, which is not refreshed during a run (it stayed at 32.8 °C through a 78 s full-load run on

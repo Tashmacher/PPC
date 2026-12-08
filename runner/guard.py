@@ -1,8 +1,9 @@
 """Predictive thermal guard (the "next step" from Test 3).
 
 Test 3 showed the weakness of a fixed-threshold controller: it took the prime core away at
-36 C although the skin was levelling off below Android's 38 C limit, giving up about 20 %
-speed for nothing. The guard acts on where the temperature is *going*, not where it is.
+36 C although the skin was levelling off below 38 C, giving up about 20 % speed for nothing.
+(Android's first throttling level on this phone is LIGHT at 40 C; the phone's own frequency
+control starts trimming clocks at about 37-38 C, see PLATFORM.md.) The guard acts on where the temperature is *going*, not where it is.
 
 Why a short horizon and not the final (steady-state) temperature: replaying Test 3 offline
 (analysis/guard_replay.py) showed that the steady state cannot be estimated early. Heating
@@ -65,7 +66,7 @@ def linear_trend(ts: list[float], temps: list[float]) -> tuple[float, float]:
 class PredictiveGuard:
     def __init__(self, cfg: dict) -> None:
         self.sensor = cfg.get("sensor", "SKIN")
-        self.limit = cfg.get("limit", 38.0)          # Android starts skin throttling here
+        self.limit = cfg.get("limit", 38.0)          # skin C to stay below (vendor clock trimming ~37-38)
         self.horizon_s = cfg.get("horizon_s", 180)   # how far ahead to project
         self.window_s = cfg.get("window_s", 300)     # how much recent history to fit
         self.model = cfg.get("model", "exp")         # "exp" (curved) or "linear" projection

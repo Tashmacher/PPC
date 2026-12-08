@@ -45,7 +45,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("results", type=Path, nargs="+")
     ap.add_argument("--scale", type=float, nargs="+", default=[1.0, 1.1, 1.15, 1.25])
-    ap.add_argument("--limit", type=float, default=38.0)
+    ap.add_argument("--limit", type=float, default=38.0, help="skin C (Android LIGHT is 40; vendor trimming ~37-38)")
     ap.add_argument("--horizon", type=float, default=180)
     ap.add_argument("--window", type=float, default=300)
     ap.add_argument("--warmup", type=float, default=180)
