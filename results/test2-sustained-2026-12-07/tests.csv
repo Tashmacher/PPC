@@ -1,4 +1,4 @@
-group,x,y,median_x_s,median_y_s,speedup_y_over_x,ci95_low,ci95_high,mann_whitney_p,a12_x_slower,p_holm
-EP-B,EP-B B performance,EP-B A default,9.48,12.105,0.7831474597273854,0.7807486631016042,0.7849462365591399,1.0399374434459979e-14,0.0,3.119812330337994e-14
-EP-B,EP-B B performance,EP-B C heat-aware,9.48,9.49,0.9989462592202318,0.983402489626556,1.0,0.0035089039507045505,0.3134375,0.0035089039507045505
-EP-B,EP-B A default,EP-B C heat-aware,12.105,9.49,1.2755532139093784,1.2572521324089476,1.2792413066385668,1.2988596072159963e-14,1.0,3.119812330337994e-14
+scope,group,x,y,median_x_s,median_y_s,speedup_y_over_x,ci95_low,ci95_high,mann_whitney_p,a12_x_slower,p_holm
+"descriptive: one block per strategy, runs not independent",EP-B,EP-B B performance,EP-B A default,9.48,12.105,0.7831474597273854,0.7807486631016042,0.7849462365591399,1.0399374434459979e-14,0.0,3.119812330337994e-14
+"descriptive: one block per strategy, runs not independent",EP-B,EP-B B performance,EP-B C heat-aware,9.48,9.49,0.9989462592202318,0.983402489626556,1.0,0.0035089039507045505,0.3134375,0.0035089039507045505
+"descriptive: one block per strategy, runs not independent",EP-B,EP-B A default,EP-B C heat-aware,12.105,9.49,1.2755532139093784,1.2572521324089476,1.2792413066385668,1.2988596072159963e-14,1.0,3.119812330337994e-14

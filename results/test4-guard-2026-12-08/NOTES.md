@@ -14,8 +14,10 @@ thermal status 0 (no throttling) throughout. Figures and `sustained_summary.csv`
 | G36 (guard, limit 36 °C) | 27.0 °C | 35.2 °C | 11.37 s | 1 267.7 s | 67 (from run 54, minute 9.0) | 0 |
 
 **G38 vs B: the guard costs nothing when the limit is not approached.** It never engaged
-(last forecast 37.1 °C < 37.8 °C trigger), and run times are indistinguishable
-(Mann–Whitney p = 0.93, A12 = 0.50; totals differ by 0.1 s).
+(last forecast 37.1 °C < 37.8 °C trigger), and run times are the same as B's
+(median 9.50 s in both; totals 1 140.3 vs 1 140.4 s). This describes two blocks; it is
+not a test: each strategy is one block, so `tests.csv` is descriptive only
+(docs/methodology-replication.md).
 
 **G36: the guard acts before the limit, not at it.** Before run 54 the skin was 35.2 °C and
 the 3-min forecast reached 36.0 °C on two consecutive decisions, so from then on every run

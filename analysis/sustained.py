@@ -71,7 +71,13 @@ def main() -> None:
     summ = pd.DataFrame(rows)
     summ.to_csv(a.folder / "sustained_summary.csv", index=False)
 
-    tests = compare(raw)
+    # Each strategy is ONE block of back-to-back runs: runs inside a block are serially
+    # correlated and block conditions (start temperature, order, room) are confounded with
+    # the strategy, so these tests only describe the blocks; they are not valid inference
+    # between strategies (docs/methodology-replication.md).
+    tests = compare(raw) if len(labels) > 1 else pd.DataFrame()
+    if len(tests):
+        tests.insert(0, "scope", "descriptive: one block per strategy, runs not independent")
     tests.to_csv(a.folder / "tests.csv", index=False)
 
     # Figure 1: run time vs run number
@@ -139,8 +145,9 @@ def main() -> None:
 
     pd.set_option("display.width", 250)
     print(summ.round(2).T.to_string())
-    print("\nPairwise comparisons:")
-    print(tests.drop(columns=["group"]).to_string(index=False, float_format=lambda v: f"{v:.4g}"))
+    if len(tests):
+        print("\nPairwise comparisons (DESCRIPTIVE ONLY: one block per strategy, runs not independent):")
+        print(tests.drop(columns=["group", "scope"]).to_string(index=False, float_format=lambda v: f"{v:.4g}"))
 
 
 if __name__ == "__main__":
