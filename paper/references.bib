@@ -1,110 +1,158 @@
 %% Bibliography for the phone-core-study report.
-%% Sources: LITERATURE.md (verified list), vendor/NPB-CPP/README.md, and the
-%% bibliography of the earlier cpu-isolation-study report.
-%% Where LITERATURE.md gives only surnames, only surnames are given here
-%% (first names still to be completed from the papers themselves).
-%% No page numbers or DOIs were added unless they appear in the source files.
+%% Every entry in the literature sections was checked on 8 December 2026 against Crossref
+%% (DOI metadata), the USENIX proceedings pages (OSDI 2026, ATC 2016) and arXiv; fields
+%% that could not be confirmed (e.g. a DOI for USENIX ATC 2016) are omitted.
 
-@techreport{bailey1991npb,
-  author      = {David H. Bailey and others},
-  title       = {The {NAS} Parallel Benchmarks},
-  institution = {NASA Ames Research Center},
-  year        = {1991},
-  note        = {Report number and exact bibliographic details \textbf{[verify]}}
+% ---- Benchmarks ----
+@article{bailey1991npb,
+  author    = {D. H. Bailey and E. Barszcz and J. T. Barton and D. S. Browning and R. L. Carter and L. Dagum and R. A. Fatoohi and P. O. Frederickson and T. A. Lasinski and R. S. Schreiber and H. D. Simon and V. Venkatakrishnan and S. K. Weeratunga},
+  title     = {The {NAS} Parallel Benchmarks},
+  journal   = {The International Journal of Supercomputing Applications},
+  volume    = {5},
+  number    = {3},
+  pages     = {63--73},
+  month     = sep,
+  year      = {1991},
+  doi       = {10.1177/109434209100500306}
 }
 
 @article{loff2021npbcpp,
-  author  = {J{\'u}nior L{\"o}ff and Dalvan Griebler and Gabriele Mencagli and others},
+  author  = {J{\'u}nior L{\"o}ff and Dalvan Griebler and Gabriele Mencagli and Gabriell Araujo and Massimo Torquati and Marco Danelutto and Luiz Gustavo Fernandes},
   title   = {The {NAS} Parallel Benchmarks for evaluating {C++} parallel programming frameworks on shared-memory architectures},
   journal = {Future Generation Computer Systems},
+  volume  = {125},
+  pages   = {743--757},
+  month   = dec,
   year    = {2021},
   doi     = {10.1016/j.future.2021.07.021}
 }
 
+% ---- Scheduling on asymmetric multicores and mobile CPUs ----
 @inproceedings{saez2020aid,
-  author    = {Saez and Castro and Prieto-Matias},
+  author    = {Juan Carlos Saez and Fernando Castro and Manuel Prieto-Matias},
   title     = {Enabling performance portability of data-parallel {OpenMP} applications on asymmetric multicore processors},
-  booktitle = {International Conference on Parallel Processing (ICPP)},
-  year      = {2020}
+  booktitle = {Proceedings of the 49th International Conference on Parallel Processing (ICPP)},
+  pages     = {1--11},
+  publisher = {ACM},
+  year      = {2020},
+  doi       = {10.1145/3404397.3404441}
 }
 
 @inproceedings{saez2010camp,
-  author    = {Saez and Prieto and Fedorova and Blagodurov},
+  author    = {Juan Carlos Saez and Manuel Prieto and Alexandra Fedorova and Sergey Blagodurov},
   title     = {A Comprehensive Scheduler for Asymmetric Multicore Systems},
-  booktitle = {European Conference on Computer Systems (EuroSys)},
-  year      = {2010}
+  booktitle = {Proceedings of the 5th European Conference on Computer Systems (EuroSys)},
+  pages     = {139--152},
+  publisher = {ACM},
+  year      = {2010},
+  doi       = {10.1145/1755913.1755929}
 }
 
 @inproceedings{joao2013uba,
-  author    = {Joao and Suleman and Mutlu and Patt},
+  author    = {Jos{\'e} A. Joao and M. Aater Suleman and Onur Mutlu and Yale N. Patt},
   title     = {Utility-based acceleration of multithreaded applications on asymmetric {CMPs}},
-  booktitle = {International Symposium on Computer Architecture (ISCA)},
-  year      = {2013}
+  booktitle = {Proceedings of the 40th Annual International Symposium on Computer Architecture (ISCA)},
+  pages     = {154--165},
+  publisher = {ACM},
+  year      = {2013},
+  doi       = {10.1145/2485922.2485936}
 }
 
 @inproceedings{ribic2014hermes,
-  author    = {Ribic and Liu},
+  author    = {Haris Ribic and Yu David Liu},
   title     = {Energy-Efficient Work-Stealing Language Runtimes},
-  booktitle = {International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)},
-  year      = {2014}
+  booktitle = {Proceedings of the 19th International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)},
+  pages     = {513--528},
+  publisher = {ACM},
+  year      = {2014},
+  doi       = {10.1145/2541940.2541971}
 }
 
 @inproceedings{torng2016aaws,
-  author    = {Torng and Wang and Batten},
+  author    = {Christopher Torng and Moyang Wang and Christopher Batten},
   title     = {Asymmetry-Aware Work-Stealing Runtimes},
-  booktitle = {International Symposium on Computer Architecture (ISCA)},
-  year      = {2016}
+  booktitle = {2016 ACM/IEEE 43rd Annual International Symposium on Computer Architecture (ISCA)},
+  pages     = {40--52},
+  publisher = {IEEE},
+  year      = {2016},
+  doi       = {10.1109/ISCA.2016.14}
 }
 
 @article{chronaki2017tpds,
-  author  = {Chronaki and others},
+  author  = {Kallia Chronaki and Alejandro Rico and Marc Casas and Miquel Moreto and Rosa M. Badia and Eduard Ayguad{\'e} and Jes{\'u}s Labarta and Mateo Valero},
   title   = {Task Scheduling Techniques for Asymmetric Multi-Core Systems},
   journal = {IEEE Transactions on Parallel and Distributed Systems},
-  year    = {2017}
+  volume  = {28},
+  number  = {7},
+  pages   = {2074--2087},
+  month   = jul,
+  year    = {2017},
+  doi     = {10.1109/TPDS.2016.2633347}
 }
 
 @inproceedings{muthukaruppan2014price,
-  author    = {Muthukaruppan and Pathania and Mitra},
+  author    = {Thannirmalai Somu Muthukaruppan and Anuj Pathania and Tulika Mitra},
   title     = {Price Theory Based Power Management for Heterogeneous Multi-Cores},
-  booktitle = {International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)},
-  year      = {2014}
+  booktitle = {Proceedings of the 19th International Conference on Architectural Support for Programming Languages and Operating Systems (ASPLOS)},
+  pages     = {161--176},
+  publisher = {ACM},
+  year      = {2014},
+  doi       = {10.1145/2541940.2541974}
 }
 
 @inproceedings{halpern2016rise,
-  author    = {Halpern and Zhu and Reddi},
-  title     = {Mobile {CPU}'s Rise to Power},
-  booktitle = {International Symposium on High Performance Computer Architecture (HPCA)},
-  year      = {2016}
+  author    = {Matthew Halpern and Yuhao Zhu and Vijay Janapa Reddi},
+  title     = {Mobile {CPU}'s Rise to Power: Quantifying the Impact of Generational Mobile {CPU} Design Trends on Performance, Energy, and User Satisfaction},
+  booktitle = {2016 IEEE International Symposium on High Performance Computer Architecture (HPCA)},
+  pages     = {64--76},
+  publisher = {IEEE},
+  year      = {2016},
+  doi       = {10.1109/HPCA.2016.7446054}
 }
 
 @inproceedings{zhu2016discounted,
-  author    = {Zhu and Shen},
+  author    = {Meng Zhu and Kai Shen},
   title     = {Energy Discounted Computing on Multicore Smartphones},
-  booktitle = {USENIX Annual Technical Conference (ATC)},
+  booktitle = {2016 USENIX Annual Technical Conference (USENIX ATC 16)},
+  pages     = {129--141},
+  address   = {Denver, CO},
+  publisher = {USENIX Association},
   year      = {2016}
 }
 
 @inproceedings{sang2026sani,
-  author    = {Sang and others},
-  title     = {Unleash All Cores: Asymmetry-aware Scalable {DNN} Inference on Mobile {CPUs}},
-  booktitle = {USENIX Symposium on Operating Systems Design and Implementation (OSDI)},
-  year      = {2026}
+  author    = {Qianlong Sang and Puyi He and Huanghuang Liang and Yili Gong and Chuang Hu and Xiaobo Zhou and Dazhao Cheng},
+  title     = {Unleash All Cores: Asymmetry-Aware Scalable {DNN} Inference on Mobile {CPUs}},
+  booktitle = {20th USENIX Symposium on Operating Systems Design and Implementation (OSDI 26)},
+  pages     = {2337--2352},
+  address   = {Seattle, WA},
+  publisher = {USENIX Association},
+  month     = jul,
+  year      = {2026},
+  url       = {https://www.usenix.org/conference/osdi26/presentation/sang}
 }
 
 @inproceedings{xiao2026trinity,
-  author    = {Jun Xiao and others},
-  title     = {Surviving the Impossible Trinity: Revisiting {CPU} Scheduling on {COTS} Mobile Devices},
-  booktitle = {USENIX Symposium on Operating Systems Design and Implementation (OSDI)},
+  author    = {Jun Xiao and Qinhui Gu and Ligeng Chen and Lizhi Sun and Zicheng Wang and Yinggang Guo and Lu Liu and Hao Wu and Borui Li},
+  title     = {Surviving the Impossible Trinity: Revisiting {CPU} Scheduling Problem on Modern {COTS} Mobile Devices (Operational Systems)},
+  booktitle = {20th USENIX Symposium on Operating Systems Design and Implementation (OSDI 26)},
+  pages     = {2353--2366},
+  address   = {Seattle, WA},
+  publisher = {USENIX Association},
+  month     = jul,
   year      = {2026},
-  note      = {Exact title differs between sources \textbf{[verify]}}
+  url       = {https://www.usenix.org/conference/osdi26/presentation/xiao}
 }
 
 @misc{krishna2018compiler,
-  author       = {Krishna and Balachandran},
-  title        = {Compiler Enhanced Scheduling for {OpenMP} for Heterogeneous Multiprocessors},
-  howpublished = {arXiv:1808.06074},
-  year         = {2018},
-  note         = {Peer-reviewed venue not verified}
+  author        = {Jyothi Krishna V S and Shankar Balachandran},
+  title         = {Compiler Enhanced Scheduling for {OpenMP} for Heterogeneous Multiprocessors},
+  howpublished  = {arXiv preprint arXiv:1808.06074},
+  eprint        = {1808.06074},
+  archiveprefix = {arXiv},
+  year          = {2018},
+  doi           = {10.48550/arXiv.1808.06074},
+  note          = {Presented at the 2nd EEHCO workshop, HiPEAC 2016; no proceedings version found}
 }
 
 @inproceedings{kim2021ztt,
@@ -120,9 +168,55 @@
 @inproceedings{georges2007rigorous,
   author    = {Andy Georges and Dries Buytaert and Lieven Eeckhout},
   title     = {Statistically Rigorous {Java} Performance Evaluation},
-  booktitle = {ACM SIGPLAN Conference on Object-Oriented Programming, Systems, Languages, and Applications (OOPSLA)},
+  booktitle = {Proceedings of the 22nd Annual ACM SIGPLAN Conference on Object-Oriented Programming Systems, Languages, and Applications (OOPSLA)},
+  pages     = {57--76},
   year      = {2007},
-  publisher = {ACM}
+  publisher = {ACM},
+  doi       = {10.1145/1297027.1297033}
+}
+
+% ---- Loop scheduling and thermal-aware placement (related work) ----
+@article{polychronopoulos1987gss,
+  author  = {Constantine D. Polychronopoulos and David J. Kuck},
+  title   = {Guided Self-Scheduling: A Practical Scheduling Scheme for Parallel Supercomputers},
+  journal = {IEEE Transactions on Computers},
+  volume  = {C-36},
+  number  = {12},
+  pages   = {1425--1439},
+  month   = dec,
+  year    = {1987},
+  doi     = {10.1109/TC.1987.5009495}
+}
+
+@article{tzen1993tss,
+  author  = {Ten H. Tzen and Lionel M. Ni},
+  title   = {Trapezoid Self-Scheduling: A Practical Scheduling Scheme for Parallel Compilers},
+  journal = {IEEE Transactions on Parallel and Distributed Systems},
+  volume  = {4},
+  number  = {1},
+  pages   = {87--98},
+  year    = {1993},
+  doi     = {10.1109/71.205655}
+}
+
+@inproceedings{donald2006thermal,
+  author    = {James Donald and Margaret Martonosi},
+  title     = {Techniques for Multicore Thermal Management: Classification and New Exploration},
+  booktitle = {33rd International Symposium on Computer Architecture (ISCA)},
+  pages     = {78--88},
+  publisher = {IEEE},
+  year      = {2006},
+  doi       = {10.1109/ISCA.2006.39}
+}
+
+@inproceedings{choi2007thermalsched,
+  author    = {Jeonghwan Choi and Chen-Yong Cher and Hubertus Franke and Hendrik Hamann and Alan Weger and Pradip Bose},
+  title     = {Thermal-aware Task Scheduling at the System Software Level},
+  booktitle = {Proceedings of the 2007 International Symposium on Low Power Electronics and Design (ISLPED)},
+  pages     = {213--218},
+  publisher = {ACM},
+  year      = {2007},
+  doi       = {10.1145/1283780.1283826}
 }
 
 % ---- Infrastructure documentation (platform, OS, tools) ----
@@ -220,6 +314,7 @@
   volume    = {54},
   number    = {2},
   pages     = {187--211},
+  doi       = {10.2307/1942661},
   year      = {1984}
 }
 
