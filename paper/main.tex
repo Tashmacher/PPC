@@ -36,9 +36,9 @@ cores of a Samsung Galaxy A57 (3$\times$Cortex-A520, 4$\times$Cortex-A720,
 Parallel Benchmarks at opposite extremes, EP (compute-bound) and CG
 (memory-bound). EP should use all cores with a dynamic split, CG only the four
 mid cores; against Android's default this makes EP 1.29$\times$ and CG
-2.27$\times$ faster. Hardware counters show why: the in-order little cores stall
+2.27$\times$ faster. Hardware counters show that the in-order little cores stall
 on CG's memory accesses, which the kernel's per-core capacity rating does not
-capture. The advantage survives sustained heat: over an hour, the performance
+capture. The advantage survives sustained heat. Over an hour, the performance
 placement did 1.25$\times$ the work of the default, while the phone's own clock
 control, unseen by Android's thermal status, cost it about 2\%. Heat-aware
 placement, reactive or predictive, keeps the phone cooler by giving up the
@@ -392,7 +392,8 @@ Four mid cores run CG only 2.0$\times$ faster than one, and the prime core adds
 nothing (0.41\,s); the IPC per core falls from 2.52 to 1.60 and the
 memory-stall share rises from 7\% to 53\%. The mid cluster already saturates
 memory, so extra cores add contention: even a dynamic split on all 8 cores
-(0.48\,s) is slower than the 4 mid cores. Hence B for CG: 4 mid cores.\\
+(0.48\,s) is slower than the 4 mid cores. B therefore runs CG on the 4 mid
+cores.\\
 
 \noindent\textbf{For EP, split dynamically.}
 With an equal split on all 8 pinned cores, every thread waits for the little
@@ -402,7 +403,7 @@ speeds add up to 5.58 prime-core equivalents, a bound of about 2.33\,s; the
 dynamic split reaches 2.43\,s. A weighted split is slower (2.67\,s), likely
 because the weights come from 1-thread runs while the clocks are lower with
 all cores busy (median prime clock 2.72 against 2.44\,GHz); the dynamic split
-adapts at run time. Hence B for EP: all 8 cores, dynamic split.
+adapts at run time. B therefore runs EP on all 8 cores with a dynamic split.
 
 %% ===================================================================
 \section{Experiment I: Placement on a Cool Phone} \label{sec:exp1}
@@ -511,7 +512,7 @@ Figure~\ref{fig:onehour} show the two hours. For 25 minutes B ran at its
 cool-phone speed (9.51\,s) while its skin rose from 25.2 to 38\,\degC{}, which
 it reached at minute 25.4. From then on the skin stayed between 37.8 and
 38.5\,\degC{}, never near Android's LIGHT level, and the thermal status stayed 0.
-What held it there was the clock: the prime cluster's mean clock fell from
+The prime cluster's clock held it there: its mean fell from
 about 2\,690 to 2\,550\,MHz within five minutes and kept drifting down, to
 2\,480\,MHz in the last ten minutes, while the mid and little clusters barely
 changed. B's median rose by 1.5--2\%, to 9.60--9.68\,s. A's skin levelled off
@@ -521,12 +522,11 @@ at about 37\,\degC{} (at most 37.4\,\degC{}), its prime clock stayed near
 Over the first 60 minutes B completed 350 runs and A 281: B did 1.25$\times$
 the work of the default. The ratio of medians is 1.27$\times$ on a cool phone
 (12.11 against 9.51\,s) and still 1.25$\times$ in the last ten minutes (12.12
-against 9.68\,s). The thermal cap costs B about 2\% and leaves almost all of
-its advantage.\\
+against 9.68\,s), so the thermal cap took about 2\% from B.\\
 
-\noindent\textbf{Discussion.} Sustained load on this phone is limited not by
-Android's throttling levels but by the vendor's clock control, which keeps the
-skin near 38\,\degC{} by trimming the prime cluster. The placement that is
+\noindent\textbf{Discussion.} On this phone the vendor's clock control limits
+sustained load: it keeps the skin near 38\,\degC{} by trimming the prime
+cluster, and Android's throttling levels are never reached. The placement that is
 fastest when cool stays fastest when hot, because the trim is small next to
 what B gains from all cores and a dynamic split. This answers the first half of
 RQ2, and bounds what a heat-aware placement can win here: about 2\%.\\
@@ -612,9 +612,9 @@ stayed off. G36 took 1\,267.7\,s against 1\,140.4\,s for B in its session
 37.8\,\degC{}) and matched B (1\,140.3 against 1\,140.4\,s): the guard costs
 nothing while the limit is not approached.\\
 
-\noindent\textbf{Discussion.} The guard does what it was designed for: it acts
-before the limit, never migrates threads mid-run, and keeps a margin where the
-reactive controller oscillates at the limit; its skin settled about
+\noindent\textbf{Discussion.} The guard acts before the limit and never
+migrates threads mid-run. It keeps a margin below the limit, while the
+reactive controller oscillates at it; its skin settled about
 1.5\,\degC{} lower. It pays for the margin with more runs without the prime
 core (67 against 54). For both, each such run costs about 20\%, while
 Experiment~II shows that the throttling they avoid costs about 2\%: avoiding
@@ -657,7 +657,7 @@ whose policy cannot be read without root. A study, or a heat-aware scheduler,
 that waits for the thermal status will miss it: watch the clocks and the run
 time instead.\\
 
-\noindent\textbf{Small things move results.} A first version of the EP change
+\noindent\textbf{Small implementation details changed results.} A first version of the EP change
 was 16\% slower than the original because a lambda captured the sums by
 reference; comparing modified and original binaries at the same split caught
 it. CG with 8 threads took 0.81--0.83\,s with the default spin-wait at barriers
@@ -701,11 +701,11 @@ its skin reached about 38\,\degC{}, the phone's own clock control trimmed the
 prime core and cost it about 2\%, while Android's thermal status never left 0.
 Avoiding that heat is the worse deal: both heat-aware strategies kept the phone
 cooler, the predictive guard more cleanly, but each run without the prime core
-was about 20\% slower. The principle that follows is simple: place for
-performance first, and give up capacity for heat only when the throttling it
-avoids costs more than the capacity. On this phone it does not. The sustained
-results are single blocks of one program, so they describe this phone rather
-than prove a general law.\\
+was about 20\% slower. Placement should therefore aim at performance first,
+and give up capacity for heat only when the throttling it avoids costs more
+than the capacity. On this phone it does not. The sustained results are single
+blocks of one program on one phone; other phones and programs need their own
+measurements.\\
 
 \noindent\textbf{Use of AI tools.} Claude Code was used to build the build
 scripts, the experiment runner and the analysis scripts, and to help draft this
