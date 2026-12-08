@@ -105,8 +105,8 @@ only unprivileged controls, and NPB's own run time as the primary measure.
 Energy is not measured (we have no power meter). The contributions are:
 (1)~a measured placement rule per program type on a current three-cluster
 phone, with gains of 1.29$\times$ (EP) and 2.27$\times$ (CG) over Android's
-default; (2)~counter measurements consistent with the kernel's single capacity number
-per core fitting a compute-bound but not a memory-bound program; (3)~an hour-long
+default; (2)~counter measurements indicating that the kernel's single capacity number
+per core fits a compute-bound but not a memory-bound program; (3)~an hour-long
 measurement showing that the vendor's clock control, invisible in Android's
 thermal status, costs the fast placement only about 2\% of run time; and (4)~a reactive
 and a predictive heat-aware placement, both of which cost more than the
@@ -180,8 +180,8 @@ final reduction: almost no memory traffic and no synchronisation. NPB CG
 estimates an eigenvalue with the conjugate-gradient method; its core is a
 sparse matrix-vector product with the irregular access \texttt{p[colidx[k]]},
 and every CG step has several parallel loops, reductions and barriers, so CG is
-\emph{memory-bound} (limited by how fast data arrives from memory, not by
-arithmetic) and synchronisation-heavy. NPB defines problem sizes as
+\emph{memory-bound} (its speed is set by how fast data arrives from memory)
+and synchronisation-heavy. NPB defines problem sizes as
 \emph{classes} (S, W, A, B, \dots, each larger than the last); we use A for the
 profile and for short independent runs, B for runs long enough for the
 thermal readings (Section~\ref{sec:lessons}), and W for EP's counter runs.\\
@@ -355,8 +355,8 @@ projection reaches the limit minus 0.2\,\degC{} on two consecutive decisions,
 or the skin is within 0.5\,\degC{} of the limit, every following run starts on
 CPUs 0--6; the prime core returns when the skin falls 2\,\degC{} below the
 limit. We use limits of 38\,\degC{} (G38) and 36\,\degC{} (G36). These values
-are heuristics, chosen by replaying offline the temperature traces of
-Experiment~II's short blocks and Experiment~III's first session; G's own runs
+are heuristics, chosen by replaying the temperature traces of Experiment~II's
+short blocks and Experiment~III's first session offline; G's own runs
 (Experiment~III, session~2) were not used. The horizon is
 short because the skin heats with two time constants, about a minute for the
 chip and ten for the case, so its final level cannot be predicted early.
@@ -703,9 +703,8 @@ run without the prime core is about 20\% slower, while in Experiment~II the
 throttling they avoid slowed each run by about 2\%. Per run, giving up the
 fastest core costs roughly ten times more than the throttling, which answers
 the second half of RQ2 in the negative. The 20-minute blocks end before B
-reaches the trim (minute 25.4 in Experiment~II), so the throttling avoided is
-never observed within Experiment~III, and its cost is taken from the hour-long
-block. A heat-aware placement pays off only when the throttling it avoids
+reaches the trim (minute 25.4 in Experiment~II), so Experiment~III never
+observes the throttling it avoids; its cost comes from the hour-long block. A heat-aware placement pays off only when the throttling it avoids
 costs more than the core it gives up, or when a skin limit is itself a
 requirement; then the predictive guard appears the better way to meet it.\\
 
@@ -745,12 +744,11 @@ time instead.\\
 \noindent\textbf{Small implementation details changed results.} A first version of the EP change
 was 16\% slower than the original because a lambda captured the sums by
 reference; comparing modified and original binaries at the same split caught
-it. In an exploratory diagnostic session (3 runs per configuration, 15\,s
-cooldowns, temperatures not recorded), CG with 8 unpinned threads took
-0.81--0.83\,s with the runtime's default spin-wait at barriers, which all our
-strategies use (Experiment~I's controlled runs give 0.93\,s for A),
-and 2.20--2.42\,s with \texttt{KMP\_BLOCKTIME=0}, so the runtime's barrier
-behaviour must be fixed across configurations.
+it. The runtime's barrier setting matters even more: in an exploratory session (3 runs per
+configuration, 15\,s cooldowns, no temperatures), CG with 8 unpinned threads
+took 0.81--0.83\,s with the runtime's default spin-wait and 2.20--2.42\,s with
+\texttt{KMP\_BLOCKTIME=0}. All our strategies keep the default; Experiment~I's
+controlled runs give 0.93\,s for A.
 
 %% ===================================================================
 \section{Forthcoming Work and Conclusions} \label{sec:conclusions}
