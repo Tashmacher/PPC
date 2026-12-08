@@ -80,12 +80,12 @@ def main() -> None:
         # 60-sample (about 1 min) rolling mean: the 1 s clock samples jump between steps
         axes[2].plot(run.minute, run.mhz_prime.rolling(60, min_periods=10).mean(), color=c, lw=2, label=label)
         # direct labels inside the plot, above (B) and below (A) the plateaus
-        y = {"B": 38.9, "A": 36.2}[name]
+        y = {"B": 38.9, "A": 35.5}[name]
         axes[1].text(44, y, f"{name}: {n} runs in the first 60 min", fontsize=8, color=TEXT)
     axes[1].axhline(40, ls="--", lw=1, color="#666666")
-    axes[1].text(1, 40.2, "Android LIGHT throttling level (40 °C)", fontsize=7.5, color="#666666")
+    axes[1].text(1, 40.2, "Android LIGHT throttling level (40 °C)", fontsize=8, color="#666666")
     axes[1].axhline(38, ls=":", lw=1, color="#666666")
-    axes[1].text(1, 38.3, "≈38 °C: held by the phone's own clock control", fontsize=7.5, color="#666666")
+    axes[1].text(1, 38.3, "≈38 °C: held by phone's clock control", fontsize=8, color="#666666")
     axes[1].set_ylim(24.5, 41)
 
     axes[0].set_ylabel("run time (s)")

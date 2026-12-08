@@ -31,7 +31,7 @@ the skin never fell 2 °C below the limit (release at 34.0 °C).
 **Compared with Test 3's reactive C (same 36 °C threshold), with caution:** C moved
 threads mid-run in 54 runs, reached 36.1 °C and held about 36.0 °C, with a total of
 1 221.8 s. G36 moved none, stayed 0.8 °C under the limit, and took 1 267.7 s (+3.8 %). It
-paid for the larger margin by giving up the prime core in more runs (67 vs 48). The
+paid for the larger margin by giving up the prime core in more runs (67 vs 54; C first moved threads in run 48). The
 comparison crosses days and start temperatures (C started at 29.0 °C, G36 at 27.0 °C), so
 it shows the difference in behaviour, not a controlled speed difference.
 
