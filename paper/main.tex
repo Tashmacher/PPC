@@ -130,23 +130,12 @@ settings cannot be read without root. Neither knows anything about the
 program's synchronisation. Figure~\ref{fig:arch} shows these layers and where
 the study can act.\\
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\IfFileExists{figures/phone_architecture.pdf}{%
-\includegraphics[width=\columnwidth]{figures/phone_architecture.pdf}}{%
-\fbox{\parbox{0.9\columnwidth}{\centering\small Export
-\texttt{docs/phone-architecture.drawio} to
-\texttt{paper/figures/phone\_architecture.pdf}}}}
-\caption{Where the study acts. Thread count, binding and work split (OpenMP,
-in our modified NPB) and CPU pinning and thermal control (Android user space)
-are set without root; the kernel (Linux scheduler with Samsung's EMS module,
-cpufreq governor, cpusets) and the hardware are only observed. Cluster layout,
-clocks, \texttt{cpu\_capacity}, governor, cpusets and the thermal thresholds
-were measured on this phone; core micro-architecture and the cache hierarchy
-come from Arm's documentation~\cite{arm102530,arm102517,arm102547}, and the L2
-layout (*) is the SoC maker's choice.}
+\includegraphics[width=\textwidth]{figures/phone_architecture.pdf}
+\caption{Where the study acts, and how a run works. The runner on the laptop starts each run over USB (adb) with a \texttt{taskset} CPU mask and OpenMP environment (solid arrows: what we set), and reads back NPB's run time, temperatures (thermal service), cluster clocks (\texttt{scaling\_cur\_freq}) and counters (\texttt{simpleperf}) (dashed: what we read). Only layers 1--2 are changed, without root; kernel and hardware are only observed. Measured on this phone: model, cluster layout, clocks, \texttt{cpu\_capacity}, governor, cpusets, the thermal service's 8--10\,s refresh and LIGHT level at 40\,\degC{} skin. From Arm's documentation, not measured: core type (in-order A520, out-of-order A720) and caches; the L2 layout (*) is the SoC maker's choice~\cite{arm102530,arm102517,arm102547}.}
 \label{fig:arch}
-\end{figure}
+\end{figure*}
 
 \noindent\textbf{OpenMP work splitting and pinning.}
 An OpenMP \texttt{for} loop is divided among the team's threads by its
@@ -453,11 +442,8 @@ Speedup A$\to$B (95\% CI) & 1.29 (1.28--1.30) & 2.27 (2.22--2.29) \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.49\columnwidth]{figures/fig_box_EP.png}\hfill
-\includegraphics[width=0.49\columnwidth]{figures/fig_box_CG.png}
-\caption{Experiment I: run time of each strategy, EP (left) and CG (right),
-class A, 30 runs, log scale. NPB's 0.01\,s resolution collapses most CG B and
-C runs onto 0.41\,s.}
+\includegraphics[width=\columnwidth]{figures/fig_exp1.pdf}
+\caption{Experiment I: NPB time (s) of every run (30 per strategy, all verified) for EP (left) and CG (right), on separate linear axes. A: default, B: performance, C: heat-aware. Dots are runs (small horizontal jitter); thick bar: median; thin bar: interquartile range. Labels give runs at the modal value, since the 0.01\,s timer ties most CG runs of B and C.}
 \label{fig:box}
 \end{figure}
 
@@ -510,7 +496,7 @@ Minutes & s/run & skin & MHz & s/run & skin & MHz \\
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.85\textwidth]{figures/fig_long_ab.png}
+\includegraphics[width=0.85\textwidth]{figures/fig_long_ab.pdf}
 \caption{One hour of EP class~B, B (blue) against A (orange), one block each.
 Top: run time per run. Middle: skin temperature; dashed, Android's first
 throttling level (LIGHT, 40\,\degC{}); dotted, the 38\,\degC{} at which the
@@ -595,9 +581,9 @@ G36 & 2 & 27.0 & 35.2 & 11.37 & 1\,267.7 & 67 \\
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\columnwidth]{figures/fig_heat_control.png}
+\includegraphics[width=\columnwidth]{figures/fig_heat_control.pdf}
 \caption{Experiment III: run time (top) and skin temperature (bottom) of B and
-G36 (session~2) and of the reactive C (session~1), one block each. C starts
+G36 (session~2) and of the reactive C (session~1), one block each; colours as in Figure~\ref{fig:box}, G36 in crimson. C starts
 every run on all cores and moves its threads off the prime core whenever the
 skin is at 36\,\degC{}; G36 starts every run without the prime core from
 minute 9.0.}
